@@ -7,9 +7,9 @@ $bytes = [byte[]]::new(20MB); [Random]::new(1).NextBytes($bytes)
 $offset = 9MB
 @{ version = '1.0'; bytes = $bytes.Length; sha256 = (Get-FileHash "$t/a.img" -Algorithm SHA256).Hash.ToLower(); modusOffset = $offset } | ConvertTo-Json | Set-Content "$t/a.json"
 
-$vhd = "$t/karte.vhd"
+$vhd = [IO.Path]::GetFullPath("$t/karte.vhd") # diskpart nimmt nur einen vollen Pfad mit Backslash
 "create vdisk file=`"$vhd`" maximum=200 type=fixed`nselect vdisk file=`"$vhd`"`nattach vdisk" | diskpart | Out-Host
-$disk = Get-Disk | Where-Object { $_.Location -eq (Resolve-Path $vhd).Path } | Select-Object -First 1
+$disk = Get-Disk | Where-Object { $_.Location -eq $vhd } | Select-Object -First 1
 if (-not $disk) { throw 'Virtuelle Festplatte nicht gefunden' }
 Initialize-Disk -Number $disk.Number -PartitionStyle GPT
 foreach ($groesse in 60MB, 60MB) { New-Partition -DiskNumber $disk.Number -Size $groesse -AssignDriveLetter | Format-Volume -FileSystem FAT32 | Out-Null }

@@ -55,14 +55,16 @@ Die Sprache des Rahmens wählst du im ersten Schritt des Einrichtungsassistenten
 
 ## Integration installieren
 
-**Über HACS**
+**Über den Marketplace** (ab Home Assistant 2026.11, ersetzt HACS)
 
-1. HACS öffnen, oben rechts über das Menü „Benutzerdefinierte Repositories“ wählen.
-2. `https://github.com/PfisterDaniel/home-assistant-panel` eintragen, Typ „Integration“.
-3. „Panel“ suchen, herunterladen und Home Assistant neu starten.
+1. Als Administrator „Einstellungen > Marketplace“ öffnen und oben rechts „Aus Link hinzufügen“ (Add from link) wählen.
+2. `https://github.com/PfisterDaniel/home-assistant-panel` eintragen und hinzufügen. Ist noch kein GitHub-Konto verbunden, führt Home Assistant durch die Verbindung.
+3. „Panel“ öffnen, installieren und Home Assistant neu starten.
 4. „Einstellungen > Geräte & Dienste > Integration hinzufügen“ öffnen und „Panel“ wählen.
 
 **Von Hand:** Den Ordner `custom_components/wandpanel` nach `<config>/custom_components/wandpanel` kopieren, neu starten und mit Schritt 4 weitermachen.
+
+**Bis Home Assistant 2026.10:** In HACS oben rechts „Benutzerdefinierte Repositories“ wählen, die Adresse als Typ „Integration“ eintragen und „Panel“ herunterladen. Weiter mit Schritt 4.
 
 Danach steht „Panel“ in der Seitenleiste.
 
@@ -239,7 +241,7 @@ automation:
 
 ## Aktualisieren
 
-- **Integration:** über HACS, danach Home Assistant neu starten.
+- **Integration:** über den Marketplace (früher HACS), danach Home Assistant neu starten.
 - **Rahmen, ohne Datenverlust:** `Panel-Launcher.apk` aus dem [neuesten Release](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest) laden, Rahmen per USB verbinden und installieren:
 
   ```bash

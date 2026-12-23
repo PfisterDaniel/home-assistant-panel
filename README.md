@@ -44,7 +44,7 @@ Turns the **Frameo GBZK-Y1000** digital photo frame (10 inch, Android 8.1) into 
 
 ## Quick start
 
-1. **Install the integration.** In HACS, add `https://github.com/PfisterDaniel/home-assistant-panel` under "Custom repositories" as an "Integration", download "Panel" and restart Home Assistant. Then add the "Panel" integration under "Settings > Devices & services".
+1. **Install the integration.** Open "Settings > Marketplace", select "Add from link" at the top right, enter `https://github.com/PfisterDaniel/home-assistant-panel`, install "Panel" and restart Home Assistant. Before Home Assistant 2026.11, use HACS instead. Then add the "Panel" integration under "Settings > Devices & services".
 2. **Create the installation card.** Open "Panel" in the sidebar and download the card builder "Panel Karte", or get it here: [macOS](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-macOS.zip), [Windows x64 and ARM](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-Windows.exe). It downloads the latest firmware and writes the card (4 GB or larger).
 3. **Flash the frame.** Insert the card into the powered-off frame and switch it on. Remove the card once it says "Fertig" (done).
 4. **Pair.** Press "Pair frame" in Home Assistant and enter the code in the frame's setup assistant.

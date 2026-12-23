@@ -55,14 +55,16 @@ Home Assistant shows the integration in the language of the signed-in user. On t
 
 ## Install the integration
 
-**Using HACS**
+**Using the Marketplace** (Home Assistant 2026.11 or later, replaces HACS)
 
-1. Open HACS and choose "Custom repositories" from the menu at the top right.
-2. Enter `https://github.com/PfisterDaniel/home-assistant-panel`, type "Integration".
-3. Search for "Panel", download it and restart Home Assistant.
+1. As an administrator, open "Settings > Marketplace" and select "Add from link" at the top right.
+2. Enter `https://github.com/PfisterDaniel/home-assistant-panel` and add it. If no GitHub account is connected yet, Home Assistant guides you through it.
+3. Open "Panel", install it and restart Home Assistant.
 4. Open "Settings > Devices & services > Add integration" and choose "Panel".
 
 **Manually:** Copy the folder `custom_components/wandpanel` to `<config>/custom_components/wandpanel`, restart and continue with step 4.
+
+**Up to Home Assistant 2026.10:** In HACS, choose "Custom repositories" at the top right, enter the address with type "Integration" and download "Panel". Continue with step 4.
 
 "Panel" now appears in the sidebar.
 
@@ -239,7 +241,7 @@ automation:
 
 ## Updating
 
-- **Integration:** with HACS, then restart Home Assistant.
+- **Integration:** with the Marketplace (formerly HACS), then restart Home Assistant.
 - **Frame, keeping all data:** download `Panel-Launcher.apk` from the [latest release](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest), connect the frame via USB and install it:
 
   ```bash
