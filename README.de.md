@@ -1,0 +1,72 @@
+# Home Assistant Panel
+
+[English](README.md) | **Deutsch**
+
+Macht aus dem digitalen Bilderrahmen **Frameo GBZK-Y1000** (10 Zoll, Android 8.1) ein Wandpanel für Home Assistant. Im Ruhezustand läuft eine Diashow mit deinen Fotos, beim Antippen erscheint dein Dashboard.
+
+![Dashboard auf dem Rahmen](docs/bilder/dashboard-de.png)
+
+| Diashow | Einstellungen am Rahmen |
+|---|---|
+| ![Diashow mit Uhr und Wetter](docs/bilder/diashow-de.jpg) | ![Einstellungen](docs/bilder/einstellungen-de.png) |
+| **Verwaltung in Home Assistant** | **Installation per Speicherkarte** |
+| ![Seite „Panel“ in Home Assistant](docs/bilder/ha-rahmen-de.png) | ![Installation](docs/bilder/installation.png) |
+
+## Was es kann
+
+- **Dashboard ohne Ablenkung:** ohne Seitenleiste, Suche und Zugang zu anderen Bereichen, hell oder dunkel, je Rahmen einstellbar
+- **Keine Zugangsdaten am Rahmen:** einmal mit einem Code koppeln, danach meldet er sich selbst an
+- **Diashow:** Fotos und Videos aus Home Assistant, vom USB-Speicher oder vom Computer, mit Alben, Collagen, Uhr und Wetter
+- **Schlafmodus:** Display nach Zeitplan aus, durch Berühren aufweckbar
+- **Alles in Home Assistant steuerbar:** Einstellungen je Rahmen, Entitäten für Automationen, Messwerte wie CPU, RAM, Temperatur und WLAN-Signal
+- **Mehrere Rahmen**, jeder mit eigenem Panel und eigenem Album
+- **Installation per Speicherkarte:** Karte einstecken, einschalten, fertig
+
+## Was sich am Rahmen ändert
+
+> [!IMPORTANT]
+> Nach der Installation verwaltest du den Rahmen **nur noch über Home Assistant oder direkt am Gerät**. Die Original-App auf dem Handy, das Senden von Fotos darüber, die Cloud und die Updates des Herstellers funktionieren mit diesem Rahmen nicht mehr.
+
+- **Telemetrie zum Hersteller ist vollständig entfernt:** Die Frameo-App, der Updatedienst Adups FOTA und der Updatedienst von Rockchip sind samt ihren Rechten und Einträgen nicht mehr in der Firmware.
+- **Bloatware ist entfernt:** Auch die Test-Apps aus dem Werk sind nicht mehr enthalten.
+- **Kein Konto, keine Cloud:** Fotos und Einstellungen bleiben zwischen Rahmen und deinem Home Assistant.
+
+## Schnellstart
+
+1. **Integration installieren.** In HACS unter „Benutzerdefinierte Repositories“ `https://github.com/PfisterDaniel/home-assistant-panel` als „Integration“ eintragen, „Panel“ herunterladen und Home Assistant neu starten. Danach unter „Einstellungen > Geräte & Dienste“ die Integration „Panel“ hinzufügen.
+2. **Installationskarte erstellen.** In der Seitenleiste „Panel“ öffnen und „Panel Karte“ laden, oder direkt hier: [macOS](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-macOS.zip), [Windows x64 und ARM](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-Windows.exe). Das Programm lädt die neueste Firmware und beschreibt die Karte (ab 4 GB).
+3. **Rahmen bespielen.** Karte in den ausgeschalteten Rahmen stecken und einschalten. Nach „Fertig“ die Karte entfernen.
+4. **Koppeln.** In Home Assistant auf „Rahmen koppeln“ drücken und den Code im Einrichtungsassistenten des Rahmens eingeben.
+
+> [!WARNING]
+> Die Installation ersetzt die Software des Rahmens und löscht alle Daten darauf. Ein Zurück zur Originalsoftware gibt es nur mit einer vorher erstellten [Sicherung](docs/de/entwicklung.md#sicherung-des-originals).
+
+## Dokumentation
+
+- [Benutzerhandbuch](docs/de/handbuch.md): Installation, Bedienung, alle Einstellungen, Hilfe bei Problemen
+- [Für Entwickler](docs/de/entwicklung.md): Aufbau, Bauen, Firmware, Releases
+- [Änderungen](CHANGELOG.md)
+
+## Unterstützte Geräte
+
+| Gerät | Werksfirmware | Stand |
+|---|---|---|
+| Frameo GBZK-Y1000 (Rockchip RK3326, 1280 x 800, Modell `RAM`) | `RAM_S101_20251229`, Android 8.1 | läuft |
+
+Die Karte prüft vor dem Schreiben, ob Hardware und Werksfirmware passen. Bei anderen Geräten zeigt sie „Anderes Gerät“ und schreibt nichts. Mit „Nur testen“ lässt sich das vorab gefahrlos prüfen.
+
+## Aufbau des Repositorys
+
+| Ordner | Inhalt |
+|---|---|
+| `custom_components/wandpanel` | Integration für Home Assistant |
+| `app` | Launcher für den Rahmen (Kotlin) |
+| `firmware` | Skripte für Sicherung, Firmware und Kartenabbild |
+| `builder/macos`, `builder/windows` | Programm „Panel Karte“ |
+| `docs` | Handbücher auf Deutsch und Englisch |
+
+Rahmen, Integration und „Panel Karte“ gibt es auf Deutsch und Englisch.
+
+Dieses Projekt gehört weder zu Home Assistant noch zu Frameo. Verwendete Fremdteile stehen in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+Lizenz: [MIT](LICENSE), © 2026 Daniel Lippert. Sie gilt für den Code in diesem Repository, nicht für die im Firmware-Abbild enthaltenen Teile von Android und des Herstellers.

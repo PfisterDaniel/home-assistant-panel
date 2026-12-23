@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+firmware/karte/busybox binary
+*.png binary
+*.bmp binary
+*.ico binary
+*.zip binary
+*.jar binary

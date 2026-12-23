@@ -1,0 +1,72 @@
+# Home Assistant Panel
+
+**English** | [Deutsch](README.de.md)
+
+Turns the **Frameo GBZK-Y1000** digital photo frame (10 inch, Android 8.1) into a wall panel for Home Assistant. When idle it shows a slideshow of your photos, a tap brings up your dashboard.
+
+![Dashboard on the frame](docs/bilder/dashboard-en.png)
+
+| Slideshow | Settings on the frame |
+|---|---|
+| ![Slideshow with clock and weather](docs/bilder/diashow-en.jpg) | ![Settings](docs/bilder/einstellungen-en.png) |
+| **Management in Home Assistant** | **Installation from a memory card** |
+| ![Panel page in Home Assistant](docs/bilder/ha-rahmen-en.png) | ![Installation](docs/bilder/installation.png) |
+
+## Features
+
+- **Distraction-free dashboard:** no sidebar, no search, no way into other areas, dark or light per frame
+- **No credentials on the frame:** pair once with a code, after that it signs in by itself
+- **Slideshow:** photos and videos from Home Assistant, USB storage or your computer, with albums, collages, clock and weather
+- **Sleep mode:** display off on a schedule, wakes up on touch
+- **Controlled from Home Assistant:** settings per frame, entities for automations, readings such as CPU, RAM, temperature and Wi-Fi signal
+- **Multiple frames**, each with its own panel and album
+- **SD card installation:** insert the card, power on, done
+
+## What changes on the frame
+
+> [!IMPORTANT]
+> After the installation you manage the frame **only through Home Assistant or directly on the device**. The original phone app, sending photos with it, the cloud and the manufacturer's updates no longer work with this frame.
+
+- **Telemetry to the manufacturer is completely removed:** the Frameo app, the Adups FOTA update service and the Rockchip update service are no longer part of the firmware, including their permissions and entries.
+- **Bloatware is removed:** the factory test apps are gone as well.
+- **No account, no cloud:** photos and settings stay between the frame and your Home Assistant.
+
+## Quick start
+
+1. **Install the integration.** In HACS, add `https://github.com/PfisterDaniel/home-assistant-panel` under "Custom repositories" as an "Integration", download "Panel" and restart Home Assistant. Then add the "Panel" integration under "Settings > Devices & services".
+2. **Create the installation card.** Open "Panel" in the sidebar and download the card builder "Panel Karte", or get it here: [macOS](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-macOS.zip), [Windows x64 and ARM](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-Windows.exe). It downloads the latest firmware and writes the card (4 GB or larger).
+3. **Flash the frame.** Insert the card into the powered-off frame and switch it on. Remove the card once it says "Fertig" (done).
+4. **Pair.** Press "Pair frame" in Home Assistant and enter the code in the frame's setup assistant.
+
+> [!WARNING]
+> The installation replaces the frame's software and erases all data on it. You can only go back to the original software if you made a [backup](docs/en/development.md#backing-up-the-original) first.
+
+## Documentation
+
+- [User manual](docs/en/manual.md): installation, operation, all settings, troubleshooting
+- [For developers](docs/en/development.md): structure, building, firmware, releases
+- [Changelog](CHANGELOG.md)
+
+## Supported devices
+
+| Device | Factory firmware | Status |
+|---|---|---|
+| Frameo GBZK-Y1000 (Rockchip RK3326, 1280 x 800, model `RAM`) | `RAM_S101_20251229`, Android 8.1 | works |
+
+Before writing, the card checks whether hardware and factory firmware match. On other devices it shows "Different device" and writes nothing. "Test only" lets you check this beforehand without any risk.
+
+## Repository layout
+
+| Folder | Content |
+|---|---|
+| `custom_components/wandpanel` | Home Assistant integration |
+| `app` | Launcher for the frame (Kotlin) |
+| `firmware` | Scripts for backup, firmware and card image |
+| `builder/macos`, `builder/windows` | Card builder "Panel Karte" |
+| `docs` | Manuals in German and English |
+
+The frame, the integration and the card builder are available in German and English.
+
+This project is not affiliated with Home Assistant or Frameo. Third-party components are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+License: [MIT](LICENSE), © 2026 Daniel Lippert. It covers the code in this repository, not the parts of Android and of the manufacturer contained in the firmware image.

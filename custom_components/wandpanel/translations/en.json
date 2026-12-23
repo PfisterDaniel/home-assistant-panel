@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Panel",
+        "description": "Turns digital photo frames running the Panel launcher into wall panels: a slideshow of your pictures, your dashboard on tap, and scheduled standby.\n\nAdds the sidebar entry \"Panel\", where you upload pictures, pair frames and change their settings. Each frame also becomes a device with entities for automations."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Connected"
+      }
+    },
+    "switch": {
+      "standby": {
+        "name": "Scheduled sleep"
+      },
+      "fill": {
+        "name": "Fill frame"
+      },
+      "clock": {
+        "name": "Show clock"
+      },
+      "weather": {
+        "name": "Show weather"
+      },
+      "caption": {
+        "name": "Show caption"
+      },
+      "collage": {
+        "name": "Collage mode"
+      },
+      "faces": {
+        "name": "Keep faces in frame"
+      }
+    },
+    "time": {
+      "from": {
+        "name": "Sleep from"
+      },
+      "to": {
+        "name": "Wake up at"
+      }
+    },
+    "number": {
+      "slide": {
+        "name": "Seconds per picture"
+      },
+      "idle": {
+        "name": "Return to slideshow"
+      },
+      "brightness": {
+        "name": "Brightness"
+      },
+      "volume": {
+        "name": "Video volume"
+      }
+    },
+    "text": {
+      "url": {
+        "name": "Dashboard address"
+      }
+    },
+    "select": {
+      "panel": {
+        "name": "Panel"
+      },
+      "theme": {
+        "name": "Dashboard appearance",
+        "state": {
+          "dark": "Dark",
+          "light": "Light"
+        }
+      },
+      "background": {
+        "name": "Background",
+        "state": {
+          "blur": "Blurred",
+          "black": "Black",
+          "gradient": "Gradient"
+        }
+      },
+      "order": {
+        "name": "Order",
+        "state": {
+          "random": "Random",
+          "added": "Date added",
+          "taken": "Date taken"
+        }
+      },
+      "video": {
+        "name": "Video playback",
+        "state": {
+          "loop": "Loop",
+          "once": "Play once",
+          "next": "Play once and continue"
+        }
+      },
+      "album": {
+        "name": "Album"
+      }
+    },
+    "sensor": {
+      "cpu": {
+        "name": "CPU load"
+      },
+      "ram": {
+        "name": "Memory use"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "storage": {
+        "name": "Free storage"
+      },
+      "wifi": {
+        "name": "Wi-Fi signal"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# Bauergebnisse
+.gradle/
+.kotlin/
+build/
+bin/
+obj/
+out/
+/firmware/out/
+*.app/
+__pycache__/
+
+# Sicherungen und Abbilder des Rahmens, Protokolle
+/backup/
+*.img
+*.log
+/log
+protokoll*.txt
+
+# Nur auf diesem Rechner
+local.properties
+.idea/
+*.iml
+.DS_Store
+.claude/
+.vs/
+*.keystore
+*.jks
+
+# Fruehere Hilfsskripte und Dateien des Herstellers
+/setup/
+/mac/
+/firmware/SHA256SUMS
+/firmware/wandpanel-karte.json

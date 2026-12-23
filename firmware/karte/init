@@ -1,0 +1,135 @@
+#!/bin/busybox sh
+# Laeuft statt Android, wenn der Rahmen von der Installationskarte startet.
+# Schreibt nur, wenn in modus.txt auf der Karte genau "installieren" steht. Bootloader, Kernel und Recovery bleiben unberuehrt.
+# PROBE=<Ordner>: Pruefung am laufenden Rahmen gegen Dateien statt gegen den internen Speicher.
+B=${BUSYBOX:-/bin/busybox}
+R=${RAMDISK:-}
+FB=${FB:-/dev/graphics/fb0}
+for a in cat cut dd grep head ls md5sum mkdir mount umount reboot rm sleep sync tr; do alias $a="$B $a"; done
+
+if [ -z "$PROBE" ]; then
+  mkdir -p /proc /sys /dev /karte /ziel
+  mount -t proc proc /proc
+  mount -t sysfs sysfs /sys
+  mount -t devtmpfs dev /dev
+  [ -e "$FB" ] || FB=/dev/fb0
+  echo 0 > /sys/class/graphics/fb0/blank
+  echo 0 > /sys/class/backlight/backlight/bl_power
+  echo 160 > /sys/class/backlight/backlight/brightness
+fi
+
+log() { echo "wandpanel-karte: $*"; [ -z "$PROBE" ] && echo "wandpanel-karte: $*" > /dev/kmsg; }
+# Der Kernel zeigt noch das Bild des Bootloaders. Erst ein erzwungenes Setzen des Modus schaltet auf den Bildspeicher um,
+# ebenso das Schliessen des letzten Zugriffs auf die Grafik.
+umschalten() {
+  echo 32 > /sys/class/graphics/fb0/bits_per_pixel
+  { : < /dev/dri/card0; } 2>/dev/null
+  echo 0 > /sys/class/graphics/fb0/blank
+  AN=1
+}
+zeige() { log "Anzeige $1"; cat "$R/bilder/$1" > "$FB"; [ -n "$PROBE$AN" ] || umschalten; }
+# Protokoll auf die Karte, falls die Anzeige fehlt
+protokoll() {
+  mount -o remount,rw /karte 2>/dev/null || return
+  { echo "Ergebnis: $1, Modus: $MODUS"; ls -l /dev/fb0 /dev/dri; cat /sys/class/graphics/fb0/virtual_size /sys/class/graphics/fb0/bits_per_pixel
+    mount -t debugfs debugfs /sys/kernel/debug; cat /sys/kernel/debug/dri/0/summary; $B dmesg | $B tail -n 250; } > /karte/protokoll.txt 2>&1
+  sync
+}
+# Balken: Zeilen aus dem Bild mit vollem Balken uebernehmen, das Bild liegt um 90 Grad gedreht
+balken() { dd if="$R/bilder/$1-voll" of="$FB" bs=3200 skip=240 seek=240 count=$(($2 * 8)) conv=notrunc 2>/dev/null; }
+ende() {
+  zeige "$1"
+  [ -n "$PROBE" ] && exit 0
+  protokoll "$1"
+  umount /ziel 2>/dev/null; umount /karte 2>/dev/null; sync
+  while [ -n "$KARTE" ] && [ -e "/sys/class/block/$KARTE" ]; do sleep 1; done
+  [ -z "$KARTE" ] && while true; do sleep 60; done
+  sleep 2; reboot -f
+  while true; do sleep 60; done
+}
+# Partition ueber ihren Namen finden: teil <Geraet> <Name>
+teil() {
+  if [ -n "$PROBE" ]; then [ -e "$PROBE/$2" ] && echo "$PROBE/$2"; return; fi
+  for u in /sys/class/block/$1*/uevent; do
+    grep -q "^PARTNAME=$2\$" "$u" 2>/dev/null && echo "/dev/$(grep '^DEVNAME=' "$u" | cut -d= -f2)" && return
+  done
+}
+anfang() { dd if="$1" bs=4096 count="$2" 2>/dev/null | md5sum | cut -c1-32; }
+
+zeige start
+if [ -n "$PROBE" ]; then K=$PROBE/karte; else
+  K=/karte
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    P=$(teil mmcblk PANEL); [ -n "$P" ] && [ -b /dev/rknand0 ] && break; sleep 1
+  done
+  [ -z "$P" ] && ende fehler-karte
+  KARTE=${P#/dev/}
+  mount -t vfat -o ro "$P" /karte || ende fehler-karte
+fi
+. "$K/angaben.txt" || ende fehler-karte
+MODUS=$(head -n 1 "$K/modus.txt" | tr -d '\r\n ')
+log "Version $VERSION, Modus $MODUS"
+
+# Nur Geraete, zu denen System und Vendor passen
+for n in kernel boot resource system vendor userdata cache; do [ -n "$(teil rknand $n)" ] || { log "$n fehlt"; ende fehler-geraet; }; done
+if [ -z "$PROBE" ]; then
+  for x in "system $SYSTEM_BYTES" "vendor $VENDOR_BYTES"; do
+    set -- $x; d=$(teil rknand $1); [ "$(($(cat /sys/class/block/${d#/dev/}/size) / 2048))" = "$(($2 / 1048576))" ] || { log "Groesse $1"; ende fehler-geraet; }
+  done
+fi
+[ "$(anfang "$(teil rknand kernel)" $KERNEL_4K)" = "$KERNEL_MD5" ] || { log "Kernel anders"; ende fehler-geraet; }
+[ "$(anfang "$(teil rknand boot)" $BOOT_4K)" = "$BOOT_MD5" ] || { log "Boot anders"; ende fehler-geraet; }
+[ "$(anfang "$(teil rknand resource)" $DTB_4K)" = "$DTB_MD5" ] || { log "Geraetebaum anders"; ende fehler-geraet; }
+
+SYS=$(teil rknand system); VEN=$(teil rknand vendor); RES=$(teil rknand resource)
+if [ -z "$PROBE" ] && [ "$MODUS" = installieren ] && mount -t ext4 -o ro,noload "$SYS" /ziel; then
+  grep -q "^ro.build.display.id=Panel $VERSION\$" /ziel/build.prop && ALT=1
+  umount /ziel
+  [ -n "$ALT" ] && ende bereits
+fi
+
+# Dateien auf der Karte unversehrt? Erst danach wird irgendetwas geschrieben.
+zeige karte
+pruefe() { # Datei, Pruefsumme, Bytes, Bild, Balken von, bis
+  s=$(md5sum "$1" | cut -c1-32); balken $4 $6; [ "$s" = "$2" ]
+}
+pruefe "$K/vendor.img" $VENDOR_MD5 0 karte 0 17 || ende fehler-karte
+pruefe "$K/system.img" $SYSTEM_MD5 0 karte 17 100 || ende fehler-karte
+[ "$(md5sum "$K/logo.bmp" | cut -c1-32)" = "$LOGO_MD5" ] || ende fehler-karte
+[ "$MODUS" = installieren ] || ende test
+
+schreibe() { # Quelle, Ziel, Bytes, erster 4-MB-Block, Balken von, bis
+  n=$(($3 / 4194304)); i=$4
+  while [ $i -lt $n ]; do
+    dd if="$1" of="$2" bs=4194304 skip=$i seek=$i count=8 conv=notrunc 2>/dev/null || ende fehler-schreiben
+    i=$((i + 8)); [ $i -gt $n ] && i=$n
+    balken schreiben $(($5 + ($6 - $5) * i / n))
+  done
+}
+zeige schreiben
+# Der Anfang des Systems kommt zuletzt: Wird die Installation unterbrochen, gilt sie nicht als fertig.
+dd if=/dev/zero of="$SYS" bs=4194304 count=1 conv=notrunc 2>/dev/null || ende fehler-schreiben
+schreibe "$K/vendor.img" "$VEN" $VENDOR_BYTES 0 0 17
+schreibe "$K/system.img" "$SYS" $SYSTEM_BYTES 1 17 100
+for s in 200 2203; do dd if="$K/logo.bmp" of="$RES" bs=512 seek=$s conv=notrunc 2>/dev/null || ende fehler-schreiben; done
+sync
+
+if [ -z "$PROBE" ]; then
+  # Benutzerdaten des Werkssystems entfernen, beim naechsten Start kommt der Einrichtungsassistent
+  for n in userdata cache; do
+    mount -t ext4 "$(teil rknand $n)" /ziel || ende fehler-schreiben
+    for f in /ziel/* /ziel/.[!.]*; do case "$f" in */lost+found) ;; *) rm -rf "$f" ;; esac; done
+    umount /ziel || ende fehler-schreiben
+  done
+fi
+dd if="$K/system.img" of="$SYS" bs=4194304 count=1 conv=notrunc 2>/dev/null || ende fehler-schreiben
+sync; echo 3 > /proc/sys/vm/drop_caches
+
+zeige vergleichen
+lies() { dd if="$1" bs=4194304 count=$(($2 / 4194304)) 2>/dev/null | md5sum | cut -c1-32; }
+kaputt() { dd if=/dev/zero of="$SYS" bs=4194304 count=1 conv=notrunc 2>/dev/null; sync; ende fehler-schreiben; }
+[ "$(lies "$VEN" $VENDOR_BYTES)" = "$VENDOR_MD5" ] || kaputt
+balken vergleichen 17
+[ "$(lies "$SYS" $SYSTEM_BYTES)" = "$SYSTEM_MD5" ] || kaputt
+balken vergleichen 100
+ende fertig

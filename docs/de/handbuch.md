@@ -1,0 +1,267 @@
+# Benutzerhandbuch
+
+[English](../en/manual.md) | **Deutsch**
+
+1. [Was sich am Rahmen ändert](#was-sich-am-rahmen-ändert)
+1. [Voraussetzungen](#voraussetzungen)
+2. [Integration installieren](#integration-installieren)
+3. [Installationskarte erstellen](#installationskarte-erstellen)
+4. [Rahmen bespielen](#rahmen-bespielen)
+5. [Rahmen einrichten und koppeln](#rahmen-einrichten-und-koppeln)
+6. [Panels](#panels)
+7. [Bilder und Alben](#bilder-und-alben)
+8. [Bedienung am Rahmen](#bedienung-am-rahmen)
+9. [Alle Einstellungen](#alle-einstellungen)
+10. [Entitäten und Automationen](#entitäten-und-automationen)
+11. [Aktualisieren](#aktualisieren)
+12. [Sichern und Wiederherstellen](#sichern-und-wiederherstellen)
+13. [Hilfe bei Problemen](#hilfe-bei-problemen)
+14. [Zugriff und Datenhaltung](#zugriff-und-datenhaltung)
+
+Die Sprache des Rahmens wählst du im ersten Schritt des Einrichtungsassistenten, Home Assistant zeigt die Integration in der Sprache des angemeldeten Benutzers. Die Installationskarte zeigt Deutsch und Englisch.
+
+## Was sich am Rahmen ändert
+
+> [!IMPORTANT]
+> Nach der Installation verwaltest du den Rahmen **nur noch über Home Assistant oder direkt am Gerät**. Zurück geht es nur mit einer vorher erstellten [Sicherung des Originals](entwicklung.md#sicherung-des-originals).
+
+| Vorher | Nachher |
+|---|---|
+| Fotos über die Frameo-App auf dem Handy senden | Fotos in Home Assistant hochladen oder per USB auf den Rahmen kopieren |
+| Einstellungen in der App oder am Rahmen | Einstellungen in Home Assistant oder am Rahmen |
+| Konto und Cloud des Herstellers | Kein Konto, keine Cloud |
+| Updates vom Hersteller | Updates aus diesem Projekt |
+
+**Entfernt sind Telemetrie und Bloatware des Herstellers:** die Frameo-App mit ihrer Cloud-Anbindung, der Updatedienst Adups FOTA, der Updatedienst von Rockchip und die Test-Apps aus dem Werk, samt ihren Rechten und Systemeinträgen. Sie sind nicht nur abgeschaltet, sondern nicht mehr in der Firmware enthalten.
+
+## Voraussetzungen
+
+- Bilderrahmen Frameo GBZK-Y1000 (10 Zoll) mit der Werksfirmware `RAM_S101_20251229`
+- Home Assistant ab 2026.3 im selben Netzwerk wie der Rahmen
+- microSD-Karte ab 4 GB und ein Kartenleser
+- Computer mit macOS ab 14 oder Windows 10/11
+
+## Integration installieren
+
+**Über HACS**
+
+1. HACS öffnen, oben rechts über das Menü „Benutzerdefinierte Repositories“ wählen.
+2. `https://github.com/PfisterDaniel/home-assistant-panel` eintragen, Typ „Integration“.
+3. „Panel“ suchen, herunterladen und Home Assistant neu starten.
+4. „Einstellungen > Geräte & Dienste > Integration hinzufügen“ öffnen und „Panel“ wählen.
+
+**Von Hand:** Den Ordner `custom_components/wandpanel` nach `<config>/custom_components/wandpanel` kopieren, neu starten und mit Schritt 4 weitermachen.
+
+Danach steht „Panel“ in der Seitenleiste.
+
+## Installationskarte erstellen
+
+1. In Home Assistant „Panel“ öffnen und unter „Neuen Rahmen vorbereiten“ das Programm für deinen Computer laden.
+2. Programm starten. Es ist nicht bei Apple oder Microsoft registriert, deshalb kommt beim ersten Start eine Rückfrage:
+   - **macOS:** ZIP entpacken und „Panel Karte“ öffnen. Nach der Meldung „Systemeinstellungen > Datenschutz & Sicherheit“ öffnen und unten „Dennoch öffnen“ wählen.
+   - **Windows:** Bei „Der Computer wurde durch Windows geschützt“ auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken. Danach die Abfrage nach Administratorrechten bestätigen, ohne sie lässt sich keine Karte beschreiben.
+3. Speicherkarte einstecken und in der Liste auswählen. Angeboten werden nur Wechselmedien von 3 bis 256 GB.
+4. Verwendung wählen:
+   - **Installieren:** Die Karte bespielt jeden passenden Rahmen beim Einschalten **ohne Rückfrage**.
+   - **Nur testen:** Die Karte prüft nur, ob der Rahmen passt, und schreibt nichts.
+5. „Karte beschreiben“ drücken und das Löschen der Karte bestätigen. macOS fragt danach nach deinem Passwort.
+
+Beim ersten Mal lädt das Programm rund 700 MB, für die nächste Karte ist die Firmware schon da. Nach dem Schreiben wird die Karte vollständig zurückgelesen und ausgeworfen.
+
+![Panel Karte](../bilder/panel-karte.png)
+
+## Rahmen bespielen
+
+> [!WARNING]
+> Alle Fotos und Einstellungen auf dem Rahmen gehen dabei verloren. Während der Installation den Strom nicht trennen.
+
+1. Rahmen ausschalten und das Netzteil ziehen. Ein Neustart genügt nicht, der Rahmen startet nur nach echtem Einschalten von der Karte.
+2. Karte einstecken, Netzteil anschließen und einschalten.
+3. Der Rahmen zeigt nacheinander „Der Rahmen wird geprüft“, „Karte wird geprüft“, „Home Assistant Panel wird installiert“ und „Installation wird geprüft“. Das dauert einige Minuten.
+4. Bei „Fertig“ die Karte entfernen, der Rahmen startet dann neu. Der erste Start dauert länger.
+
+| Installation läuft | Installation fertig |
+|---|---|
+| ![Installation läuft](../bilder/installation.png) | ![Installation fertig](../bilder/installation-fertig.png) |
+
+| Anzeige | Bedeutung |
+|---|---|
+| Test bestanden | Testkarte: Rahmen und Karte passen, es wurde nichts geschrieben |
+| Bereits installiert | Diese Version ist schon auf dem Rahmen |
+| Karte nicht lesbar | Karte neu beschreiben, bei Wiederholung eine andere nehmen |
+| Anderes Gerät | Hardware oder Werksfirmware passen nicht, es wurde nichts geschrieben |
+| Installation fehlgeschlagen | Strom trennen und mit eingesteckter Karte erneut starten |
+
+Bewahre eine Karte zum Installieren beschriftet auf: Sie bespielt jeden passenden Rahmen, in dem sie beim Einschalten steckt. Ein Rahmen mit derselben Version bleibt unverändert.
+
+## Rahmen einrichten und koppeln
+
+Nach der Installation startet der Einrichtungsassistent. Mit „Zurück“ kommst du jederzeit einen Schritt zurück.
+
+**1. Sprache wählen.** „Sprache / Language“ antippen, um zwischen Deutsch und Englisch zu wechseln. Mit angeschlossenem USB-Speicher lässt sich hier auch eine Sicherung einspielen.
+
+![Schritt 1: Willkommen](../bilder/einrichtung-1-de.png)
+
+**2. WLAN verbinden.** WLAN einschalten, dein Netzwerk antippen und das Passwort eingeben.
+
+![Schritt 2: WLAN](../bilder/einrichtung-2-de.png)
+
+**3. Datum und Zeit prüfen.** Mit „Automatisch einstellen“ kommt die Uhrzeit aus dem Netzwerk. Zeitzone und Wochenbeginn bei Bedarf anpassen.
+
+![Schritt 3: Datum und Zeit](../bilder/einrichtung-3-de.png)
+
+**4. Namen vergeben.** Unter diesem Namen erscheint der Rahmen in Home Assistant.
+
+![Schritt 4: Name und Ort](../bilder/einrichtung-4-de.png)
+
+**5. Code in Home Assistant holen.** Dort in der Seitenleiste „Panel“ öffnen und „Rahmen koppeln“ drücken. Der Code gilt 10 Minuten und für einen Rahmen.
+
+![Kopplungscode in Home Assistant](../bilder/ha-koppeln-de.png)
+
+**6. Koppeln.** Am Rahmen das gefundene Home Assistant antippen. Wird keines gefunden, die Adresse eingeben, zum Beispiel `http://192.168.1.10:8123`. Dann den Code eintragen und „Weiter“ drücken. Zugangsdaten sind nicht nötig.
+
+![Schritt 5: Home Assistant](../bilder/einrichtung-5-de.png)
+
+**7. Fertig.** Die Übersicht zeigt, was eingerichtet ist. „Fertig“ startet die Diashow.
+
+![Schritt 6: Fertig](../bilder/einrichtung-6-de.png)
+
+**8. Panel zuweisen.** Der Rahmen steht jetzt auf der Seite „Panel“ und als Gerät in Home Assistant. Lege ein [Panel](#panels) an und tippe darunter den Rahmen an. Danach öffnet ein Tippen auf die Diashow das Dashboard.
+
+![Rahmen auf der Seite „Panel“](../bilder/ha-rahmen-de.png)
+
+Den Assistenten kannst du später unter „Hilfe“ erneut starten, neu koppeln geht unter „Home Assistant“.
+
+## Panels
+
+![Dashboard auf dem Rahmen](../bilder/dashboard-de.png)
+
+Ein Panel ist ein Dashboard nur für die Rahmen. Es erscheint nicht in der Seitenleiste und lässt sich am Rahmen nicht verlassen.
+
+1. Auf der Seite „Panel“ unter „Panels“ auf „Neues Panel“ drücken, leer oder als Kopie eines vorhandenen Dashboards.
+2. Mit „Bearbeiten“ im gewohnten Editor von Home Assistant gestalten.
+3. Darunter die Rahmen antippen, die es zeigen sollen.
+
+Öffnen lassen sich Panels nur auf den Rahmen und durch Administratoren. Andere Benutzer sehen sie nicht und bekommen ihren Inhalt nicht geliefert.
+
+**Tipps für die Gestaltung:** Das Display hat 1280 x 800 Punkte im Querformat. Mehrere Ansichten erscheinen oben als Reiter. Der Rahmen hat 1 GB Arbeitsspeicher, deshalb sind wenige große Karten flüssiger als viele kleine.
+
+**Schneller Modus:** Der Rahmen lädt nur die Karten seines Panels und die Entitäten, die darin genannt sind oder zum selben Gerät gehören. Fehlt auf dem Rahmen etwas, das im Browser zu sehen ist, schalte den Modus beim Rahmen unter „Mein Bilderrahmen“ ab.
+
+**Hell oder dunkel:** Vorgabe ist dunkel. Umstellen lässt es sich je Rahmen auf der Seite „Panel“, am Rahmen unter „Home Assistant“ oder über die Entität „Darstellung des Dashboards“.
+
+## Bilder und Alben
+
+![Bilder auf der Seite „Panel“](../bilder/ha-bilder-de.png)
+
+- **Hochladen:** Auf der Seite „Panel“ Fotos in den Bereich „Bilder“ ziehen oder auswählen. Die Rahmen holen sie sich von selbst.
+- **Auswahl je Rahmen:** Unter jedem Bild wählst du, auf welchen Rahmen es läuft.
+- **Anpassen:** Bilder drehen, vergrößern und verschieben. Das Original bleibt unverändert.
+- **Beschreibung:** Text zum Bild, auf Wunsch in der Diashow sichtbar.
+- **Alben:** Ein Foto darf in mehreren Alben liegen. Welches Album ein Rahmen zeigt, steht in seinen Einstellungen unter „Diashow“. „Alle Fotos“ hebt die Auswahl auf.
+
+Weitere Wege am Rahmen unter „Fotos verwalten“: vom Computer über USB, von USB-Stick oder Speicherkarte importieren oder direkt davon abspielen.
+
+## Bedienung am Rahmen
+
+![Diashow](../bilder/diashow-de.jpg)
+
+| Geste | Wirkung |
+|---|---|
+| Diashow antippen | Dashboard öffnen |
+| 2 Sekunden oben links halten | Einstellungen öffnen |
+| Display im Schlafmodus berühren | Aufwecken |
+
+Ohne Berührung kehrt der Rahmen nach einstellbarer Zeit zur Diashow zurück.
+
+## Alle Einstellungen
+
+![Einstellungen am Rahmen](../bilder/einstellungen-de.png)
+
+Einstellungen mit **HA** lassen sich auch auf der Seite „Panel“ ändern. Bei gleichzeitiger Änderung gilt der Wert aus Home Assistant.
+
+| Bereich | Einstellungen |
+|---|---|
+| Mein Bilderrahmen | Name und Ort (HA), Wetterstandort, Temperatureinheit, Datum, Uhrzeit und Zeitzone, 24-Stunden-Format, Wochenbeginn, Ruhen, Neu starten, Ausschalten |
+| Home Assistant | Verbindung, Koppeln, Adresse, nur das Dashboard zeigen, Darstellung hell oder dunkel (HA), Zurück zur Diashow (HA) |
+| Fotos verwalten | Speicher, Meine Fotos, Alben, Übertragung vom Computer, Import und Export, Wiedergabe von externem Speicher |
+| Anzeige | Helligkeit (HA), Schlafmodus nach Zeitplan (HA), Textgröße, Anzeigegröße |
+| Diashow | Album, Anzeigedauer, Rahmen füllen, Gesichter im Bild halten, Hintergrund, Reihenfolge, Beschreibung, Uhr, Wetter, Collage, Videowiedergabe (alles HA) |
+| WLAN | Ein und Aus, Details, Netzwerke |
+| Benachrichtigungen | Hinweise am oberen Rand |
+| Sichern und Wiederherstellen | Sicherung auf USB-Speicher, automatische Sicherung, Zurücksetzen |
+| Hilfe | Kurzanleitung, Einrichtungsassistent |
+| Über | Versionen, Netzwerk, ADB-Zugang, Android-Einstellungen |
+
+## Entitäten und Automationen
+
+| Typ | Bedeutung |
+|---|---|
+| `binary_sensor` | Verbunden |
+| `switch` | Schlafmodus nach Zeitplan, Rahmen füllen, Uhr, Wetter, Beschreibung, Collage, Gesichter im Bild halten |
+| `time` | Schlafen ab, Aufwachen um (erster Zeitplan) |
+| `number` | Sekunden pro Bild, Rückkehr zur Diashow, Helligkeit, Videolautstärke |
+| `select` | Panel, Album, Darstellung des Dashboards, Hintergrund, Reihenfolge, Videowiedergabe |
+| `sensor` | CPU-Auslastung, RAM-Auslastung, Temperatur, freier Speicher, WLAN-Signal |
+| `text` | Dashboard-Adresse |
+
+Beispiel: tagsüber hell, abends dunkel. Den Namen der Entität findest du beim Gerät unter „Einstellungen > Geräte & Dienste > Panel“.
+
+```yaml
+automation:
+  - alias: Panel hell am Tag
+    triggers:
+      - trigger: sun
+        event: sunrise
+        id: light
+      - trigger: sun
+        event: sunset
+        id: dark
+    actions:
+      - action: select.select_option
+        target:
+          entity_id: select.flur_darstellung_des_dashboards
+        data:
+          option: "{{ trigger.id }}"
+```
+
+## Aktualisieren
+
+- **Integration:** über HACS, danach Home Assistant neu starten.
+- **Rahmen, ohne Datenverlust:** `Panel-Launcher.apk` aus dem [neuesten Release](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest) laden, Rahmen per USB verbinden und installieren:
+
+  ```bash
+  adb install -r -g Panel-Launcher.apk
+  ```
+
+- **Rahmen, vollständig:** neue Installationskarte erstellen. Das setzt den Rahmen zurück, sichere vorher seine Einstellungen.
+
+## Sichern und Wiederherstellen
+
+Unter „Sichern und Wiederherstellen“ schreibt der Rahmen seine Einstellungen und Fotos auf einen USB-Stick oder eine Speicherkarte, auf Wunsch einmal am Tag automatisch. Nach einer Neuinstallation spielst du sie dort wieder ein.
+
+Bilder, Alben und Einstellungen aus Home Assistant sind in dessen Backup enthalten.
+
+## Hilfe bei Problemen
+
+| Problem | Lösung |
+|---|---|
+| Rahmen startet normal statt von der Karte | Netzteil ziehen, einige Sekunden warten und mit Karte wieder einschalten. Ein Neustart über das Menü genügt nicht. |
+| Karte erscheint nicht in „Panel Karte“ | Karte neu einstecken, anderen Leser versuchen. Schreibschutzschalter am Adapter prüfen. |
+| macOS: „erlaubt der App den Zugriff auf Wechselmedien nicht“ | „Systemeinstellungen > Datenschutz & Sicherheit > Dateien & Ordner“ für „Panel Karte“ einschalten |
+| „Die Karte liefert andere Daten, als geschrieben wurden“ | Die Karte ist defekt, eine andere nehmen |
+| Installation bricht ab oder die Anzeige bleibt stehen | Auf der Karte liegt danach `protokoll.txt`. Bitte einem Fehlerbericht beilegen. |
+| Rahmen findet Home Assistant nicht | Beide müssen im selben Netzwerk sein. Sonst Adresse von Hand eingeben. |
+| Dashboard lädt nicht | Läuft Home Assistant? Unter „Home Assistant“ die Verbindung prüfen, sonst neu koppeln |
+| Karte im Dashboard bleibt leer | „Schneller Modus“ für diesen Rahmen abschalten |
+| Entität „nicht verfügbar“ | Der Launcher auf dem Rahmen ist zu alt für diese Einstellung, siehe [Aktualisieren](#aktualisieren) |
+
+Fehler bitte unter [Issues](https://github.com/PfisterDaniel/home-assistant-panel/issues) melden, mit Version von Rahmen und Integration.
+
+## Zugriff und Datenhaltung
+
+- Bilder liegen in `<config>/wandpanel`, die Angaben zu den Rahmen in `.storage/wandpanel`, Zugangsschlüssel nur als Prüfsumme. Beim Entfernen der Integration werden die Bilder gelöscht.
+- Zur Anmeldung legt die Integration den Benutzer „Panel“ an: ohne Passwort, ohne Administratorrechte und nur im lokalen Netzwerk. Wird ein Rahmen entfernt, endet sein Zugang.
+- Nach der Installation per Karte ist ADB eingeschaltet. Ein neuer Computer muss am Display einmal bestätigt werden. Abschalten geht unter „Über > ADB-Zugang“. Wie ab Werk lässt sich über ADB Root-Zugriff erlangen.
+- Zum Hersteller baut der Rahmen keine Verbindung mehr auf. Der Launcher spricht nur mit deinem Home Assistant, auch die Gesichtserkennung läuft auf dem Rahmen.
+- Das zugrunde liegende Android fragt weiterhin die Uhrzeit ab und prüft nach dem Verbinden mit dem WLAN den Internetzugang. Der Rahmen läuft auch ohne Internet, solange er Home Assistant erreicht.

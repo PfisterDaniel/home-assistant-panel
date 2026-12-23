@@ -1,0 +1,267 @@
+# User manual
+
+**English** | [Deutsch](../de/handbuch.md)
+
+1. [What changes on the frame](#what-changes-on-the-frame)
+1. [Requirements](#requirements)
+2. [Install the integration](#install-the-integration)
+3. [Create the installation card](#create-the-installation-card)
+4. [Flash the frame](#flash-the-frame)
+5. [Set up and pair the frame](#set-up-and-pair-the-frame)
+6. [Panels](#panels)
+7. [Images and albums](#images-and-albums)
+8. [Using the frame](#using-the-frame)
+9. [All settings](#all-settings)
+10. [Entities and automations](#entities-and-automations)
+11. [Updating](#updating)
+12. [Backup and restore](#backup-and-restore)
+13. [Troubleshooting](#troubleshooting)
+14. [Access and data](#access-and-data)
+
+Home Assistant shows the integration in the language of the signed-in user. On the frame you choose the language in the first step of the setup assistant. The installation card shows German and English.
+
+## What changes on the frame
+
+> [!IMPORTANT]
+> After the installation you manage the frame **only through Home Assistant or directly on the device**. The only way back is a [backup of the original](development.md#backing-up-the-original) made beforehand.
+
+| Before | After |
+|---|---|
+| Send photos with the Frameo app on the phone | Upload photos in Home Assistant or copy them to the frame via USB |
+| Settings in the app or on the frame | Settings in Home Assistant or on the frame |
+| Account and cloud of the manufacturer | No account, no cloud |
+| Updates from the manufacturer | Updates from this project |
+
+**The manufacturer's telemetry and bloatware are removed:** the Frameo app with its cloud connection, the Adups FOTA update service, the Rockchip update service and the factory test apps, including their permissions and system entries. They are not just disabled, they are no longer part of the firmware.
+
+## Requirements
+
+- Frameo GBZK-Y1000 photo frame (10 inch) with factory firmware `RAM_S101_20251229`
+- Home Assistant 2026.3 or later on the same network as the frame
+- microSD card of 4 GB or more and a card reader
+- Computer with macOS 14 or later, or Windows 10/11
+
+## Install the integration
+
+**Using HACS**
+
+1. Open HACS and choose "Custom repositories" from the menu at the top right.
+2. Enter `https://github.com/PfisterDaniel/home-assistant-panel`, type "Integration".
+3. Search for "Panel", download it and restart Home Assistant.
+4. Open "Settings > Devices & services > Add integration" and choose "Panel".
+
+**Manually:** Copy the folder `custom_components/wandpanel` to `<config>/custom_components/wandpanel`, restart and continue with step 4.
+
+"Panel" now appears in the sidebar.
+
+## Create the installation card
+
+1. Open "Panel" in Home Assistant and download the program for your computer under "Prepare a new frame".
+2. Start the program. It is not registered with Apple or Microsoft, so you are asked the first time:
+   - **macOS:** Unpack the ZIP and open "Panel Karte". After the message, open "System Settings > Privacy & Security" and choose "Open Anyway" at the bottom.
+   - **Windows:** If "Windows protected your PC" appears, click "More info" and "Run anyway". Then confirm the request for administrator rights, which are required to write a card.
+3. Insert the SD card and select it from the list. Only removable media from 3 to 256 GB are offered.
+4. Choose the purpose:
+   - **Install:** The card flashes every matching frame at power-on **without asking**.
+   - **Test only:** The card only checks whether the frame matches and writes nothing.
+5. Press "Write card" and confirm that the card will be erased. macOS then asks for your password.
+
+The first time, the program downloads about 700 MB. For the next card the firmware is already there. After writing, the card is read back completely and ejected.
+
+![Card builder](../bilder/panel-karte-en.png)
+
+## Flash the frame
+
+> [!WARNING]
+> All photos and settings on the frame will be lost. Do not disconnect the power during installation.
+
+1. Switch the frame off and unplug the power supply. A restart is not enough, the frame only boots from the card after a real power-on.
+2. Insert the card, connect the power supply and switch the frame on.
+3. The frame shows in turn that it is checking the frame, checking the card, installing and verifying. This takes a few minutes.
+4. When it says "Done", remove the card. The frame then restarts. The first start takes longer.
+
+| Installation running | Installation done |
+|---|---|
+| ![Installation running](../bilder/installation.png) | ![Installation done](../bilder/installation-fertig.png) |
+
+| Display | Meaning |
+|---|---|
+| Test passed | Test card: frame and card match, nothing was written |
+| Already installed | This version is already on the frame |
+| Card not readable | Write the card again, use another one if it happens again |
+| Different device | Hardware or factory firmware do not match, nothing was written |
+| Installation failed | Disconnect the power and start again with the card inserted |
+
+Label an installation card and keep it separate: it flashes every matching frame it is in at power-on. A frame that already has the same version stays unchanged.
+
+## Set up and pair the frame
+
+After the installation the setup assistant starts. "Back" takes you to the previous step at any time.
+
+**1. Choose the language.** The assistant starts in German. Tap "Sprache / Language" and choose "English". With USB storage connected you can also restore a backup here.
+
+![Step 1: Welcome](../bilder/einrichtung-1-en.png)
+
+**2. Connect to Wi-Fi.** Turn on Wi-Fi, tap your network and enter the password.
+
+![Step 2: Wi-Fi](../bilder/einrichtung-2-en.png)
+
+**3. Check date and time.** With "Set automatically" the time comes from the network. Adjust time zone and first day of the week if necessary.
+
+![Step 3: Date and time](../bilder/einrichtung-3-en.png)
+
+**4. Enter a name.** The frame appears in Home Assistant under this name.
+
+![Step 4: Name and location](../bilder/einrichtung-4-en.png)
+
+**5. Get the code in Home Assistant.** Open "Panel" in the sidebar and press "Pair frame". The code is valid for 10 minutes and for one frame.
+
+![Pairing code in Home Assistant](../bilder/ha-koppeln-en.png)
+
+**6. Pair.** On the frame, tap the Home Assistant that was found. If none is found, enter the address, for example `http://192.168.1.10:8123`. Then enter the code and press "Next". No credentials are needed.
+
+![Step 5: Home Assistant](../bilder/einrichtung-5-en.png)
+
+**7. Done.** The overview shows what has been set up. "Done" starts the slideshow.
+
+![Step 6: Done](../bilder/einrichtung-6-en.png)
+
+**8. Assign a panel.** The frame now appears on the "Panel" page and as a device in Home Assistant. Create a [panel](#panels) and tap the frame below it. After that, a tap on the slideshow opens the dashboard.
+
+![Frame on the Panel page](../bilder/ha-rahmen-en.png)
+
+You can start the assistant again later under "Help" and pair again under "Home Assistant".
+
+## Panels
+
+![Dashboard on the frame](../bilder/dashboard-en.png)
+
+A panel is a dashboard for the frames only. It does not appear in the sidebar and cannot be left on the frame.
+
+1. On the "Panel" page, press "New panel" under "Panels", either empty or as a copy of an existing dashboard.
+2. Press "Edit" to design it in the usual Home Assistant editor.
+3. Below it, tap the frames that should show it.
+
+Panels can only be opened on the frames and by administrators. Other users do not see them and do not receive their content.
+
+**Design tips:** The display has 1280 x 800 pixels in landscape. Several views appear as tabs at the top. The frame has 1 GB of memory, so a few large cards run smoother than many small ones.
+
+**Fast mode:** The frame only loads the cards of its panel and the entities that are named in it or belong to the same device. If something is missing on the frame that you can see in the browser, switch this mode off for the frame under "My frame".
+
+**Dark or light:** The default is dark. Change it per frame on the "Panel" page, on the frame under "Home Assistant", or with the entity "Dashboard appearance".
+
+## Images and albums
+
+![Images on the Panel page](../bilder/ha-bilder-en.png)
+
+- **Upload:** Drag photos into the "Images" section of the "Panel" page or select them. The frames fetch them on their own.
+- **Selection per frame:** Below each image you choose the frames it is shown on.
+- **Adjust:** Rotate, enlarge and move images. The original stays unchanged.
+- **Caption:** Text for the image, optionally shown in the slideshow.
+- **Albums:** A photo can be in several albums. Which album a frame shows is set under "Slideshow" in its settings. "All photos" removes the selection.
+
+More ways on the frame under "Manage photos": transfer from a computer via USB, import from a USB stick or SD card, or play directly from it.
+
+## Using the frame
+
+![Slideshow](../bilder/diashow-en.jpg)
+
+| Gesture | Effect |
+|---|---|
+| Tap the slideshow | Open the dashboard |
+| Hold the top left corner for 2 seconds | Open the settings |
+| Touch the display in sleep mode | Wake up |
+
+Without a touch the frame returns to the slideshow after an adjustable time.
+
+## All settings
+
+![Settings on the frame](../bilder/einstellungen-en.png)
+
+Settings marked **HA** can also be changed on the "Panel" page. If both change at the same time, the value from Home Assistant wins.
+
+| Section | Settings |
+|---|---|
+| My frame | Name and location (HA), weather location, temperature unit, date, time and time zone, 24-hour format, first day of the week, rest, restart, power off |
+| Home Assistant | Connection, pairing, address, show only the dashboard, dark or light (HA), return to slideshow (HA) |
+| Manage photos | Storage, my photos, albums, transfer from computer, import and export, playback from external storage |
+| Display | Brightness (HA), sleep mode on schedule (HA), text size, display size |
+| Slideshow | Album, duration, fill frame, keep faces in view, background, order, caption, clock, weather, collage, video playback (all HA) |
+| Wi-Fi | On and off, details, networks |
+| Notifications | Notes at the top edge |
+| Backup and restore | Backup to USB storage, automatic backup, reset |
+| Help | Short guide, setup assistant |
+| About | Versions, network, ADB access, Android settings |
+
+## Entities and automations
+
+| Type | Meaning |
+|---|---|
+| `binary_sensor` | Connected |
+| `switch` | Sleep mode on schedule, fill frame, clock, weather, caption, collage, keep faces in view |
+| `time` | Sleep from, wake up at (first schedule) |
+| `number` | Seconds per image, return to slideshow, brightness, video volume |
+| `select` | Panel, album, dashboard appearance, background, order, video playback |
+| `sensor` | CPU usage, RAM usage, temperature, free storage, Wi-Fi signal |
+| `text` | Dashboard address |
+
+Example: light during the day, dark in the evening. You find the entity name on the device under "Settings > Devices & services > Panel".
+
+```yaml
+automation:
+  - alias: Panel light by day
+    triggers:
+      - trigger: sun
+        event: sunrise
+        id: light
+      - trigger: sun
+        event: sunset
+        id: dark
+    actions:
+      - action: select.select_option
+        target:
+          entity_id: select.hallway_dashboard_appearance
+        data:
+          option: "{{ trigger.id }}"
+```
+
+## Updating
+
+- **Integration:** with HACS, then restart Home Assistant.
+- **Frame, keeping all data:** download `Panel-Launcher.apk` from the [latest release](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest), connect the frame via USB and install it:
+
+  ```bash
+  adb install -r -g Panel-Launcher.apk
+  ```
+
+- **Frame, completely:** create a new installation card. This resets the frame, so back up its settings first.
+
+## Backup and restore
+
+Under "Backup and restore" the frame writes its settings and photos to a USB stick or SD card, automatically once a day if you like. After a new installation you restore them there.
+
+Images, albums and settings from Home Assistant are part of the Home Assistant backup.
+
+## Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| Frame starts normally instead of from the card | Unplug the power supply, wait a few seconds and switch on again with the card inserted. A restart from the menu is not enough. |
+| Card does not appear in the card builder | Insert the card again, try another reader. Check the write-protect switch on the adapter. |
+| macOS "does not let the app access removable media" | Turn it on for "Panel Karte" under "System Settings > Privacy & Security > Files & Folders" |
+| "The card returns different data than was written" | The card is defective, use another one |
+| Installation stops or the display freezes | The card then contains `protokoll.txt`. Please attach it to your report. |
+| Frame does not find Home Assistant | Both must be on the same network. Otherwise enter the address manually. |
+| Dashboard does not load | Is Home Assistant running? Check the connection under "Home Assistant", otherwise pair again |
+| A card on the dashboard stays empty | Switch off "Fast mode" for this frame |
+| Entity "unavailable" | The launcher on the frame is too old for this setting, see [Updating](#updating) |
+
+Please report bugs under [Issues](https://github.com/PfisterDaniel/home-assistant-panel/issues) and include the versions of the frame and the integration.
+
+## Access and data
+
+- Images are stored in `<config>/wandpanel`, frame details in `.storage/wandpanel`, access keys only as hashes. Removing the integration deletes the images.
+- For signing in, the integration creates the user "Panel": no password, no administrator rights and only on the local network. When a frame is removed, its access ends.
+- After an installation from the card, ADB is switched on. A new computer has to be confirmed once on the display. Switch it off under "About > ADB access". As shipped from the factory, root access is available through ADB.
+- The frame no longer connects to the manufacturer. The launcher only talks to your Home Assistant, face detection runs on the frame.
+- The underlying Android still queries the time and checks for internet access after connecting to Wi-Fi. The frame also works without internet as long as it reaches Home Assistant.

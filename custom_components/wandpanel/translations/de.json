@@ -1,0 +1,126 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Panel",
+        "description": "Macht digitale Bilderrahmen mit dem Panel-Launcher zu Panels: Diashow mit deinen Bildern, Dashboard beim Antippen, Standby nach Zeitplan.\n\nIn der Seitenleiste entsteht der Eintrag „Panel“. Dort lädst du Bilder hoch, koppelst Rahmen und stellst sie ein. Jeder Rahmen wird außerdem ein Gerät mit Entitäten für Automationen."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Verbunden"
+      }
+    },
+    "switch": {
+      "standby": {
+        "name": "Schlafmodus nach Zeitplan"
+      },
+      "fill": {
+        "name": "Rahmen füllen"
+      },
+      "clock": {
+        "name": "Uhr anzeigen"
+      },
+      "weather": {
+        "name": "Wetter anzeigen"
+      },
+      "caption": {
+        "name": "Beschreibung anzeigen"
+      },
+      "collage": {
+        "name": "Collage-Modus"
+      },
+      "faces": {
+        "name": "Gesichter im Bild halten"
+      }
+    },
+    "time": {
+      "from": {
+        "name": "Schlafen ab"
+      },
+      "to": {
+        "name": "Aufwachen um"
+      }
+    },
+    "number": {
+      "slide": {
+        "name": "Sekunden pro Bild"
+      },
+      "idle": {
+        "name": "Rückkehr zur Diashow"
+      },
+      "brightness": {
+        "name": "Helligkeit"
+      },
+      "volume": {
+        "name": "Videolautstärke"
+      }
+    },
+    "text": {
+      "url": {
+        "name": "Dashboard-Adresse"
+      }
+    },
+    "select": {
+      "panel": {
+        "name": "Panel"
+      },
+      "theme": {
+        "name": "Darstellung des Dashboards",
+        "state": {
+          "dark": "Dunkel",
+          "light": "Hell"
+        }
+      },
+      "background": {
+        "name": "Hintergrund",
+        "state": {
+          "blur": "Unscharf",
+          "black": "Schwarz",
+          "gradient": "Farbiger Verlauf"
+        }
+      },
+      "order": {
+        "name": "Reihenfolge",
+        "state": {
+          "random": "Zufall",
+          "added": "Hinzugefügt am",
+          "taken": "Aufnahmedatum"
+        }
+      },
+      "video": {
+        "name": "Videowiedergabe",
+        "state": {
+          "loop": "Wiederholen",
+          "once": "Einmal abspielen",
+          "next": "Einmal abspielen und fortfahren"
+        }
+      },
+      "album": {
+        "name": "Album"
+      }
+    },
+    "sensor": {
+      "cpu": {
+        "name": "CPU-Auslastung"
+      },
+      "ram": {
+        "name": "RAM-Auslastung"
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "storage": {
+        "name": "Freier Speicher"
+      },
+      "wifi": {
+        "name": "WLAN-Signal"
+      }
+    }
+  }
+}
