@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Panel",
+        "title": "Home Assistant Panel",
         "description": "Macht digitale Bilderrahmen mit dem Panel-Launcher zu Panels: Diashow mit deinen Bildern, Dashboard beim Antippen, Standby nach Zeitplan.\n\nIn der Seitenleiste entsteht der Eintrag „Panel“. Dort lädst du Bilder hoch, koppelst Rahmen und stellst sie ein. Jeder Rahmen wird außerdem ein Gerät mit Entitäten für Automationen."
       }
     },

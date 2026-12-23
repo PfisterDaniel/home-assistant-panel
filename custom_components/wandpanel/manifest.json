@@ -1,6 +1,6 @@
 {
   "domain": "wandpanel",
-  "name": "Panel",
+  "name": "Home Assistant Panel",
   "codeowners": [
     "@PfisterDaniel"
   ],

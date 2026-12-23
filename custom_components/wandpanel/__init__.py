@@ -37,8 +37,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     store = PanelStore(hass)
     await store.async_load()
     hass.data[DOMAIN] = store
-    if entry.title in ("Wandpanel Bilderrahmen", "Wandpanel"):  # Namen bis 3.1 und bis 3.6
-        hass.config_entries.async_update_entry(entry, title="Panel")
+    if entry.title in ("Wandpanel Bilderrahmen", "Wandpanel", "Panel"):  # Namen bis 3.1, bis 3.6 und bis 4.0.0
+        hass.config_entries.async_update_entry(entry, title="Home Assistant Panel")
     await access.async_rename_user(hass, store)
     await panel_custom.async_register_panel(
         hass,

@@ -44,7 +44,7 @@ Macht aus dem digitalen Bilderrahmen **Frameo GBZK-Y1000** (10 Zoll, Android 8.1
 
 ## Schnellstart
 
-1. **Integration installieren.** Unter „Einstellungen > Marketplace“ oben rechts „Aus Link hinzufügen“ (Add from link) wählen, `https://github.com/PfisterDaniel/home-assistant-panel` eintragen, „Panel“ installieren und Home Assistant neu starten. Vor Home Assistant 2026.11 geht das über HACS. Danach unter „Einstellungen > Geräte & Dienste“ die Integration „Panel“ hinzufügen.
+1. **Integration installieren.** Unter „Einstellungen > Marketplace“ oben rechts „Aus Link hinzufügen“ (Add from link) wählen, `https://github.com/PfisterDaniel/home-assistant-panel` eintragen, „Home Assistant Panel“ installieren und Home Assistant neu starten. Vor Home Assistant 2026.11 geht das über HACS. Danach unter „Einstellungen > Geräte & Dienste“ die Integration „Home Assistant Panel“ hinzufügen.
 2. **Installationskarte erstellen.** In der Seitenleiste „Panel“ öffnen und „Panel Karte“ laden, oder direkt hier: [macOS](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-macOS.zip), [Windows x64 und ARM](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-Windows.exe). Das Programm lädt die neueste Firmware und beschreibt die Karte (ab 4 GB).
 3. **Rahmen bespielen.** Karte in den ausgeschalteten Rahmen stecken und einschalten. Nach „Fertig“ die Karte entfernen.
 4. **Koppeln.** In Home Assistant auf „Rahmen koppeln“ drücken und den Code im Einrichtungsassistenten des Rahmens eingeben.

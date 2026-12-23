@@ -59,12 +59,12 @@ Die Sprache des Rahmens wählst du im ersten Schritt des Einrichtungsassistenten
 
 1. Als Administrator „Einstellungen > Marketplace“ öffnen und oben rechts „Aus Link hinzufügen“ (Add from link) wählen.
 2. `https://github.com/PfisterDaniel/home-assistant-panel` eintragen und hinzufügen. Ist noch kein GitHub-Konto verbunden, führt Home Assistant durch die Verbindung.
-3. „Panel“ öffnen, installieren und Home Assistant neu starten.
-4. „Einstellungen > Geräte & Dienste > Integration hinzufügen“ öffnen und „Panel“ wählen.
+3. „Home Assistant Panel“ öffnen, installieren und Home Assistant neu starten.
+4. „Einstellungen > Geräte & Dienste > Integration hinzufügen“ öffnen und „Home Assistant Panel“ wählen.
 
 **Von Hand:** Den Ordner `custom_components/wandpanel` nach `<config>/custom_components/wandpanel` kopieren, neu starten und mit Schritt 4 weitermachen.
 
-**Bis Home Assistant 2026.10:** In HACS oben rechts „Benutzerdefinierte Repositories“ wählen, die Adresse als Typ „Integration“ eintragen und „Panel“ herunterladen. Weiter mit Schritt 4.
+**Bis Home Assistant 2026.10:** In HACS oben rechts „Benutzerdefinierte Repositories“ wählen, die Adresse als Typ „Integration“ eintragen und „Home Assistant Panel“ herunterladen. Weiter mit Schritt 4.
 
 Danach steht „Panel“ in der Seitenleiste.
 
