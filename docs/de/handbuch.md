@@ -66,7 +66,7 @@ Die Sprache des Rahmens wählst du im ersten Schritt des Einrichtungsassistenten
 
 **Bis Home Assistant 2026.10:** In HACS oben rechts „Benutzerdefinierte Repositories“ wählen, die Adresse als Typ „Integration“ eintragen und „Home Assistant Panel“ herunterladen. Weiter mit Schritt 4.
 
-Danach steht „Panel“ in der Seitenleiste.
+Danach in der Seitenleiste auf „Panel“ klicken. Dort koppelst du Rahmen, legst Panels an und lädst Bilder hoch, nicht unter „Geräte & Dienste“. Fehlt der Eintrag, die Seite im Browser neu laden.
 
 ## Installationskarte erstellen
 

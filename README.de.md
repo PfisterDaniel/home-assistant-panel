@@ -45,9 +45,13 @@ Macht aus dem digitalen Bilderrahmen **Frameo GBZK-Y1000** (10 Zoll, Android 8.1
 ## Schnellstart
 
 1. **Integration installieren.** Unter „Einstellungen > Marketplace“ oben rechts „Aus Link hinzufügen“ (Add from link) wählen, `https://github.com/PfisterDaniel/home-assistant-panel` eintragen, „Home Assistant Panel“ installieren und Home Assistant neu starten. Vor Home Assistant 2026.11 geht das über HACS. Danach unter „Einstellungen > Geräte & Dienste“ die Integration „Home Assistant Panel“ hinzufügen.
-2. **Installationskarte erstellen.** In der Seitenleiste „Panel“ öffnen und „Panel Karte“ laden, oder direkt hier: [macOS](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-macOS.zip), [Windows x64 und ARM](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-Windows.exe). Das Programm lädt die neueste Firmware und beschreibt die Karte (ab 4 GB).
-3. **Rahmen bespielen.** Karte in den ausgeschalteten Rahmen stecken und einschalten. Nach „Fertig“ die Karte entfernen.
-4. **Koppeln.** In Home Assistant auf „Rahmen koppeln“ drücken und den Code im Einrichtungsassistenten des Rahmens eingeben.
+2. **„Panel“ in der Seitenleiste öffnen.** Nach der Installation steht dort der neue Eintrag „Panel“. Auf dieser Seite koppelst du Rahmen, legst Panels an, lädst Bilder hoch und änderst die Einstellungen. Unter „Geräte & Dienste“ gibt es dafür keinen Knopf. Fehlt der Eintrag, die Seite im Browser neu laden.
+
+   ![Seite „Panel“ mit Kopplungscode](docs/bilder/ha-koppeln-de.png)
+
+3. **Installationskarte erstellen.** Auf der Seite „Panel“ das Programm „Panel Karte“ laden, oder direkt hier: [macOS](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-macOS.zip), [Windows x64 und ARM](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-Windows.exe). Das Programm lädt die neueste Firmware und beschreibt die Karte (ab 4 GB).
+4. **Rahmen bespielen.** Karte in den ausgeschalteten Rahmen stecken und einschalten. Nach „Fertig“ die Karte entfernen.
+5. **Koppeln.** In der Seitenleiste auf „Panel“ klicken, oben rechts „Rahmen koppeln“ drücken und den Code im Einrichtungsassistenten des Rahmens eingeben.
 
 > [!WARNING]
 > Die Installation ersetzt die Software des Rahmens und löscht alle Daten darauf. Ein Zurück zur Originalsoftware gibt es nur mit einer vorher erstellten [Sicherung](docs/de/entwicklung.md#sicherung-des-originals).

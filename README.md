@@ -45,9 +45,13 @@ Turns the **Frameo GBZK-Y1000** digital photo frame (10 inch, Android 8.1) into 
 ## Quick start
 
 1. **Install the integration.** Open "Settings > Marketplace", select "Add from link" at the top right, enter `https://github.com/PfisterDaniel/home-assistant-panel`, install "Home Assistant Panel" and restart Home Assistant. Before Home Assistant 2026.11, use HACS instead. Then add the "Home Assistant Panel" integration under "Settings > Devices & services".
-2. **Create the installation card.** Open "Panel" in the sidebar and download the card builder "Panel Karte", or get it here: [macOS](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-macOS.zip), [Windows x64 and ARM](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-Windows.exe). It downloads the latest firmware and writes the card (4 GB or larger).
-3. **Flash the frame.** Insert the card into the powered-off frame and switch it on. Remove the card once it says "Fertig" (done).
-4. **Pair.** Press "Pair frame" in Home Assistant and enter the code in the frame's setup assistant.
+2. **Open "Panel" in the sidebar.** After the installation, the sidebar has a new item "Panel". On this page you pair frames, create panels, upload pictures and change the settings. There is no button for this under "Devices & services". If the item is missing, reload the page in your browser.
+
+   ![The "Panel" page with a pairing code](docs/bilder/ha-koppeln-en.png)
+
+3. **Create the installation card.** On the "Panel" page, download the card builder "Panel Karte", or get it here: [macOS](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-macOS.zip), [Windows x64 and ARM](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest/download/Panel-Karte-Windows.exe). It downloads the latest firmware and writes the card (4 GB or larger).
+4. **Flash the frame.** Insert the card into the powered-off frame and switch it on. Remove the card once it says "Fertig" (done).
+5. **Pair.** Click "Panel" in the sidebar, press "Pair frame" at the top right and enter the code in the frame's setup assistant.
 
 > [!WARNING]
 > The installation replaces the frame's software and erases all data on it. You can only go back to the original software if you made a [backup](docs/en/development.md#backing-up-the-original) first.

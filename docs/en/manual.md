@@ -66,7 +66,7 @@ Home Assistant shows the integration in the language of the signed-in user. On t
 
 **Up to Home Assistant 2026.10:** In HACS, choose "Custom repositories" at the top right, enter the address with type "Integration" and download "Home Assistant Panel". Continue with step 4.
 
-"Panel" now appears in the sidebar.
+Then click "Panel" in the sidebar. This is where you pair frames, create panels and upload pictures, not under "Devices & services". If the item is missing, reload the page in your browser.
 
 ## Create the installation card
 
