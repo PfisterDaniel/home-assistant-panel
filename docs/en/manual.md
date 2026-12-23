@@ -2,6 +2,7 @@
 
 **English** | [Deutsch](../de/handbuch.md)
 
+1. [Tested device and disclaimer](#tested-device-and-disclaimer)
 1. [What changes on the frame](#what-changes-on-the-frame)
 1. [Requirements](#requirements)
 2. [Install the integration](#install-the-integration)
@@ -19,6 +20,17 @@
 14. [Access and data](#access-and-data)
 
 Home Assistant shows the integration in the language of the signed-in user. On the frame you choose the language in the first step of the setup assistant. The installation card shows German and English.
+
+## Tested device and disclaimer
+
+> [!CAUTION]
+> This project was developed and tested **only with the Frameo GBZK-Y1000 photo frame** (10 inch, Rockchip RK3326, factory firmware `RAM_S101_20251229`). Other models, including other Frameo frames, are not supported.
+
+- **Use at your own risk.** To the extent permitted by law, no liability is accepted for damage to the device, data loss, outages or consequential damage.
+- **No warranty.** Software and instructions are provided without any promise of function, freedom from errors or fitness for a particular purpose. There is no entitlement to support or updates.
+- **Modification of the device.** The installation replaces the manufacturer's software. The frame may become unusable, and warranty claims against the manufacturer may be lost.
+- **Back up first.** Photos and settings are lost. The only way back to the original software is your own [backup](development.md#backing-up-the-original).
+- **Not an official product.** The project is not affiliated with Frameo, the manufacturer of the frame or Home Assistant. Trademarks belong to their owners.
 
 ## What changes on the frame
 

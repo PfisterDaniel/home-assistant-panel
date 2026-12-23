@@ -31,6 +31,17 @@ Macht aus dem digitalen Bilderrahmen **Frameo GBZK-Y1000** (10 Zoll, Android 8.1
 - **Bloatware ist entfernt:** Auch die Test-Apps aus dem Werk sind nicht mehr enthalten.
 - **Kein Konto, keine Cloud:** Fotos und Einstellungen bleiben zwischen Rahmen und deinem Home Assistant.
 
+## Getestetes Gerät und Haftungsausschluss
+
+> [!CAUTION]
+> Dieses Projekt wurde **ausschließlich mit dem Bilderrahmen Frameo GBZK-Y1000** (10 Zoll, Rockchip RK3326, Werksfirmware `RAM_S101_20251229`) entwickelt und getestet. Andere Modelle, auch andere Rahmen mit Frameo, werden nicht unterstützt.
+
+- **Nutzung auf eigene Gefahr.** Für Schäden am Gerät, Datenverlust, Ausfälle oder Folgeschäden wird keine Haftung übernommen, soweit gesetzlich zulässig.
+- **Keine Gewähr.** Software und Anleitungen werden ohne Zusage von Funktion, Fehlerfreiheit oder Eignung für einen bestimmten Zweck bereitgestellt. Es besteht kein Anspruch auf Support oder Updates.
+- **Eingriff in das Gerät.** Die Installation ersetzt die Software des Herstellers. Dabei kann der Rahmen unbrauchbar werden, und Garantieansprüche gegenüber dem Hersteller können entfallen.
+- **Vorher sichern.** Fotos und Einstellungen gehen verloren. Zurück zur Originalsoftware geht es nur mit einer eigenen [Sicherung](docs/de/entwicklung.md#sicherung-des-originals).
+- **Kein offizielles Produkt.** Das Projekt steht in keiner Verbindung zu Frameo, dem Hersteller des Rahmens oder Home Assistant. Genannte Marken gehören ihren Inhabern.
+
 ## Schnellstart
 
 1. **Integration installieren.** In HACS unter „Benutzerdefinierte Repositories“ `https://github.com/PfisterDaniel/home-assistant-panel` als „Integration“ eintragen, „Panel“ herunterladen und Home Assistant neu starten. Danach unter „Einstellungen > Geräte & Dienste“ die Integration „Panel“ hinzufügen.

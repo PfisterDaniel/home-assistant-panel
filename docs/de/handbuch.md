@@ -2,6 +2,7 @@
 
 [English](../en/manual.md) | **Deutsch**
 
+1. [Getestetes Gerät und Haftungsausschluss](#getestetes-gerät-und-haftungsausschluss)
 1. [Was sich am Rahmen ändert](#was-sich-am-rahmen-ändert)
 1. [Voraussetzungen](#voraussetzungen)
 2. [Integration installieren](#integration-installieren)
@@ -19,6 +20,17 @@
 14. [Zugriff und Datenhaltung](#zugriff-und-datenhaltung)
 
 Die Sprache des Rahmens wählst du im ersten Schritt des Einrichtungsassistenten, Home Assistant zeigt die Integration in der Sprache des angemeldeten Benutzers. Die Installationskarte zeigt Deutsch und Englisch.
+
+## Getestetes Gerät und Haftungsausschluss
+
+> [!CAUTION]
+> Dieses Projekt wurde **ausschließlich mit dem Bilderrahmen Frameo GBZK-Y1000** (10 Zoll, Rockchip RK3326, Werksfirmware `RAM_S101_20251229`) entwickelt und getestet. Andere Modelle, auch andere Rahmen mit Frameo, werden nicht unterstützt.
+
+- **Nutzung auf eigene Gefahr.** Für Schäden am Gerät, Datenverlust, Ausfälle oder Folgeschäden wird keine Haftung übernommen, soweit gesetzlich zulässig.
+- **Keine Gewähr.** Software und Anleitungen werden ohne Zusage von Funktion, Fehlerfreiheit oder Eignung für einen bestimmten Zweck bereitgestellt. Es besteht kein Anspruch auf Support oder Updates.
+- **Eingriff in das Gerät.** Die Installation ersetzt die Software des Herstellers. Dabei kann der Rahmen unbrauchbar werden, und Garantieansprüche gegenüber dem Hersteller können entfallen.
+- **Vorher sichern.** Fotos und Einstellungen gehen verloren. Zurück zur Originalsoftware geht es nur mit einer eigenen [Sicherung](entwicklung.md#sicherung-des-originals).
+- **Kein offizielles Produkt.** Das Projekt steht in keiner Verbindung zu Frameo, dem Hersteller des Rahmens oder Home Assistant. Genannte Marken gehören ihren Inhabern.
 
 ## Was sich am Rahmen ändert
 

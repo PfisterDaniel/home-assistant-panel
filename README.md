@@ -31,6 +31,17 @@ Turns the **Frameo GBZK-Y1000** digital photo frame (10 inch, Android 8.1) into 
 - **Bloatware is removed:** the factory test apps are gone as well.
 - **No account, no cloud:** photos and settings stay between the frame and your Home Assistant.
 
+## Tested device and disclaimer
+
+> [!CAUTION]
+> This project was developed and tested **only with the Frameo GBZK-Y1000 photo frame** (10 inch, Rockchip RK3326, factory firmware `RAM_S101_20251229`). Other models, including other Frameo frames, are not supported.
+
+- **Use at your own risk.** To the extent permitted by law, no liability is accepted for damage to the device, data loss, outages or consequential damage.
+- **No warranty.** Software and instructions are provided without any promise of function, freedom from errors or fitness for a particular purpose. There is no entitlement to support or updates.
+- **Modification of the device.** The installation replaces the manufacturer's software. The frame may become unusable, and warranty claims against the manufacturer may be lost.
+- **Back up first.** Photos and settings are lost. The only way back to the original software is your own [backup](docs/en/development.md#backing-up-the-original).
+- **Not an official product.** The project is not affiliated with Frameo, the manufacturer of the frame or Home Assistant. Trademarks belong to their owners.
+
 ## Quick start
 
 1. **Install the integration.** In HACS, add `https://github.com/PfisterDaniel/home-assistant-panel` under "Custom repositories" as an "Integration", download "Panel" and restart Home Assistant. Then add the "Panel" integration under "Settings > Devices & services".
