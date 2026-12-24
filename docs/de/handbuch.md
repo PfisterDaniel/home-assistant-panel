@@ -211,7 +211,8 @@ Einstellungen mit **HA** lassen sich auch auf der Seite „Wandpanel“ ändern.
 
 | Typ | Bedeutung |
 |---|---|
-| `binary_sensor` | Verbunden |
+| `binary_sensor` | Verbunden, Alarm (an, solange eine Alarmmeldung auf dem Rahmen steht) |
+| `notify` | Alarm senden |
 | `switch` | Schlafmodus nach Zeitplan, Rahmen füllen, Uhr, Wetter, Beschreibung, Collage, Gesichter im Bild halten |
 | `time` | Schlafen ab, Aufwachen um (erster Zeitplan) |
 | `number` | Sekunden pro Bild, Rückkehr zur Diashow, Helligkeit, Videolautstärke |
@@ -237,6 +238,34 @@ automation:
           entity_id: select.flur_darstellung_des_dashboards
         data:
           option: "{{ trigger.id }}"
+```
+
+### Alarmmeldungen
+
+Ein Alarm füllt den ganzen Bildschirm, weckt den Rahmen aus dem Standby und bleibt stehen, bis ihn jemand am Rahmen quittiert oder Home Assistant ihn beendet. Danach geht der Rahmen zurück in den vorherigen Zustand.
+
+- **Direkt senden:** beim Gerät die Entität „Alarm senden“ öffnen, Titel und Nachricht eingeben.
+- **In Automationen:** die Aktion „Alarm an Rahmen senden“ (`wandpanel.send_alarm`). Zusätzlich wählbar sind Stufe (Alarm rot, Warnung orange, Hinweis blau), Symbol, Lautstärke und Dauer in Sekunden.
+- **Beenden:** die Aktion „Alarm beenden“ (`wandpanel.end_alarm`).
+
+Die Entität „Alarm“ zeigt im Attribut `ended_by`, ob der letzte Alarm am Rahmen quittiert wurde (`acknowledged`), abgelaufen ist (`timeout`) oder von Home Assistant beendet wurde (`home_assistant`).
+
+```yaml
+automation:
+  - alias: Wasser im Keller
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.keller_wasser
+        to: "on"
+    actions:
+      - action: wandpanel.send_alarm
+        target:
+          entity_id: notify.flur_alarm_senden
+        data:
+          title: Wasser im Keller
+          message: Der Sensor an der Waschmaschine meldet Feuchtigkeit.
+          level: alarm
+          icon: water
 ```
 
 ## Aktualisieren

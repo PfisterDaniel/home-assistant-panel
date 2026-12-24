@@ -12,11 +12,11 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
-from . import access, http, lean, sprache
+from . import access, http, lean, notify, sprache
 from .const import DOMAIN, PANEL_URL, STATIC_URL, VERSION
 from .store import PanelStore
 
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH, Platform.TEXT, Platform.TIME]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.NOTIFY, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH, Platform.TEXT, Platform.TIME]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -30,6 +30,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     http.register(hass)
     access.protect(hass)
     lean.protect(hass)
+    notify.register(hass)
     return True
 
 
@@ -57,7 +58,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         return False
     frontend.async_remove_panel(hass, PANEL_URL)
-    hass.data.pop(DOMAIN, None)
+    hass.data.pop(DOMAIN).close()
     return True
 
 

@@ -25,6 +25,7 @@ from homeassistant.core import callback, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
+from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
@@ -237,12 +238,14 @@ class Frame:
         self.version: str | None = None
         self.login: str | None = data.get("login")  # ID des Refresh-Tokens fuer das Dashboard
         self.lean: bool = data.get("lean", True)  # nur Karten und Entitaeten des Panels laden
+        self.alarm: dict[str, Any] | None = data.get("alarm")  # steht gerade auf dem Rahmen
+        self.alarm_end: str | None = None  # wodurch der letzte Alarm endete
         self.status: dict[str, float] = {}  # Messwerte des Geraets
         self.albums: list[str] = []  # Alben mit Fotos, die nur auf dem Rahmen liegen
         self.base: str | None = None  # Adresse, unter der dieser Rahmen Home Assistant erreicht
 
     def data(self) -> dict[str, Any]:
-        return {"id": self.id, "name": self.name, "token": self.token, "settings": self.settings, "rev": self.rev, "login": self.login, "lean": self.lean}
+        return {"id": self.id, "name": self.name, "token": self.token, "settings": self.settings, "rev": self.rev, "login": self.login, "lean": self.lean, "alarm": self.alarm}
 
     @property
     def online(self) -> bool:
@@ -321,6 +324,7 @@ class PanelStore:
         self._code: str | None = None
         self._code_until = 0.0
         self._code_tries = 0
+        self._alarm_timers: dict[str, Callable[[], None]] = {}
 
     async def async_load(self) -> None:
         data = await self._store.async_load() or {}
@@ -331,6 +335,54 @@ class PanelStore:
             self._panels = data["panels"]
         else:  # was die Rahmen bisher zeigen, wird beim ersten Mal uebernommen
             self._panels = [p for p in dict.fromkeys(f.path for f in self.frames.values()) if self._dashboard(p)]
+
+        for frame in self.frames.values():
+            self._alarm_timer(frame)
+
+    def close(self) -> None:
+        for cancel in self._alarm_timers.values():
+            cancel()
+        self._alarm_timers.clear()
+
+    # Alarmmeldungen
+
+    def _alarm_timer(self, frame: Frame) -> None:
+        if cancel := self._alarm_timers.pop(frame.id, None):
+            cancel()
+        if frame.alarm is None or (until := frame.alarm["until"]) is None:
+            return
+
+        async def expired(_now: Any) -> None:
+            self._alarm_timers.pop(frame.id, None)
+            await self.async_alarm_end(frame, "timeout")
+
+        self._alarm_timers[frame.id] = async_call_later(self.hass, max(0, until - time.time()), expired)
+
+    async def async_alarm(self, frame: Frame, alarm: dict[str, Any], duration: int) -> None:
+        """Alarm auf den Rahmen bringen, ein vorhandener wird ersetzt. duration 0 = bis er quittiert wird."""
+        frame.alarm = {**alarm, "id": secrets.token_hex(8), "sent": time.time(), "until": time.time() + duration if duration else None}
+        frame.alarm_end = None
+        await self._alarm_changed(frame)
+
+    async def async_alarm_end(self, frame: Frame, by: str, alarm_id: Any = None) -> None:
+        if frame.alarm is None or alarm_id not in (None, frame.alarm["id"]):
+            return
+        frame.alarm = None
+        frame.alarm_end = by
+        await self._alarm_changed(frame)
+
+    async def _alarm_changed(self, frame: Frame) -> None:
+        self._alarm_timer(frame)
+        async_dispatcher_send(self.hass, SIGNAL_UPDATE)  # zuerst zum Rahmen, dann auf die Platte
+        if frame.id in self.frames:
+            await self._save()
+
+    def alarm_for(self, frame: Frame) -> dict[str, Any] | None:
+        """Fuer den Rahmen mit Restzeit und Alter statt Uhrzeiten, seine Uhr kann falsch gehen."""
+        if (a := frame.alarm) is None:
+            return None
+        left = None if a["until"] is None else max(1, round(a["until"] - time.time()))
+        return {k: a[k] for k in ("id", "title", "message", "level", "icon", "volume")} | {"left": left, "age": max(0, round(time.time() - a["sent"]))}
 
     def _existing(self, images: list[dict[str, Any]]) -> list[dict[str, Any]]:
         self.root.mkdir(parents=True, exist_ok=True)
@@ -397,7 +449,7 @@ class PanelStore:
 
     def stamp(self, frame: Frame) -> str:
         """Aendert sich, sobald der Rahmen etwas abholen soll."""
-        state = [frame.rev, frame.lean, self.panels().get(frame.path), self.meta(frame)]
+        state = [frame.rev, frame.lean, self.panels().get(frame.path), self.meta(frame), frame.alarm and frame.alarm["id"]]
         return hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest()[:16]
 
     async def async_wait(self, frame: Frame, stamp: Any) -> bool:

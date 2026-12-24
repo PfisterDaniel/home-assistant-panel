@@ -233,6 +233,8 @@ class SyncView(HomeAssistantView):
         data = await _json(request)
         rev = data.get("rev")
         frame.base = f"{request.scheme}://{request.host}"
+        if isinstance(done := data.get("alarm_done"), str):
+            await store.async_alarm_end(frame, "acknowledged", done)
         await store.async_sync(
             frame,
             rev if isinstance(rev, int) else -1,
@@ -244,7 +246,7 @@ class SyncView(HomeAssistantView):
         await store.async_views(frame, data.get("views"))
         await store.async_albums(frame, data.get("own_albums", []), data.get("albums"))
         need = await lean.async_lean(request.app[KEY_HASS], frame.path) if frame.lean else None
-        return self.json({"stamp": store.stamp(frame), "lean": {"key": need.key, "skip": need.skip} if need else {}, "views": True, "login": True, "albums": True, "panel": store.panels().get(frame.path, ""), "rev": frame.rev, "settings": frame.settings, "images": store.images_for(frame), "meta": store.meta(frame), "weather": store.weather(frame)})
+        return self.json({"stamp": store.stamp(frame), "alarm": store.alarm_for(frame), "lean": {"key": need.key, "skip": need.skip} if need else {}, "views": True, "login": True, "albums": True, "panel": store.panels().get(frame.path, ""), "rev": frame.rev, "settings": frame.settings, "images": store.images_for(frame), "meta": store.meta(frame), "weather": store.weather(frame)})
 
 
 class WaitView(HomeAssistantView):

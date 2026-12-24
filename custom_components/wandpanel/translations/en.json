@@ -14,6 +14,33 @@
     "binary_sensor": {
       "online": {
         "name": "Connected"
+      },
+      "alarm_active": {
+        "name": "Alarm",
+        "state_attributes": {
+          "title": {
+            "name": "Title"
+          },
+          "message": {
+            "name": "Text"
+          },
+          "level": {
+            "name": "Level",
+            "state": {
+              "alarm": "Alarm",
+              "warning": "Warning",
+              "info": "Notice"
+            }
+          },
+          "ended_by": {
+            "name": "Ended by",
+            "state": {
+              "acknowledged": "Acknowledged on the frame",
+              "home_assistant": "Home Assistant",
+              "timeout": "Timeout"
+            }
+          }
+        }
       }
     },
     "switch": {
@@ -121,6 +148,76 @@
       "wifi": {
         "name": "Wi-Fi signal"
       }
+    },
+    "notify": {
+      "alarm": {
+        "name": "Send alarm"
+      }
+    }
+  },
+  "selector": {
+    "alarm_level": {
+      "options": {
+        "alarm": "Alarm",
+        "warning": "Warning",
+        "info": "Notice"
+      }
+    },
+    "alarm_icon": {
+      "options": {
+        "alert": "Warning triangle",
+        "bell": "Bell",
+        "water": "Water",
+        "fire": "Fire",
+        "smoke": "Smoke detector",
+        "door": "Door",
+        "window": "Window",
+        "motion": "Motion",
+        "doorbell": "Doorbell",
+        "shield": "Burglary",
+        "power": "Power",
+        "temperature": "Temperature",
+        "battery": "Battery",
+        "washer": "Washing machine",
+        "baby": "Baby",
+        "info": "Information"
+      }
+    }
+  },
+  "services": {
+    "send_alarm": {
+      "name": "Send alarm to frame",
+      "description": "Shows an alarm message full screen and wakes the frame for it.",
+      "fields": {
+        "title": {
+          "name": "Title",
+          "description": "Large headline."
+        },
+        "message": {
+          "name": "Text",
+          "description": "More details below the headline."
+        },
+        "level": {
+          "name": "Level",
+          "description": "Sets color and sound."
+        },
+        "icon": {
+          "name": "Icon",
+          "description": "Matches the level if left empty."
+        },
+        "volume": {
+          "name": "Volume",
+          "description": "0 turns the sound off."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "The message disappears by itself afterwards. At 0 it stays until it is acknowledged."
+        }
+      }
+    },
+    "end_alarm": {
+      "name": "End alarm",
+      "description": "Removes the alarm message from the frame."
     }
   }
 }

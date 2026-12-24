@@ -73,6 +73,7 @@ class MainActivity : Activity() {
     private var offline = false
     private var full = false
     private var badTime = false
+    private var alarmed = false // Dashboard war offen, als ein Alarm kam
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -183,8 +184,9 @@ class MainActivity : Activity() {
         if (prefs.needsSetup && !pairing) { startActivity(Intent(this, SetupActivity::class.java)); return }
         changed()
         // Direkt nach der Einrichtung das Ergebnis zeigen, auch wenn gerade Schlafenszeit ist
-        if (SetupActivity.finished) { SetupActivity.finished = false; go(Mode.DASHBOARD) } else rest()
+        if (SetupActivity.finished || alarmed) { SetupActivity.finished = false; alarmed = false; go(Mode.DASHBOARD) } else rest()
         sync.start()
+        Alarm.raise(this)
     }
 
     override fun onPause() {
@@ -199,6 +201,7 @@ class MainActivity : Activity() {
         ui.removeCallbacks(warm)
         dashboard.hide()
         if (mode == Mode.STANDBY) light(true)
+        alarmed = mode == Mode.DASHBOARD && Alarm.now != null
         mode = null
         super.onPause()
     }

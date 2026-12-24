@@ -16,7 +16,7 @@ import java.util.concurrent.Executors
  * Gleicht Bilder und Einstellungen mit Home Assistant ab. Bilder bleiben auch ohne Netz auf dem Rahmen.
  * Laeuft einmal je Prozess und dauerhaft, egal welche Seite gerade offen ist.
  */
-class Sync private constructor(context: Context) {
+class Sync private constructor(private val context: Context) {
     private val prefs = Prefs(context)
     /** Fuer die Diashow: neue Bilder, -1 = nur Wetter. */
     var images: (added: Int) -> Unit = {}
@@ -89,6 +89,13 @@ class Sync private constructor(context: Context) {
         ui.post { done(message) }
     }
 
+    /** Am Rahmen quittiert. Ohne Verbindung geht es beim naechsten Abgleich hinaus. */
+    fun acknowledge(id: String) {
+        prefs.local("alarm_done", id)
+        Alarm.update(context, null)
+        worker.execute { sync() }
+    }
+
     private fun api() = prefs.api ?: origin(prefs.url)
 
     private fun send(c: HttpURLConnection, body: JSONObject) {
@@ -115,13 +122,16 @@ class Sync private constructor(context: Context) {
             val edits = prefs.edits
             val views = prefs.openViews()
             val albums = prefs.openAlbums()
-            send(c, JSONObject().put("rev", prefs.rev).put("dirty", prefs.dirty)
+            val done = prefs.alarmDone
+            send(c, JSONObject().put("alarm_done", done).put("rev", prefs.rev).put("dirty", prefs.dirty)
                 .put("settings", prefs.settings()).put("version", version).put("views", views)
                 .put("albums", albums).put("own_albums", JSONArray(prefs.ownAlbums()))
                 .put("status", status.read()))
             if (c.responseCode != 200) throw IOException("HTTP ${c.responseCode}")
             val answer = JSONObject(c.inputStream.bufferedReader().use { it.readText() })
             if (prefs.token != token) return // inzwischen zurueckgesetzt oder neu gekoppelt
+            val alarm = Alarm.parse(answer.optJSONObject("alarm")) // zuerst, der Rest darf dauern
+            ui.post { Alarm.update(context, alarm?.takeIf { it.id != prefs.alarmDone }) }
             val panel = answer.optString("panel")
             if (panel != prefs.panelTitle) { prefs.local("panel", panel); ui.post { page() } }
             if (answer.optBoolean("login") && prefs.once("login_kopplung")) {

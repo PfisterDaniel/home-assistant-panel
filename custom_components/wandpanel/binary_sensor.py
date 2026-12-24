@@ -13,7 +13,7 @@ from .entity import FrameEntity, setup_frames
 
 
 async def async_setup_entry(hass, entry, async_add_entities) -> None:
-    setup_frames(hass, entry, async_add_entities, lambda s, f: [Online(s, f, "online")])
+    setup_frames(hass, entry, async_add_entities, lambda s, f: [Online(s, f, "online"), Alarm(s, f, "alarm_active")])
 
 
 class Online(FrameEntity, BinarySensorEntity):
@@ -35,3 +35,20 @@ class Online(FrameEntity, BinarySensorEntity):
     @callback
     def _tick(self, now: datetime) -> None:
         self.async_write_ha_state()
+
+
+class Alarm(FrameEntity, BinarySensorEntity):
+    """An, solange eine Alarmmeldung auf dem Rahmen steht."""
+
+    @property
+    def available(self) -> bool:
+        return True
+
+    @property
+    def is_on(self) -> bool:
+        return self.frame.alarm is not None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str | None]:
+        alarm = self.frame.alarm or {}
+        return {k: alarm.get(k) for k in ("title", "message", "level")} | {"ended_by": self.frame.alarm_end}

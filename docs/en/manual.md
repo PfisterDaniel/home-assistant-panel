@@ -211,7 +211,8 @@ Settings marked **HA** can also be changed on the "Wandpanel" page. If both chan
 
 | Type | Meaning |
 |---|---|
-| `binary_sensor` | Connected |
+| `binary_sensor` | Connected, alarm (on while an alarm message is shown on the frame) |
+| `notify` | Send alarm |
 | `switch` | Sleep mode on schedule, fill frame, clock, weather, caption, collage, keep faces in view |
 | `time` | Sleep from, wake up at (first schedule) |
 | `number` | Seconds per image, return to slideshow, brightness, video volume |
@@ -237,6 +238,34 @@ automation:
           entity_id: select.hallway_dashboard_appearance
         data:
           option: "{{ trigger.id }}"
+```
+
+### Alarm messages
+
+An alarm fills the whole screen, wakes the frame from standby and stays until someone acknowledges it on the frame or Home Assistant ends it. The frame then returns to its previous state.
+
+- **Send directly:** open the entity "Send alarm" on the device and enter title and message.
+- **In automations:** the action "Send alarm to frame" (`wandpanel.send_alarm`). You can also choose the level (alarm red, warning orange, notice blue), icon, volume and duration in seconds.
+- **End:** the action "End alarm" (`wandpanel.end_alarm`).
+
+The attribute `ended_by` of the entity "Alarm" tells whether the last alarm was acknowledged on the frame (`acknowledged`), timed out (`timeout`) or was ended by Home Assistant (`home_assistant`).
+
+```yaml
+automation:
+  - alias: Water in the basement
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.basement_water
+        to: "on"
+    actions:
+      - action: wandpanel.send_alarm
+        target:
+          entity_id: notify.hallway_send_alarm
+        data:
+          title: Water in the basement
+          message: The sensor at the washing machine reports moisture.
+          level: alarm
+          icon: water
 ```
 
 ## Updating

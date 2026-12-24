@@ -51,6 +51,9 @@ class Prefs(context: Context) {
     fun num(key: String) = p.getInt(key, DEFAULTS[key] as Int)
     fun text(key: String): String = p.getString(key, null) ?: DEFAULTS[key] as String
 
+    /** Zuletzt am Rahmen quittierter Alarm, bis Home Assistant davon weiss. */
+    val alarmDone: String get() = p.getString("alarm_done", "")!!
+
     /** Zugang zur Home-Assistant-Integration, entsteht beim Koppeln. */
     val hasServer: Boolean get() = p.contains("server") || token != null
     val token: String? get() = p.getString("token", null)

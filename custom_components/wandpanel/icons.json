@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "notify": {
+      "alarm": {
+        "default": "mdi:bell-ring"
+      }
+    },
+    "binary_sensor": {
+      "alarm_active": {
+        "default": "mdi:bell-check",
+        "state": {
+          "on": "mdi:bell-ring"
+        }
+      }
+    }
+  },
+  "services": {
+    "send_alarm": {
+      "service": "mdi:bell-ring"
+    },
+    "end_alarm": {
+      "service": "mdi:bell-off"
+    }
+  }
+}

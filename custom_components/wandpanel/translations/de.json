@@ -14,6 +14,33 @@
     "binary_sensor": {
       "online": {
         "name": "Verbunden"
+      },
+      "alarm_active": {
+        "name": "Alarm",
+        "state_attributes": {
+          "title": {
+            "name": "Titel"
+          },
+          "message": {
+            "name": "Text"
+          },
+          "level": {
+            "name": "Stufe",
+            "state": {
+              "alarm": "Alarm",
+              "warning": "Warnung",
+              "info": "Hinweis"
+            }
+          },
+          "ended_by": {
+            "name": "Beendet durch",
+            "state": {
+              "acknowledged": "Am Rahmen quittiert",
+              "home_assistant": "Home Assistant",
+              "timeout": "Zeitablauf"
+            }
+          }
+        }
       }
     },
     "switch": {
@@ -121,6 +148,76 @@
       "wifi": {
         "name": "WLAN-Signal"
       }
+    },
+    "notify": {
+      "alarm": {
+        "name": "Alarm senden"
+      }
+    }
+  },
+  "selector": {
+    "alarm_level": {
+      "options": {
+        "alarm": "Alarm",
+        "warning": "Warnung",
+        "info": "Hinweis"
+      }
+    },
+    "alarm_icon": {
+      "options": {
+        "alert": "Warndreieck",
+        "bell": "Glocke",
+        "water": "Wasser",
+        "fire": "Feuer",
+        "smoke": "Rauchmelder",
+        "door": "Tür",
+        "window": "Fenster",
+        "motion": "Bewegung",
+        "doorbell": "Türklingel",
+        "shield": "Einbruch",
+        "power": "Strom",
+        "temperature": "Temperatur",
+        "battery": "Batterie",
+        "washer": "Waschmaschine",
+        "baby": "Baby",
+        "info": "Information"
+      }
+    }
+  },
+  "services": {
+    "send_alarm": {
+      "name": "Alarm an Rahmen senden",
+      "description": "Zeigt eine Alarmmeldung bildschirmfüllend an und weckt den Rahmen dafür auf.",
+      "fields": {
+        "title": {
+          "name": "Titel",
+          "description": "Große Überschrift."
+        },
+        "message": {
+          "name": "Text",
+          "description": "Weitere Angaben unter der Überschrift."
+        },
+        "level": {
+          "name": "Stufe",
+          "description": "Bestimmt Farbe und Ton."
+        },
+        "icon": {
+          "name": "Symbol",
+          "description": "Ohne Angabe passend zur Stufe."
+        },
+        "volume": {
+          "name": "Lautstärke",
+          "description": "0 schaltet den Ton ab."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Danach verschwindet die Meldung von selbst. Bei 0 bleibt sie, bis sie quittiert wird."
+        }
+      }
+    },
+    "end_alarm": {
+      "name": "Alarm beenden",
+      "description": "Nimmt die Alarmmeldung vom Rahmen."
     }
   }
 }

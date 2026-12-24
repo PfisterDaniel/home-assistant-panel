@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.1.0
+
+- Alarmmeldungen: Home Assistant schickt sie als Benachrichtigung oder mit der Aktion „Alarm an Rahmen senden“, der Rahmen wacht dafür auf und zeigt sie bildschirmfüllend, bis sie quittiert wird / alarm messages: Home Assistant sends them as a notification or with the action "Send alarm to frame", the frame wakes up and shows them full screen until they are acknowledged
+
 ## 4.0.2
 
 - Launcher: WLAN-Passwort wird verdeckt eingegeben und lässt sich über das Auge rechts im Feld einblenden / the Wi-Fi password is hidden while typing, the eye on the right shows it

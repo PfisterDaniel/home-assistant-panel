@@ -1,0 +1,49 @@
+send_alarm:
+  target:
+    entity:
+      integration: wandpanel
+      domain: notify
+  fields:
+    title:
+      required: true
+      example: Wasser im Keller
+      selector:
+        text:
+    message:
+      example: Der Sensor an der Waschmaschine meldet Feuchtigkeit.
+      selector:
+        text:
+          multiline: true
+    level:
+      default: alarm
+      selector:
+        select:
+          translation_key: alarm_level
+          options: [alarm, warning, info]
+    icon:
+      selector:
+        select:
+          mode: dropdown
+          translation_key: alarm_icon
+          options: [alert, bell, water, fire, smoke, door, window, motion, doorbell, shield, power, temperature, battery, washer, baby, info]
+    volume:
+      default: 80
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    duration:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 86400
+          mode: box
+          unit_of_measurement: s
+
+end_alarm:
+  target:
+    entity:
+      integration: wandpanel
+      domain: notify
