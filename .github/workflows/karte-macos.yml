@@ -1,0 +1,18 @@
+# Eigener Ablauf, nur wenn sich an der App etwas aendert: macOS-Rechner sind bei GitHub knapp
+name: Panel Karte für macOS
+on:
+  push:
+    branches: [main]
+    paths: ["builder/macos/**", "firmware/boot/logo.png", ".github/workflows/karte-macos.yml"]
+  pull_request:
+    paths: ["builder/macos/**", "firmware/boot/logo.png", ".github/workflows/karte-macos.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  karte-macos:
+    runs-on: macos-15-intel # eigener Vorrat, der fuer Apple Silicon ist oft ausgelastet
+    steps:
+      - uses: actions/checkout@v5
+      - run: builder/macos/bauen.sh

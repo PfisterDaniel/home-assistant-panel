@@ -24,12 +24,6 @@ jobs:
       - uses: hacs/action@main
         with: { category: integration, ignore: "brands" }
 
-  karte-macos:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v5
-      - run: builder/macos/bauen.sh
-
   # Beschreibt eine virtuelle Festplatte wie eine echte Karte und vergleicht den Inhalt
   karte-windows:
     strategy:
