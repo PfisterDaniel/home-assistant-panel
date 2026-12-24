@@ -16,7 +16,7 @@ from . import access, http, lean, notify, sprache
 from .const import DOMAIN, PANEL_URL, STATIC_URL, VERSION
 from .store import PanelStore
 
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.NOTIFY, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH, Platform.TEXT, Platform.TIME]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.NOTIFY, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH, Platform.TEXT, Platform.TIME, Platform.UPDATE]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 

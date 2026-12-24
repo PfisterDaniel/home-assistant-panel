@@ -96,6 +96,26 @@ class Sync private constructor(private val context: Context) {
         worker.execute { sync() }
     }
 
+    @Volatile private var updating: String? = null
+    @Volatile private var updateError: JSONObject? = null
+
+    /** Neue Fassung dieser App aus Home Assistant. Gelingt es, beendet Android die App und startet sie neu. */
+    private fun update(u: JSONObject, base: String, token: String) {
+        val error = try {
+            Log.i("Wandpanel", "Update auf ${u.getString("version")}")
+            val apk = File(context.cacheDir, "update.apk")
+            val c = open(base, "frame/update", token)
+            if (c.responseCode != 200) throw IOException("HTTP ${c.responseCode}")
+            c.inputStream.use { s -> apk.outputStream().use { s.copyTo(it) } }
+            Update.install(context, apk, u.getString("sha256"))
+        } catch (e: Exception) {
+            Log.w("Wandpanel", "Update", e)
+            L("Update nicht geladen: ${e.message}", "Update not downloaded: ${e.message}")
+        }
+        updateError = error?.let { JSONObject().put("id", u.getString("id")).put("text", it) }
+        if (error != null) { Log.w("Wandpanel", error); worker.execute { sync() } }
+    }
+
     private fun api() = prefs.api ?: origin(prefs.url)
 
     private fun send(c: HttpURLConnection, body: JSONObject) {
@@ -123,7 +143,7 @@ class Sync private constructor(private val context: Context) {
             val views = prefs.openViews()
             val albums = prefs.openAlbums()
             val done = prefs.alarmDone
-            send(c, JSONObject().put("alarm_done", done).put("rev", prefs.rev).put("dirty", prefs.dirty)
+            send(c, JSONObject().put("alarm_done", done).put("update_error", updateError).put("rev", prefs.rev).put("dirty", prefs.dirty)
                 .put("settings", prefs.settings()).put("version", version).put("views", views)
                 .put("albums", albums).put("own_albums", JSONArray(prefs.ownAlbums()))
                 .put("status", status.read()))
@@ -180,6 +200,9 @@ class Sync private constructor(private val context: Context) {
             if (changes > 0 || metaChanged) {
                 Log.i("Wandpanel", "Abgleich: $changes Änderungen, ${wanted.size} Bilder")
                 ui.post { images(added) }
+            }
+            answer.optJSONObject("update")?.let { u ->
+                if (updating != u.getString("id")) { updating = u.getString("id"); Thread { update(u, base, token) }.start() }
             }
             stamp = answer.optString("stamp").ifEmpty { null }
             failures = 0

@@ -19,6 +19,8 @@ Turns the **Frameo GBZK-Y1000** digital photo frame (10 inch, Android 8.1) into 
 - **Slideshow:** photos and videos from Home Assistant, USB storage or your computer, with albums, collages, clock and weather
 - **Sleep mode:** display off on a schedule, wakes up on touch
 - **Controlled from Home Assistant:** settings per frame, entities for automations, readings such as CPU, RAM, temperature and Wi-Fi signal
+- **Alarm messages:** full screen from any automation, wakes the frame, with acknowledge button
+- **Updates over Wi-Fi:** Home Assistant offers new launcher versions as an update
 - **Multiple frames**, each with its own panel and album
 - **SD card installation:** insert the card, power on, done
 

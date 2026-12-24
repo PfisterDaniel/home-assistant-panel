@@ -19,6 +19,8 @@ Macht aus dem digitalen Bilderrahmen **Frameo GBZK-Y1000** (10 Zoll, Android 8.1
 - **Diashow:** Fotos und Videos aus Home Assistant, vom USB-Speicher oder vom Computer, mit Alben, Collagen, Uhr und Wetter
 - **Schlafmodus:** Display nach Zeitplan aus, durch Berühren aufweckbar
 - **Alles in Home Assistant steuerbar:** Einstellungen je Rahmen, Entitäten für Automationen, Messwerte wie CPU, RAM, Temperatur und WLAN-Signal
+- **Alarmmeldungen:** bildschirmfüllend aus jeder Automation, weckt den Rahmen, mit Knopf zum Quittieren
+- **Updates über WLAN:** Home Assistant bietet neue Launcher-Versionen als Update an
 - **Mehrere Rahmen**, jeder mit eigenem Panel und eigenem Album
 - **Installation per Speicherkarte:** Karte einstecken, einschalten, fertig
 

@@ -213,6 +213,7 @@ Einstellungen mit **HA** lassen sich auch auf der Seite „Wandpanel“ ändern.
 |---|---|
 | `binary_sensor` | Verbunden, Alarm (an, solange eine Alarmmeldung auf dem Rahmen steht) |
 | `notify` | Alarm senden |
+| `update` | Launcher |
 | `switch` | Schlafmodus nach Zeitplan, Rahmen füllen, Uhr, Wetter, Beschreibung, Collage, Gesichter im Bild halten |
 | `time` | Schlafen ab, Aufwachen um (erster Zeitplan) |
 | `number` | Sekunden pro Bild, Rückkehr zur Diashow, Helligkeit, Videolautstärke |
@@ -271,7 +272,8 @@ automation:
 ## Aktualisieren
 
 - **Integration:** über den Marketplace (früher HACS), danach Home Assistant neu starten.
-- **Rahmen, ohne Datenverlust:** `Panel-Launcher.apk` aus dem [neuesten Release](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest) laden, Rahmen per USB verbinden und installieren:
+- **Rahmen, über WLAN:** Gibt es einen neuen Launcher, erscheint er in Home Assistant unter „Einstellungen“ als Update „Launcher“ des Rahmens. „Installieren“ drücken, nach wenigen Sekunden startet der Rahmen die neue Version. Fotos und Einstellungen bleiben. Geht ab Launcher 4.2.0.
+- **Rahmen, per USB:** `Panel-Launcher.apk` aus dem [neuesten Release](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest) laden, Rahmen per USB verbinden und installieren:
 
   ```bash
   adb install -r -g Panel-Launcher.apk

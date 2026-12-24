@@ -213,6 +213,7 @@ Settings marked **HA** can also be changed on the "Wandpanel" page. If both chan
 |---|---|
 | `binary_sensor` | Connected, alarm (on while an alarm message is shown on the frame) |
 | `notify` | Send alarm |
+| `update` | Launcher |
 | `switch` | Sleep mode on schedule, fill frame, clock, weather, caption, collage, keep faces in view |
 | `time` | Sleep from, wake up at (first schedule) |
 | `number` | Seconds per image, return to slideshow, brightness, video volume |
@@ -271,7 +272,8 @@ automation:
 ## Updating
 
 - **Integration:** with the Marketplace (formerly HACS), then restart Home Assistant.
-- **Frame, keeping all data:** download `Panel-Launcher.apk` from the [latest release](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest), connect the frame via USB and install it:
+- **Frame, over Wi-Fi:** when there is a new launcher, Home Assistant shows it under "Settings" as the update "Launcher" of the frame. Press "Install", after a few seconds the frame starts the new version. Photos and settings are kept. Needs launcher 4.2.0 or later.
+- **Frame, via USB:** download `Panel-Launcher.apk` from the [latest release](https://github.com/PfisterDaniel/home-assistant-panel/releases/latest), connect the frame via USB and install it:
 
   ```bash
   adb install -r -g Panel-Launcher.apk

@@ -20,7 +20,7 @@ All parts share the version in the file `VERSION`. `manifest.json` and `const.py
 | Card builder, Windows | `dotnet build builder/windows/PanelKarte.csproj -c Release` | .NET SDK 10, also on macOS and Linux |
 | Test of the download and write logic | `PANEL_QUELLE=http://127.0.0.1:18998 dotnet run --project builder/windows/tests` | .NET SDK 10 |
 
-The launcher is signed with the debug key of the machine that builds it. A launcher you built yourself therefore cannot be installed over one from a release.
+Releases are signed with a dedicated key that only the publisher has (`~/.wandpanel/signatur.properties` with `datei`, `name` and `passwort`). Without it, Gradle signs with the debug key of the machine. A launcher you built yourself therefore cannot be installed over one from a release.
 
 ## Backing up the original
 

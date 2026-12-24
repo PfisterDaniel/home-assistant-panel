@@ -20,7 +20,7 @@ Alle Teile tragen die Version aus der Datei `VERSION`. In `manifest.json` und `c
 | Panel Karte, Windows | `dotnet build builder/windows/PanelKarte.csproj -c Release` | .NET SDK 10, auch auf macOS und Linux |
 | Test der Lade- und Schreiblogik | `PANEL_QUELLE=http://127.0.0.1:18998 dotnet run --project builder/windows/tests` | .NET SDK 10 |
 
-Der Launcher ist mit dem Debug-Schlüssel des bauenden Rechners signiert. Ein selbst gebauter Launcher lässt sich deshalb nicht über einen aus dem Release installieren.
+Releases sind mit einem eigenen Schlüssel signiert, den nur der Herausgeber hat (`~/.wandpanel/signatur.properties` mit `datei`, `name` und `passwort`). Fehlt er, signiert Gradle mit dem Debug-Schlüssel des Rechners. Ein selbst gebauter Launcher lässt sich deshalb nicht über einen aus dem Release installieren.
 
 ## Sicherung des Originals
 

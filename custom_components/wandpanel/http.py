@@ -246,7 +246,8 @@ class SyncView(HomeAssistantView):
         await store.async_views(frame, data.get("views"))
         await store.async_albums(frame, data.get("own_albums", []), data.get("albums"))
         need = await lean.async_lean(request.app[KEY_HASS], frame.path) if frame.lean else None
-        return self.json({"stamp": store.stamp(frame), "alarm": store.alarm_for(frame), "lean": {"key": need.key, "skip": need.skip} if need else {}, "views": True, "login": True, "albums": True, "panel": store.panels().get(frame.path, ""), "rev": frame.rev, "settings": frame.settings, "images": store.images_for(frame), "meta": store.meta(frame), "weather": store.weather(frame)})
+        store.async_update_failed(frame, data.get("update_error"))
+        return self.json({"stamp": store.stamp(frame), "update": store.update_for(frame), "alarm": store.alarm_for(frame), "lean": {"key": need.key, "skip": need.skip} if need else {}, "views": True, "login": True, "albums": True, "panel": store.panels().get(frame.path, ""), "rev": frame.rev, "settings": frame.settings, "images": store.images_for(frame), "meta": store.meta(frame), "weather": store.weather(frame)})
 
 
 class WaitView(HomeAssistantView):
@@ -280,6 +281,22 @@ class LoginView(HomeAssistantView):
         return self.json({"refresh_token": await access.async_login(request.app[KEY_HASS], store, frame, client_id)})
 
 
+class FrameUpdateView(HomeAssistantView):
+    """Launcher fuer einen Rahmen, dessen Update angestossen ist."""
+
+    url = "/api/wandpanel/frame/update"
+    name = "api:wandpanel:frame:update"
+    requires_auth = False
+
+    async def get(self, request: web.Request) -> web.StreamResponse:
+        store = _store(request)
+        if (frame := _frame(request)) is None:
+            return self.json_message(L("Nicht gekoppelt", "Not paired"), HTTPStatus.FORBIDDEN)
+        if frame.update is None:
+            return self.json_message(L("Nicht gefunden", "Not found"), HTTPStatus.NOT_FOUND)
+        return web.FileResponse(store.apk)
+
+
 class FrameImageView(HomeAssistantView):
     """Bild fuer den Rahmen."""
 
@@ -297,5 +314,5 @@ class FrameImageView(HomeAssistantView):
 
 
 def register(hass: HomeAssistant) -> None:
-    for view in (ImagesView, ImageView, CodeView, FrameView, AlbumsView, PanelsView, PairView, SyncView, WaitView, LoginView, FrameImageView):
+    for view in (ImagesView, ImageView, CodeView, FrameView, AlbumsView, PanelsView, PairView, SyncView, WaitView, LoginView, FrameUpdateView, FrameImageView):
         hass.http.register_view(view())

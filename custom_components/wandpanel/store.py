@@ -31,6 +31,7 @@ from homeassistant.util import dt as dt_util
 
 from .sprache import L
 from .const import (
+    UPDATE_SECONDS,
     WAIT_SECONDS,
     CODE_ATTEMPTS,
     CODE_SECONDS,
@@ -239,6 +240,7 @@ class Frame:
         self.login: str | None = data.get("login")  # ID des Refresh-Tokens fuer das Dashboard
         self.lean: bool = data.get("lean", True)  # nur Karten und Entitaeten des Panels laden
         self.alarm: dict[str, Any] | None = data.get("alarm")  # steht gerade auf dem Rahmen
+        self.update: dict[str, Any] | None = None  # angestossenes Update des Launchers
         self.alarm_end: str | None = None  # wodurch der letzte Alarm endete
         self.status: dict[str, float] = {}  # Messwerte des Geraets
         self.albums: list[str] = []  # Alben mit Fotos, die nur auf dem Rahmen liegen
@@ -343,6 +345,59 @@ class PanelStore:
         for cancel in self._alarm_timers.values():
             cancel()
         self._alarm_timers.clear()
+
+    # Update des Launchers
+
+    @property
+    def apk(self) -> Path:
+        return self.root / "launcher.apk"
+
+    async def async_update_frame(self, frame: Frame, release: dict[str, Any], raw: bytes) -> None:
+        """Rahmen aktualisieren und warten, bis er sich mit der neuen Version meldet."""
+        if frame.update is not None:
+            raise HomeAssistantError(L("Das Update läuft schon", "The update is already running"))
+        if len(raw) != release["size"] or hashlib.sha256(raw).hexdigest() != release["sha256"]:
+            raise HomeAssistantError(L("Die geladene Datei ist beschädigt", "The downloaded file is damaged"))
+
+        def save() -> None:
+            part = self.apk.with_suffix(".part")
+            part.write_bytes(raw)
+            part.replace(self.apk)
+
+        done = asyncio.Event()
+
+        @callback
+        def updated() -> None:
+            if frame.version == release["version"] or (frame.update or {}).get("error") or self.frames.get(frame.id) is not frame:
+                done.set()
+
+        frame.update = {"id": secrets.token_hex(8), **{k: release[k] for k in ("version", "size", "sha256")}}
+        remove = async_dispatcher_connect(self.hass, SIGNAL_UPDATE, updated)
+        try:
+            await self.hass.async_add_executor_job(save)
+            async_dispatcher_send(self.hass, SIGNAL_UPDATE)
+            async with asyncio.timeout(UPDATE_SECONDS):
+                await done.wait()
+            if error := frame.update.get("error"):
+                raise HomeAssistantError(error)
+        except TimeoutError as err:
+            raise HomeAssistantError(L("Der Rahmen hat das Update nicht bestätigt", "The frame did not confirm the update")) from err
+        finally:
+            remove()
+            frame.update = None
+            async_dispatcher_send(self.hass, SIGNAL_UPDATE)
+
+    @staticmethod
+    def update_for(frame: Frame) -> dict[str, Any] | None:
+        """Nur solange die neue Version nicht laeuft und nichts fehlgeschlagen ist."""
+        u = frame.update
+        return None if u is None or "error" in u or frame.version == u["version"] else u
+
+    @callback
+    def async_update_failed(self, frame: Frame, data: Any) -> None:
+        if frame.update and isinstance(data, dict) and data.get("id") == frame.update["id"]:
+            frame.update["error"] = str(data.get("text") or L("Update fehlgeschlagen", "Update failed"))[:200]
+            async_dispatcher_send(self.hass, SIGNAL_UPDATE)
 
     # Alarmmeldungen
 
@@ -449,7 +504,7 @@ class PanelStore:
 
     def stamp(self, frame: Frame) -> str:
         """Aendert sich, sobald der Rahmen etwas abholen soll."""
-        state = [frame.rev, frame.lean, self.panels().get(frame.path), self.meta(frame), frame.alarm and frame.alarm["id"]]
+        state = [frame.rev, frame.lean, self.panels().get(frame.path), self.meta(frame), frame.alarm and frame.alarm["id"], frame.update and frame.update["id"]]
         return hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest()[:16]
 
     async def async_wait(self, frame: Frame, stamp: Any) -> bool:

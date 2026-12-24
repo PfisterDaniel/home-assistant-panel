@@ -13,6 +13,10 @@ fi
 
 ./gradlew testDebugUnitTest assembleRelease --console=plain -q
 cp app/build/outputs/apk/release/app-release.apk "$OUT/Panel-Launcher.apk"
+# Mit einem anderen Schluessel koennten sich installierte Rahmen nicht mehr aktualisieren
+SIGNER=$(ls -d "${ANDROID_HOME:-$HOME/Library/Android/sdk}"/build-tools/*/apksigner | tail -1)
+"$SIGNER" verify --print-certs "$OUT/Panel-Launcher.apk" | grep -q 69d96780484b7ae5d0979f0c37d90489a369e7a642de0d7a9b5ee2bac8bc614f ||
+  { echo "Launcher ist nicht mit dem Schluessel fuer Veroeffentlichungen signiert (~/.wandpanel)"; [ -n "${PROBE:-}" ] || exit 1; }
 
 builder/macos/bauen.sh
 ditto -c -k --norsrc --keepParent "builder/macos/Panel Karte.app" "$OUT/Panel-Karte-macOS.zip"

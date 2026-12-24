@@ -153,6 +153,11 @@
       "alarm": {
         "name": "Alarm senden"
       }
+    },
+    "update": {
+      "launcher": {
+        "name": "Launcher"
+      }
     }
   },
   "selector": {
