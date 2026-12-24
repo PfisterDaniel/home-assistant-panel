@@ -299,23 +299,29 @@ class _Store(Store[dict[str, Any]]):
     async def _async_migrate_func(
         self, old_major_version: int, old_minor_version: int, old_data: dict[str, Any]
     ) -> dict[str, Any]:
-        """Version 1 kannte genau einen Rahmen."""
+        """Version 1 kannte genau einen Rahmen, bis 2.1 gehoerte ein Bild allen, keinem oder einem Rahmen."""
+        if old_major_version == 2:
+            images = [
+                {**{k: v for k, v in i.items() if k != "frame"}, "frames": None if (f := i.get("frame")) is None else [f] if f else []}
+                for i in old_data.get("images", [])
+            ]
+            return {**old_data, "images": images}
         frames = []
         if old_data.get("token"):
             frames.append({"id": secrets.token_hex(8), "name": L("Bilderrahmen", "Photo frame"), "token": old_data["token"]})
-        return {"frames": frames, "images": [{**i, "frame": None} for i in old_data.get("images", [])]}
+        return {"frames": frames, "images": [{**i, "frames": None} for i in old_data.get("images", [])]}
 
 
 class PanelStore:
     """Dateien unter <config>/wandpanel, Verzeichnis in .storage.
 
-    image["frame"]: None = alle Rahmen, "" = keiner, sonst die ID eines Rahmens.
+    image["frames"]: None = alle Rahmen, auch kuenftige, sonst die Liste ihrer IDs.
     """
 
     def __init__(self, hass: HomeAssistant) -> None:
         self.hass = hass
         self.root = Path(hass.config.path(DOMAIN))
-        self._store = _Store(hass, 2, DOMAIN, private=True)
+        self._store = _Store(hass, 2, DOMAIN, private=True, minor_version=2)
         self._convert_lock = asyncio.Lock()
         self.images: list[dict[str, Any]] = []
         self.frames: dict[str, Frame] = {}
@@ -500,7 +506,7 @@ class PanelStore:
         return next((i for i in self.images if i["id"] == image_id), None)
 
     def images_for(self, frame: Frame) -> list[str]:
-        return [i["id"] for i in self.images if i["frame"] is None or i["frame"] == frame.id]
+        return [i["id"] for i in self.images if i["frames"] is None or frame.id in i["frames"]]
 
     def stamp(self, frame: Frame) -> str:
         """Aendert sich, sobald der Rahmen etwas abholen soll."""
@@ -540,16 +546,23 @@ class PanelStore:
                 call()
         return False
 
-    def valid_target(self, target: Any) -> bool:
-        return target is None or target == "" or (isinstance(target, str) and target in self.frames)
+    def check_frames(self, value: Any) -> list[str] | None:
+        """Rahmen eines Bildes. ValueError, wenn einer nicht gekoppelt ist."""
+        if value is None:
+            return None
+        if not isinstance(value, list) or not all(isinstance(f, str) and f in self.frames for f in value):
+            raise ValueError(L("Rahmen nicht gefunden", "Frame not found"))
+        return [f for f in self.frames if f in value]
 
-    async def async_add(self, name: str, raw: bytes, target: str | None) -> dict[str, Any]:
+    async def async_add(self, name: str, raw: bytes, frames: list[str] | None) -> dict[str, Any]:
         async with self._convert_lock:  # nacheinander, schont den Speicher
             full, thumb, taken = await self.hass.async_add_executor_job(_convert, raw)
             image_id = hashlib.sha256(full).hexdigest()[:32]
             if image := self.image(image_id):
-                if image["frame"] != target:  # dasselbe Bild fuer einen weiteren Rahmen: fuer alle zeigen
-                    image["frame"] = target if image["frame"] == "" else None
+                shown = image["frames"]  # dasselbe Bild fuer weitere Rahmen
+                both = None if shown is None or frames is None else shown + [f for f in frames if f not in shown]
+                if both != shown:
+                    image["frames"] = both
                     await self._save()
                 return image
 
@@ -558,13 +571,25 @@ class PanelStore:
                 self.path(image_id).write_bytes(full)
 
             await self.hass.async_add_executor_job(write)
-            image = {"id": image_id, "name": name[:200], "added": dt_util.utcnow().isoformat(), "frame": target, "caption": "", "taken": taken}
+            image = {"id": image_id, "name": name[:200], "added": dt_util.utcnow().isoformat(), "frames": frames, "caption": "", "taken": taken}
             self.images.append(image)
             await self._save()
             return image
 
     async def async_update_image(self, image: dict[str, Any], values: dict[str, Any]) -> None:
         image.update(values)
+        await self._save()
+
+    async def async_frame_images(self, frame: Frame, images: Any) -> None:
+        """Genau diese Bilder auf dem Rahmen zeigen, die anderen Rahmen behalten ihre."""
+        if not isinstance(images, list) or not all(isinstance(i, str) for i in images):
+            raise ValueError(L("Ungültige Bilder", "Invalid images"))
+        chosen = set(images)
+        for image in self.images:
+            shown = image["frames"]
+            if (image["id"] in chosen) == (shown is None or frame.id in shown):
+                continue
+            image["frames"] = [*shown, frame.id] if image["id"] in chosen else [f for f in (self.frames if shown is None else shown) if f != frame.id]
         await self._save()
 
     async def async_views(self, frame: Frame, views: Any) -> None:
@@ -767,8 +792,8 @@ class PanelStore:
         """Zugang entziehen. Nur ihm zugeordnete Bilder bleiben, erscheinen aber auf keinem anderen Rahmen."""
         self.frames.pop(frame.id, None)
         for image in self.images:
-            if image["frame"] == frame.id:
-                image["frame"] = ""
+            if image["frames"] is not None:
+                image["frames"] = [f for f in image["frames"] if f != frame.id]
         await self._save()
         registry = dr.async_get(self.hass)
         for device in registry.async_get_devices(identifiers={(DOMAIN, frame.id)}):

@@ -6,6 +6,7 @@
 **Required once:** the launcher is now signed with a dedicated key. Frames with 4.1.0 or older need a new installation card once, which resets them. After that, updates work over Wi-Fi.
 
 - Launcher-Update über WLAN: Home Assistant zeigt neue Versionen je Rahmen als Update an und installiert sie auf Knopfdruck, Fotos und Einstellungen bleiben / launcher update over Wi-Fi: Home Assistant shows new versions per frame as an update and installs them at the push of a button, photos and settings are kept
+- Bilder je Rahmen: Ansicht für jeden Rahmen, mehrere Bilder auf einmal zuweisen, ein Bild auf mehreren ausgewählten Rahmen zeigen / images per frame: a view for each frame, assign several images at once, show an image on several selected frames
 
 ## 4.1.0
 

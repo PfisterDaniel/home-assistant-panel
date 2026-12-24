@@ -56,8 +56,10 @@ class ImagesView(HomeAssistantView):
     async def post(self, request: web.Request) -> web.Response:
         store = _store(request)
         target = request.query.get("frame")
-        if not store.valid_target(target):
-            return self.json_message(L("Rahmen nicht gefunden", "Frame not found"), HTTPStatus.BAD_REQUEST)
+        try:
+            frames = store.check_frames(None if target is None else [target] if target else [])
+        except ValueError as err:
+            return self.json_message(str(err), HTTPStatus.BAD_REQUEST)
         if not request.content_type.startswith("multipart/"):
             return self.json_message(L("Datei fehlt", "File is missing"), HTTPStatus.BAD_REQUEST)
         part = await (await request.multipart()).next()
@@ -69,7 +71,7 @@ class ImagesView(HomeAssistantView):
             if len(raw) > MAX_UPLOAD:
                 return self.json_message(L("Datei ist zu groß (max. 40 MB)", "The file is too large (max. 40 MB)"), HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
         try:
-            return self.json(await store.async_add(part.filename or L("Bild", "Image"), bytes(raw), target))
+            return self.json(await store.async_add(part.filename or L("Bild", "Image"), bytes(raw), frames))
         except InvalidImage as err:
             return self.json_message(str(err), HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
 
@@ -91,12 +93,15 @@ class ImageView(HomeAssistantView):
         data = await _json(request)
         if (image := store.image(image_id)) is None:
             return self.json_message(L("Nicht gefunden", "Not found"), HTTPStatus.NOT_FOUND)
-        if "frame" in data and not store.valid_target(data["frame"]):
-            return self.json_message(L("Rahmen nicht gefunden", "Frame not found"), HTTPStatus.BAD_REQUEST)
         caption = data.get("caption", "")
         if not isinstance(caption, str) or len(caption) > 200:
             return self.json_message(L("Beschreibung ist zu lang (max. 200 Zeichen)", "The caption is too long (max. 200 characters)"), HTTPStatus.BAD_REQUEST)
-        values = {k: data[k] for k in ("frame", "caption") if k in data}
+        values = {k: data[k] for k in ("caption",) if k in data}
+        if "frames" in data:
+            try:
+                values["frames"] = store.check_frames(data["frames"])
+            except ValueError as err:
+                return self.json_message(str(err), HTTPStatus.BAD_REQUEST)
         if "view" in data:
             try:
                 values["view"] = check_view(data["view"])
@@ -182,6 +187,24 @@ class AlbumsView(HomeAssistantView):
             return self.json_message(L("Ein Album mit diesem Namen gibt es schon", "An album with this name already exists"), HTTPStatus.BAD_REQUEST)
         try:
             await store.async_save_album(old, name, images)
+        except ValueError as err:
+            return self.json_message(str(err), HTTPStatus.BAD_REQUEST)
+        return self.json({"ok": True})
+
+
+class FrameImagesView(HomeAssistantView):
+    """Bilder eines Rahmens auf einmal festlegen."""
+
+    url = "/api/wandpanel/frame_images"
+    name = "api:wandpanel:frame_images"
+
+    async def post(self, request: web.Request) -> web.Response:
+        data = await _json(request)
+        store = _store(request)
+        if (frame := store.frames.get(str(data.get("frame")))) is None:
+            return self.json_message(L("Rahmen nicht gefunden", "Frame not found"), HTTPStatus.NOT_FOUND)
+        try:
+            await store.async_frame_images(frame, data.get("images"))
         except ValueError as err:
             return self.json_message(str(err), HTTPStatus.BAD_REQUEST)
         return self.json({"ok": True})
@@ -314,5 +337,5 @@ class FrameImageView(HomeAssistantView):
 
 
 def register(hass: HomeAssistant) -> None:
-    for view in (ImagesView, ImageView, CodeView, FrameView, AlbumsView, PanelsView, PairView, SyncView, WaitView, LoginView, FrameUpdateView, FrameImageView):
+    for view in (ImagesView, ImageView, CodeView, FrameView, AlbumsView, FrameImagesView, PanelsView, PairView, SyncView, WaitView, LoginView, FrameUpdateView, FrameImageView):
         hass.http.register_view(view())

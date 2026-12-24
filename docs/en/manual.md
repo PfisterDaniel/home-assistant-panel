@@ -169,7 +169,8 @@ Panels can only be opened on the frames and by administrators. Other users do no
 ![Images on the Panel page](../bilder/ha-bilder-en.png)
 
 - **Upload:** Drag photos into the "Images" section of the "Wandpanel" page or select them. The frames fetch them on their own.
-- **Selection per frame:** Below each image you choose the frames it is shown on.
+- **Images per frame:** Tap a frame above the images to see only its images. "Choose images" sets all of them at once, the other frames keep theirs.
+- **Frames per image:** With two or more frames, each image shows below it where it appears. Tap it and tick one, several or all frames. "All frames, including future ones" also covers frames you pair later.
 - **Adjust:** Rotate, enlarge and move images. The original stays unchanged.
 - **Caption:** Text for the image, optionally shown in the slideshow.
 - **Albums:** A photo can be in several albums. Which album a frame shows is set under "Slideshow" in its settings. "All photos" removes the selection.

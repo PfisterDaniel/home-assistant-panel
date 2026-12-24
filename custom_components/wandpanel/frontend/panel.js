@@ -94,13 +94,18 @@ figcaption input{margin:4px 0}
 .on button{min-height:36px;background:var(--secondary-background-color);color:inherit;font-size:14px}
 .on button[aria-pressed=true]{background:var(--primary-color);color:var(--text-primary-color,#fff)}
 dialog label{display:block;margin-top:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .chips button{min-height:40px;background:var(--secondary-background-color);color:inherit;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--primary-color);color:var(--text-primary-color,#fff)}
 .chips button.new{background:none;color:var(--primary-color)}
 #albumbar{margin-bottom:12px}
 #albumtools button.quiet:first-child{color:var(--primary-color)}
 .sort{display:flex;align-items:center;gap:8px;margin-left:auto}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--primary-color)}
+button.quiet.where,button.quiet.set{color:var(--primary-color)}
+.where{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips .muted{flex-basis:100%}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:50vh;overflow:auto;margin-top:12px;padding:3px}
 .pick button{position:relative;min-height:0;padding:0;border-radius:8px;overflow:hidden;background:var(--secondary-background-color)}
 .pick canvas{cursor:pointer;border-radius:0;opacity:.55}
@@ -119,7 +124,7 @@ const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <div id="panels"></div></section>
 <section><div class="row"><h2>Bilder</h2><label id="targetbox" hidden>Neue Bilder für <select id="target"></select></label></div>
 <label id="drop"><input id="file" type="file" accept="image/*" multiple><strong>Bilder auswählen oder hierher ziehen</strong><div id="progress" class="muted">JPEG, PNG oder WebP, bis 40 MB je Bild</div></label></section>
-<section id="library"><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sortieren <select id="sort"><option value="new">Zuletzt hinzugefügt</option><option value="old">Zuerst hinzugefügt</option><option value="taken">Aufnahme, neueste zuerst</option><option value="takenold">Aufnahme, älteste zuerst</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
+<section id="library"><div class="chips" id="byframe" hidden></div><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sortieren <select id="sort"><option value="new">Zuletzt hinzugefügt</option><option value="old">Zuerst hinzugefügt</option><option value="taken">Aufnahme, neueste zuerst</option><option value="takenold">Aufnahme, älteste zuerst</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
 <section id="empty" class="muted" hidden>Noch keine Bilder hochgeladen.</section>
 <section id="builder" hidden><h2>Neuen Rahmen vorbereiten</h2>
 <p>Das Programm „Panel Karte“ lädt die neueste Firmware und schreibt sie auf eine Speicherkarte ab 4 GB. Karte in den ausgeschalteten Rahmen stecken und einschalten, die Installation läuft dann von selbst. <b>Dabei werden alle Daten auf dem Rahmen gelöscht.</b></p>
@@ -135,7 +140,7 @@ const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <li>Hier unter „Panels“ antippen, welches Panel der Rahmen zeigen soll.</li></ol>
 <p>Zugangsdaten brauchst du nicht: Ein gekoppelter Rahmen meldet sich selbst an, mit dem Benutzer „Panel“ ohne Administratorrechte. Entfernst du den Rahmen hier, endet auch sein Zugang.</p></details>
 <details><summary><b>Bilder</b></summary>
-<p>JPEG, PNG oder WebP bis 40 MB je Bild. Bilder werden passend verkleinert und auf dem Rahmen gespeichert, die Diashow läuft also auch ohne Verbindung. Ab zwei Rahmen wählst du je Bild, wo es erscheint.</p>
+<p>JPEG, PNG oder WebP bis 40 MB je Bild. Bilder werden passend verkleinert und auf dem Rahmen gespeichert, die Diashow läuft also auch ohne Verbindung. Tippe über den Bildern einen Rahmen an, um nur seine Bilder zu sehen und mit „Bilder auswählen“ festzulegen. Ab zwei Rahmen wählst du auch unter jedem Bild, wo es erscheint.</p>
 <p>Mit „Neues Album“ fasst du Bilder zusammen, ein Bild darf in mehreren Alben liegen. Welches Album ein Rahmen zeigt, stellst du bei ihm unter „Diashow“ ein oder in Automationen über die Entität „Album“.</p></details>
 <details><summary><b>Panels</b></summary>
 <p>Ein Panel ist ein Dashboard nur für deine Rahmen. Lege es leer oder als Kopie eines vorhandenen Dashboards an, gestalte es mit „Bearbeiten“ im gewohnten Editor und tippe darunter die Rahmen an, die es zeigen sollen. Mehrere Ansichten erscheinen am Rahmen als Reiter.</p>
@@ -158,7 +163,7 @@ const HTML_EN = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <div id="panels"></div></section>
 <section><div class="row"><h2>Images</h2><label id="targetbox" hidden>New images for <select id="target"></select></label></div>
 <label id="drop"><input id="file" type="file" accept="image/*" multiple><strong>Choose images or drag them here</strong><div id="progress" class="muted">JPEG, PNG or WebP, up to 40 MB per image</div></label></section>
-<section id="library"><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sort <select id="sort"><option value="new">Last added</option><option value="old">First added</option><option value="taken">Date taken, newest first</option><option value="takenold">Date taken, oldest first</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
+<section id="library"><div class="chips" id="byframe" hidden></div><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sort <select id="sort"><option value="new">Last added</option><option value="old">First added</option><option value="taken">Date taken, newest first</option><option value="takenold">Date taken, oldest first</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
 <section id="empty" class="muted" hidden>No images uploaded yet.</section>
 <section id="builder" hidden><h2>Prepare a new frame</h2>
 <p>The program “Panel Karte” downloads the latest firmware and writes it to a memory card of 4 GB or more. Insert the card into the powered-off frame and switch it on, the installation then runs by itself. <b>This erases all data on the frame.</b></p>
@@ -174,7 +179,7 @@ const HTML_EN = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <li>Here under “Panels”, tap the frame that should show the panel.</li></ol>
 <p>You do not need credentials: a paired frame signs in by itself as the user “Panel” without administrator rights. If you remove the frame here, its access ends too.</p></details>
 <details><summary><b>Images</b></summary>
-<p>JPEG, PNG or WebP up to 40 MB per image. Images are scaled to fit and stored on the frame, so the slideshow also runs without a connection. With two or more frames you choose for each image where it appears.</p>
+<p>JPEG, PNG or WebP up to 40 MB per image. Images are scaled to fit and stored on the frame, so the slideshow also runs without a connection. Tap a frame above the images to see only its images and set them with “Choose images”. With two or more frames you can also choose below each image where it appears.</p>
 <p>Use “New album” to group images, an image can be in several albums. Choose the album a frame shows under “Slideshow”, or in automations with the entity “Album”.</p></details>
 <details><summary><b>Panels</b></summary>
 <p>A panel is a dashboard only for your frames. Create it empty or as a copy of an existing dashboard, design it with “Edit” in the usual editor and tap the frames below that should show it. Several views appear as tabs on the frame.</p>
@@ -603,9 +608,10 @@ ${german ? HTML_DE : HTML_EN}`;
     return card;
   }
   /** Fuellt dieses Bild den Rahmen? Ohne eigene Vorgabe gilt die Einstellung des ersten passenden Rahmens. */
+  _shows(image, id) { return image.frames === null || image.frames.includes(id); }
   _fills(image, fit) {
     if (fit) return fit === "fill";
-    const f = this._frames.find((x) => x.ready && (image.frame === null || image.frame === x.id));
+    const f = this._frames.find((x) => x.ready && (this._shows(image, x.id)));
     return f ? f.settings.fill !== false : true;
   }
   _adjust(image, img) {
@@ -623,7 +629,7 @@ ${german ? HTML_DE : HTML_EN}`;
       [...seg.children].forEach((b) => b.setAttribute("aria-pressed", String(b.value === v.fit)));
       zoom.value = v.zoom;
       zoomLine.hidden = !fill;
-      hint.textContent = (fill ? L("Zum Verschieben des Ausschnitts am Bild ziehen.", "Drag the image to move the crop.") : L("Das Bild wird vollständig gezeigt.", "The whole image is shown.")) + (image.frame === null && this._frames.length > 1 ? L(" Gilt auf allen Rahmen.", " Applies to all frames.") : "");
+      hint.textContent = (fill ? L("Zum Verschieben des Ausschnitts am Bild ziehen.", "Drag the image to move the crop.") : L("Das Bild wird vollständig gezeigt.", "The whole image is shown.")) + (image.frames === null && this._frames.length > 1 ? L(" Gilt auf allen Rahmen.", " Applies to all frames.") : "");
     };
     for (const [value, text] of [["", L("Wie am Rahmen", "As set on the frame")], ["fill", L("Füllen", "Fill")], ["fit", L("Ganz zeigen", "Show whole image")]]) {
       const b = el("button", { value, textContent: text });
@@ -667,9 +673,32 @@ ${german ? HTML_DE : HTML_EN}`;
   }
   /** Namen aller Alben, mit Rahmen nur die, die er zeigen kann. */
   _albumNames(id) {
-    const names = new Set((this._images || []).filter((i) => !id || i.frame === null || i.frame === id).flatMap((i) => i.albums || []));
+    const names = new Set((this._images || []).filter((i) => !id || this._shows(i, id)).flatMap((i) => i.albums || []));
     if (id) (this._frames.find((f) => f.id === id)?.albums || []).forEach((n) => names.add(n));
     return [...names].sort((a, b) => a.localeCompare(b));
+  }
+  /** Umschalter je Rahmen: zeigt nur seine Bilder und laesst sie auf einmal auswaehlen. */
+  _renderByFrame() {
+    if (!this._frames.some((f) => f.id === this._frame)) this._frame = "";
+    const count = (f) => this._images.filter((i) => this._shows(i, f.id)).length;
+    const bar = this.$("byframe");
+    bar.hidden = !this._frames.length;
+    const key = JSON.stringify([this._frame, this._images.length, this._frames.map((f) => [f.id, f.name, count(f), f.settings?.album])]);
+    if (bar.dataset.key === key) return;
+    bar.dataset.key = key;
+    const chip = (text, id) => {
+      const b = el("button", { textContent: text });
+      b.setAttribute("aria-pressed", String(this._frame === id));
+      b.addEventListener("click", () => { this._frame = id; this._renderByFrame(); this._arrange(); });
+      return b;
+    };
+    bar.replaceChildren(chip(L("Alle Rahmen", "All frames"), ""), ...this._frames.map((f) => chip(`${f.name} (${count(f)})`, f.id)));
+    const frame = this._frames.find((f) => f.id === this._frame);
+    if (!frame) return;
+    const choose = el("button", { className: "new", textContent: L("Bilder auswählen", "Choose images") });
+    choose.addEventListener("click", () => this._editFrameImages(frame));
+    bar.append(choose);
+    if (frame.settings?.album) bar.append(el("div", { className: "muted", textContent: L(`Eingestellt ist das Album „${frame.settings.album}“, davon erscheinen nur die Bilder dieses Rahmens.`, `The album “${frame.settings.album}” is set, only images of this frame appear from it.`) }));
   }
   _renderAlbums() {
     const names = this._albumNames();
@@ -707,7 +736,67 @@ ${german ? HTML_DE : HTML_EN}`;
     const figs = [...this.$("grid").children];
     const sorted = figs.slice().sort((a, b) => by(a.image, b.image));
     if (sorted.some((f, n) => f !== figs[n]) && !this.$("grid").contains(this.shadowRoot.activeElement)) this.$("grid").append(...sorted);
-    for (const f of figs) f.hidden = Boolean(this._album) && !(f.image.albums || []).includes(this._album);
+    for (const f of figs) f.hidden = (Boolean(this._album) && !(f.image.albums || []).includes(this._album)) || (Boolean(this._frame) && !this._shows(f.image, this._frame));
+  }
+  /** Bilder zum Antippen, chosen wird dabei geaendert. */
+  _picker(chosen, changed) {
+    return el("div", { className: "pick" }, ...[...this.$("grid").children].map((f) => {
+      const b = el("button", { type: "button", title: f.image.name, ariaLabel: f.image.name }), c = el("canvas", { width: 240, height: 150 }), img = f.querySelector("img");
+      if (img.naturalWidth) draw(c, img, { ...VIEW, ...f.image.view }, this._fills(f.image, (f.image.view || {}).fit));
+      b.update = () => b.setAttribute("aria-pressed", String(chosen.has(f.image.id)));
+      b.addEventListener("click", () => {
+        if (!chosen.delete(f.image.id)) chosen.add(f.image.id);
+        b.update();
+        changed();
+      });
+      b.update();
+      b.append(c);
+      return b;
+    }));
+  }
+  /** Fenster mit Abbrechen und Speichern. submit liefert false, wenn es offen bleiben soll. */
+  _dialog(title, content, save, submit) {
+    const cancel = el("button", { type: "button", className: "quiet", textContent: L("Abbrechen", "Cancel") });
+    const form = el("form", {}, el("h2", { textContent: title }), ...content, el("div", { className: "line end" }, cancel, save));
+    const box = el("dialog", {}, form);
+    cancel.addEventListener("click", () => box.close());
+    form.addEventListener("submit", (e) => { e.preventDefault(); if (submit() !== false) box.close(); });
+    box.addEventListener("close", () => box.remove());
+    this.shadowRoot.append(box);
+    box.showModal();
+  }
+  _editFrameImages(frame) {
+    const chosen = new Set(this._images.filter((i) => this._shows(i, frame.id)).map((i) => i.id));
+    const save = el("button", { type: "submit", textContent: L("Speichern", "Save") });
+    const count = el("div", { className: "muted" });
+    const show = () => { count.textContent = L(`${chosen.size} von ${this._images.length} ausgewählt`, `${chosen.size} of ${this._images.length} selected`); };
+    const pick = this._picker(chosen, show);
+    const set = (text, ids) => {
+      const b = el("button", { type: "button", className: "quiet set", textContent: text });
+      b.addEventListener("click", () => { chosen.clear(); ids().forEach((i) => chosen.add(i)); [...pick.children].forEach((c) => c.update()); show(); });
+      return b;
+    };
+    const quick = el("div", { className: "line" }, set(L("Alle auswählen", "Select all"), () => this._images.map((i) => i.id)), set(L("Keine auswählen", "Select none"), () => []));
+    show();
+    this._dialog(L(`Bilder für „${frame.name}“`, `Images for “${frame.name}”`), [quick, pick, count], save, () => {
+      this._try(() => this._api("frame_images", "POST", { frame: frame.id, images: [...chosen] }));
+    });
+  }
+  /** Rahmen eines einzelnen Bildes. */
+  _editFrames(image) {
+    const check = (text, checked) => {
+      const box = el("input", { type: "checkbox", checked });
+      return [box, el("label", { className: "check" }, box, el("span", { textContent: text }))];
+    };
+    const [all, allRow] = check(L("Alle Rahmen, auch künftige", "All frames, including future ones"), image.frames === null);
+    const rows = this._frames.map((f) => [f.id, ...check(f.name, this._shows(image, f.id))]);
+    const sync = () => rows.forEach(([, box]) => { box.disabled = all.checked; if (all.checked) box.checked = true; });
+    all.addEventListener("change", sync);
+    sync();
+    this._dialog(L("Auf welchen Rahmen?", "On which frames?"), [allRow, ...rows.map(([, , row]) => row)], el("button", { type: "submit", textContent: L("Speichern", "Save") }), () => {
+      const frames = all.checked ? null : rows.filter(([, box]) => box.checked).map(([id]) => id);
+      this._try(() => this._api(`images/${image.id}`, "POST", { frames }));
+    });
   }
   _editAlbum(old) {
     const chosen = new Set(this._images.filter((i) => old && (i.albums || []).includes(old)).map((i) => i.id));
@@ -715,33 +804,13 @@ ${german ? HTML_DE : HTML_EN}`;
     const save = el("button", { type: "submit", textContent: L("Speichern", "Save") });
     const count = el("div", { className: "muted" });
     const show = () => { save.disabled = !chosen.size; count.textContent = chosen.size ? L(`${chosen.size} ausgewählt`, `${chosen.size} selected`) : L("Wähle die Bilder für das Album aus", "Choose the images for the album"); };
-    const pick = el("div", { className: "pick" }, ...[...this.$("grid").children].map((f) => {
-      const b = el("button", { type: "button", title: f.image.name, ariaLabel: f.image.name }), c = el("canvas", { width: 240, height: 150 }), img = f.querySelector("img");
-      if (img.naturalWidth) draw(c, img, { ...VIEW, ...f.image.view }, this._fills(f.image, (f.image.view || {}).fit));
-      b.setAttribute("aria-pressed", String(chosen.has(f.image.id)));
-      b.addEventListener("click", () => {
-        if (!chosen.delete(f.image.id)) chosen.add(f.image.id);
-        b.setAttribute("aria-pressed", String(chosen.has(f.image.id)));
-        show();
-      });
-      b.append(c);
-      return b;
-    }));
-    const cancel = el("button", { type: "button", className: "quiet", textContent: L("Abbrechen", "Cancel") });
-    const form = el("form", {}, el("h2", { textContent: old ? L("Album bearbeiten", "Edit album") : L("Neues Album", "New album") }), el("label", {}, "Name", name), pick, count, el("div", { className: "line end" }, cancel, save));
-    const box = el("dialog", {}, form);
-    cancel.addEventListener("click", () => box.close());
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
+    const pick = this._picker(chosen, show);
+    show();
+    this._dialog(old ? L("Album bearbeiten", "Edit album") : L("Neues Album", "New album"), [el("label", {}, "Name", name), pick, count], save, () => {
       const to = name.value.trim();
-      if (!to) return;
-      box.close();
+      if (!to) return false;
       this._try(async () => { await this._api("albums", "POST", { old, name: to, images: [...chosen] }); this._album = to; });
     });
-    box.addEventListener("close", () => box.remove());
-    this.shadowRoot.append(box);
-    show();
-    box.showModal();
   }
   _renderImages(images) {
     this._images = images;
@@ -765,12 +834,11 @@ ${german ? HTML_DE : HTML_EN}`;
         const del = el("button", { className: "quiet", textContent: L("Löschen", "Delete") });
         del.setAttribute("aria-label", L(`${i.name} löschen`, `Delete ${i.name}`));
         del.addEventListener("click", () => { if (confirm(L(`„${i.name}“ löschen? Das Bild verschwindet auch von den Rahmen.`, `Delete “${i.name}”? The image also disappears from the frames.`))) this._try(() => this._api(`images/${i.id}`, "DELETE")); });
-        const select = el("select");
-        select.setAttribute("aria-label", L(`Rahmen für ${i.name}`, `Frame for ${i.name}`));
-        select.addEventListener("change", () => { const frame = select.value === "*" ? null : select.value; select.blur(); this._try(() => this._api(`images/${i.id}`, "POST", { frame })); });
+        const where = el("button", { className: "quiet where" });
+        where.addEventListener("click", () => this._editFrames(fig.image));
         const caption = el("input", { type: "text", maxLength: 200, placeholder: L("Beschreibung", "Caption"), ariaLabel: L(`Beschreibung für ${i.name}`, `Caption for ${i.name}`) });
         caption.addEventListener("change", () => this._try(() => this._api(`images/${i.id}`, "POST", { caption: caption.value.trim() })));
-        fig = el("figure", {}, img, canvas, el("figcaption", {}, el("span", { textContent: i.name, title: i.name }), el("div", {}, edit, del), caption, select));
+        fig = el("figure", {}, img, canvas, el("figcaption", {}, el("span", { textContent: i.name, title: i.name }), el("div", {}, edit, del), caption, where));
         const figure = fig;
         let drawn = "";
         fig.draw = (force) => {
@@ -785,11 +853,15 @@ ${german ? HTML_DE : HTML_EN}`;
       fig.draw(false);
       const caption = fig.querySelector("input");
       if (this.shadowRoot.activeElement !== caption) caption.value = i.caption || "";
-      const select = fig.querySelector("select");
-      this._targets(select, i.frame === null ? "*" : i.frame);
-      select.hidden = this._frames.length < 2 && i.frame === null;
+      const where = fig.querySelector(".where");
+      const names = this._frames.filter((f) => this._shows(i, f.id)).map((f) => f.name);
+      where.textContent = i.frames === null ? L("Alle Rahmen", "All frames") : names.join(", ") || L("Kein Rahmen", "No frame");
+      where.title = where.textContent;
+      where.setAttribute("aria-label", L(`Rahmen für ${i.name}: ${where.textContent}`, `Frames for ${i.name}: ${where.textContent}`));
+      where.hidden = this._frames.length < 2 && i.frames === null;
     }
     this.$("empty").hidden = images.length > 0;
+    this._renderByFrame();
     this._renderAlbums();
     this._arrange();
   }

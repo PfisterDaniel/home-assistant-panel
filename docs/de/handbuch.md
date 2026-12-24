@@ -169,7 +169,8 @@ Ein Panel ist ein Dashboard nur für die Rahmen. Es erscheint nicht in der Seite
 ![Bilder auf der Seite „Wandpanel“](../bilder/ha-bilder-de.png)
 
 - **Hochladen:** Auf der Seite „Wandpanel“ Fotos in den Bereich „Bilder“ ziehen oder auswählen. Die Rahmen holen sie sich von selbst.
-- **Auswahl je Rahmen:** Unter jedem Bild wählst du, auf welchen Rahmen es läuft.
+- **Bilder je Rahmen:** Über den Bildern den Rahmen antippen, dann siehst du nur seine Bilder. „Bilder auswählen“ legt alle auf einmal fest, die anderen Rahmen behalten ihre.
+- **Rahmen je Bild:** Ab zwei Rahmen steht unter jedem Bild, wo es läuft. Antippen und einen, mehrere oder alle Rahmen ankreuzen. „Alle Rahmen, auch künftige“ gilt auch für Rahmen, die du später koppelst.
 - **Anpassen:** Bilder drehen, vergrößern und verschieben. Das Original bleibt unverändert.
 - **Beschreibung:** Text zum Bild, auf Wunsch in der Diashow sichtbar.
 - **Alben:** Ein Foto darf in mehreren Alben liegen. Welches Album ein Rahmen zeigt, steht in seinen Einstellungen unter „Diashow“. „Alle Fotos“ hebt die Auswahl auf.
