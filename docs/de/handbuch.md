@@ -116,7 +116,7 @@ Nach der Installation startet der Einrichtungsassistent. Mit „Zurück“ komms
 
 ![Schritt 1: Willkommen](../bilder/einrichtung-1-de.png)
 
-**2. WLAN verbinden.** WLAN einschalten, dein Netzwerk antippen und das Passwort eingeben. Die Eingabe ist verdeckt, mit dem Auge rechts im Feld blendest du sie ein und wieder aus.
+**2. WLAN verbinden.** WLAN ist schon eingeschaltet. Dein Netzwerk antippen und das Passwort eingeben. Die Eingabe ist verdeckt, mit dem Auge rechts im Feld blendest du sie ein und wieder aus.
 
 ![Schritt 2: WLAN](../bilder/einrichtung-2-de.png)
 

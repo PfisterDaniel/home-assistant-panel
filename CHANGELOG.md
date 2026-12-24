@@ -3,6 +3,8 @@
 ## 4.0.2
 
 - Launcher: WLAN-Passwort wird verdeckt eingegeben und lässt sich über das Auge rechts im Feld einblenden / the Wi-Fi password is hidden while typing, the eye on the right shows it
+- Launcher: WLAN ist im Einrichtungsassistenten von selbst an, verfügbare Netzwerke stehen sofort da / Wi-Fi is on by default in the setup assistant, available networks show up right away
+- Launcher: Schlägt eine WLAN-Verbindung fehl, geht es sofort zurück, statt 20 Sekunden zu warten / a failed Wi-Fi connection returns immediately instead of waiting for 20 seconds
 
 ## 4.0.1
 

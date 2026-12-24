@@ -45,6 +45,7 @@ class SetupActivity : SettingsActivity() {
 
     override fun layout() {
         step = prefs.setupStep.coerceIn(steps.indices)
+        if (step == 0) Thread { if (Wifi(this).turnOn()) Wifi(this).scan() }.start() // Netzwerke sind dann beim zweiten Schritt schon da
         picture = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setBackgroundColor(ACCENT); setPadding(dp(32), dp(32), dp(32), dp(32)) }
         title.textSize = 24f
         back = button(L("Zurück", "Back"), false) { onBackPressed() }
@@ -173,8 +174,19 @@ class SetupActivity : SettingsActivity() {
         pages.restore()
     }
 
+    /** WLAN schaltet sich im Assistenten einmal von selbst ein, danach gilt der Schalter. */
+    private var wifiOn = false
     private fun network() {
-        val connected = Wifi(this).current != null
+        val wifi = Wifi(this)
+        if (!wifi.enabled && !wifiOn) {
+            wifiOn = true
+            next.text = L("Überspringen", "Skip")
+            row(R.drawable.ic_wifi, L("WLAN", "Wi-Fi"), L("Wird eingeschaltet …", "Turning on …"))
+            work({ wifi.turnOn() }) { refresh() }
+            return
+        }
+        wifiOn = true
+        val connected = wifi.current != null
         if (!connected) next.text = L("Überspringen", "Skip")
         pages.wifi()
     }

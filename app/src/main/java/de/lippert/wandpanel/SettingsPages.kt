@@ -531,18 +531,23 @@ class SettingsPages(private val a: SettingsActivity) {
         if (w.current != null) a.row(R.drawable.ic_info, L("WLAN-Details", "Wi-Fi details"), L("IP-Adresse ${Wifi.address() ?: "keine"}\nMAC-Adresse ${Wifi.mac() ?: "unbekannt"}\nSignal ${w.signal} von 4, ${w.speed} Mbit/s", "IP address ${Wifi.address() ?: "none"}\nMAC address ${Wifi.mac() ?: "unknown"}\nSignal ${w.signal} of 4, ${w.speed} Mbit/s"))
         a.action(R.drawable.ic_refresh, L("Neu suchen", "Search again")) { a.refresh() }
         a.header(L("Verfügbare Netzwerke", "Available networks"))
-        val wait = a.row(null, L("Suche läuft …", "Searching …"))
-        a.work({ w.scan() }) { nets ->
-            a.box.removeView(wait)
-            if (nets.isEmpty()) a.row(null, L("Keine Netzwerke gefunden", "No networks found"))
-            for (n in nets) a.row(if (n.secured) R.drawable.ic_wifi_lock else R.drawable.ic_wifi, n.ssid,
-                listOfNotNull(L("Verbunden", "Connected").takeIf { n.active }, L("Gespeichert", "Saved").takeIf { n.known && !n.active }, L("Signal ${n.level} von 4", "Signal ${n.level} of 4")).joinToString(", ")) { network(w, n) }
-            a.row(R.drawable.ic_android, L("Weitere WLAN-Einstellungen", "More Wi-Fi settings"), L("Versteckte Netzwerke und feste IP-Adresse in Android", "Hidden networks and static IP address in Android")) { android(Settings.ACTION_WIFI_SETTINGS) }
+        var shown = emptyList<View>()
+        fun list(nets: List<Wifi.Net>, empty: String) {
+            shown.forEach(a.box::removeView)
+            shown = if (nets.isEmpty()) listOf(a.row(null, empty)) else nets.map { n -> a.row(if (n.secured) R.drawable.ic_wifi_lock else R.drawable.ic_wifi, n.ssid,
+                listOfNotNull(L("Verbunden", "Connected").takeIf { n.active }, L("Gespeichert", "Saved").takeIf { n.known && !n.active }, L("Signal ${n.level} von 4", "Signal ${n.level} of 4")).joinToString(", ")) { network(w, n) } } +
+                a.row(R.drawable.ic_android, L("Weitere WLAN-Einstellungen", "More Wi-Fi settings"), L("Versteckte Netzwerke und feste IP-Adresse in Android", "Hidden networks and static IP address in Android")) { android(Settings.ACTION_WIFI_SETTINGS) }
+        }
+        list(w.recent(), L("Suche läuft …", "Searching …")) // bekannte Netze sofort zeigen, dann auffrischen
+        val before = w.current
+        a.work({ w.scan() }) {
+            if (w.current != before) a.refresh() // hat sich inzwischen von selbst verbunden
+            else list(it, L("Keine Netzwerke gefunden", "No networks found"))
         }
     }
 
     private fun network(w: Wifi, n: Wifi.Net) {
-        fun connect(password: String?) = job(L("Verbinde mit ${n.ssid}", "Connecting to ${n.ssid}"), L("Das kann bis zu 20 Sekunden dauern.", "This can take up to 20 seconds.")) { w.connect(n.ssid, password) }
+        fun connect(password: String?) = job(L("Verbinde mit ${n.ssid}", "Connecting to ${n.ssid}"), L("Einen Moment bitte.", "One moment please.")) { w.connect(n.ssid, password) }
         when {
             n.active || n.known -> AlertDialog.Builder(a).setTitle(n.ssid)
                 .setItems(if (n.active) arrayOf(L("Netzwerk entfernen", "Forget network")) else arrayOf(L("Verbinden", "Connect"), L("Netzwerk entfernen", "Forget network"))) { _, i ->
