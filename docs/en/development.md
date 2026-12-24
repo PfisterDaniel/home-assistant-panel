@@ -59,8 +59,9 @@ The RK3326 bootloader starts from the card if its signature is in sector 64. The
 
 ## Creating a release
 
-1. Raise the version in `VERSION`, `manifest.json` and `const.py`, add to `CHANGELOG.md`.
-2. Run `./release.sh`, the files are then in `out/`.
-3. Create a release on GitHub with the tag `v<version>` and attach **all** files from `out/`.
+1. Add the section `## <version>` to `CHANGELOG.md`, items as `- Deutsch / English`.
+2. Run `./veroeffentlichen.sh 4.3.0`. The script sets the version, builds and tests everything, pushes the source, waits for the checks, creates the release with all files and verifies the download. It asks before uploading.
+
+`./veroeffentlichen.sh --probe` only checks and builds. Without a version number the one in the file `VERSION` is used. To build only, run `./release.sh`, the files are then in `out/`.
 
 The card builder and the download buttons always use the latest release. If a file is missing there, the download fails.

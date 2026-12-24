@@ -17,6 +17,7 @@ __pycache__/
 protokoll*.txt
 
 # Nur auf diesem Rechner
+.venv/
 local.properties
 .idea/
 *.iml

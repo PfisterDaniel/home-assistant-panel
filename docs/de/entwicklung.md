@@ -59,8 +59,9 @@ Der Bootloader des RK3326 startet von der Karte, wenn in Sektor 64 seine Kennung
 
 ## Release erstellen
 
-1. Version in `VERSION`, `manifest.json` und `const.py` erhöhen, `CHANGELOG.md` ergänzen.
-2. `./release.sh` ausführen, die Dateien liegen danach in `out/`.
-3. Auf GitHub ein Release mit dem Tag `v<Version>` anlegen und **alle** Dateien aus `out/` anhängen.
+1. In `CHANGELOG.md` den Abschnitt `## <Version>` schreiben, Punkte als `- Deutsch / English`.
+2. `./veroeffentlichen.sh 4.3.0` ausführen. Das Skript setzt die Version, baut und testet alles, lädt den Quelltext hoch, wartet auf die Prüfungen, legt das Release mit allen Dateien an und prüft den Download. Vor dem Hochladen fragt es nach.
+
+`./veroeffentlichen.sh --probe` prüft und baut nur. Ohne Versionsnummer gilt die aus der Datei `VERSION`. Nur bauen geht mit `./release.sh`, die Dateien liegen danach in `out/`.
 
 „Panel Karte“ und die Download-Knöpfe verwenden immer das neueste Release. Fehlt dort eine Datei, schlägt der Download fehl.
