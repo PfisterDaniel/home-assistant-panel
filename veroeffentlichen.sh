@@ -24,7 +24,7 @@ for a in "$@"; do
     --probe) PROBE_LAUF=1 ;;
     --ja) JA=1 ;;
     [0-9]*.[0-9]*.[0-9]*) NEU=$a ;;
-    *) sed -n '2,11p' "$0"; exit 1 ;;
+    *) sed -n '2,10p' "$0"; exit 1 ;;
   esac
 done
 ALT=$(cat VERSION); V=${NEU:-$ALT}; TAG="v$V"
