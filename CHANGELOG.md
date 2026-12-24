@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.2
+
+- Launcher: WLAN-Passwort wird verdeckt eingegeben und lässt sich über das Auge rechts im Feld einblenden / the Wi-Fi password is hidden while typing, the eye on the right shows it
+
 ## 4.0.1
 
 - Integration: heißt „Home Assistant Panel“, ihr Eintrag in der Seitenleiste „Wandpanel“ / is called "Home Assistant Panel", its sidebar item "Wandpanel"

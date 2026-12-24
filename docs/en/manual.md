@@ -116,7 +116,7 @@ After the installation the setup assistant starts. "Back" takes you to the previ
 
 ![Step 1: Welcome](../bilder/einrichtung-1-en.png)
 
-**2. Connect to Wi-Fi.** Turn on Wi-Fi, tap your network and enter the password.
+**2. Connect to Wi-Fi.** Turn on Wi-Fi, tap your network and enter the password. It is hidden while you type, the eye on the right of the field shows and hides it.
 
 ![Step 2: Wi-Fi](../bilder/einrichtung-2-en.png)
 

@@ -13,6 +13,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
+import android.text.method.PasswordTransformationMethod
+import android.text.method.SingleLineTransformationMethod
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +22,7 @@ import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -239,7 +242,7 @@ open class SettingsActivity : Activity() {
         val secret = type and InputType.TYPE_TEXT_VARIATION_PASSWORD != 0 && type and InputType.TYPE_MASK_CLASS == InputType.TYPE_CLASS_TEXT
         val edit = EditText(this).apply { inputType = type; setText(value); setSelection(text.length); setSingleLine() }
         val d = AlertDialog.Builder(this).setTitle(title).setMessage(info)
-            .setView(FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(edit) })
+            .setView(FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(edit); if (secret) addView(eye(edit), FrameLayout.LayoutParams(dp(48), dp(48), Gravity.END or Gravity.CENTER_VERTICAL)) })
             .setPositiveButton("Ok", null).setNegativeButton(L("Abbrechen", "Cancel"), null).create()
         d.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
         if (secret) d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -255,6 +258,23 @@ open class SettingsActivity : Activity() {
             }
         }
         d.show()
+    }
+
+    /** Auge rechts im Passwortfeld: blendet die Eingabe ein und aus, anfangs ist sie verdeckt. */
+    private fun eye(edit: EditText) = ImageButton(this).apply {
+        setBackgroundResource(android.util.TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, it, true) }.resourceId)
+        imageTintList = ColorStateList.valueOf(SUB)
+        edit.setPaddingRelative(edit.paddingStart, edit.paddingTop, dp(48), edit.paddingBottom)
+        var shown = false
+        fun show() {
+            val at = edit.selectionEnd
+            edit.transformationMethod = if (shown) SingleLineTransformationMethod.getInstance() else PasswordTransformationMethod.getInstance()
+            edit.setSelection(at.coerceAtLeast(0))
+            setImageResource(if (shown) R.drawable.ic_eye_off else R.drawable.ic_eye)
+            contentDescription = if (shown) L("Passwort verbergen", "Hide password") else L("Passwort anzeigen", "Show password")
+        }
+        show()
+        setOnClickListener { shown = !shown; show() }
     }
 
     fun time(minutes: Int, done: (Int) -> Unit) =
