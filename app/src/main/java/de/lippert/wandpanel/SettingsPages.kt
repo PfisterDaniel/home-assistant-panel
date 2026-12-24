@@ -151,8 +151,8 @@ class SettingsPages(private val a: SettingsActivity) {
             else -> L("Gekoppelt", "Paired")
         }
         a.row(R.drawable.ic_link, L("Verbindung", "Connection"), state)
-        a.row(R.drawable.ic_key, if (paired) L("Neu koppeln", "Pair again") else L("Rahmen koppeln", "Pair frame"), L("Code aus Home Assistant, Seitenleiste „Panel“", "Code from Home Assistant, sidebar “Panel”")) {
-            a.input(L("Kopplungscode", "Pairing code"), "", InputType.TYPE_CLASS_NUMBER, L("In Home Assistant links „Panel“ öffnen und „Rahmen koppeln“ drücken.", "Open “Panel” in the Home Assistant sidebar and press “Pair frame”."),
+        a.row(R.drawable.ic_key, if (paired) L("Neu koppeln", "Pair again") else L("Rahmen koppeln", "Pair frame"), L("Code aus Home Assistant, Seitenleiste „Wandpanel“", "Code from Home Assistant, sidebar “Wandpanel”")) {
+            a.input(L("Kopplungscode", "Pairing code"), "", InputType.TYPE_CLASS_NUMBER, L("In Home Assistant links „Wandpanel“ öffnen und „Rahmen koppeln“ drücken.", "Open “Wandpanel” in the Home Assistant sidebar and press “Pair frame”."),
                 { if (it.length != 6) L("Der Code hat 6 Ziffern", "The code has 6 digits") else null }) { code ->
                 Sync.get(a).pair(code) { m -> if (!a.isDestroyed) { a.toast(m); a.refresh() } }
             }
@@ -162,7 +162,7 @@ class SettingsPages(private val a: SettingsActivity) {
                 check = { if (Prefs.host(it) != null) null else L("Zum Beispiel http://192.168.1.10:8123", "For example http://192.168.1.10:8123") }) { prefs.connect(Prefs.host(it)!!); a.refresh() }
         }
         a.header("Panel")
-        a.row(R.drawable.ic_grid, prefs.panel, L("Festlegen in Home Assistant unter „Panel“", "Set in Home Assistant under “Panel”"))
+        a.row(R.drawable.ic_grid, prefs.panel, L("Festlegen in Home Assistant unter „Wandpanel“", "Set in Home Assistant under “Wandpanel”"))
         a.toggle(R.drawable.ic_tablet, L("Nur das Dashboard zeigen", "Show only the dashboard"), L("Ohne Seitenleiste, Suche und Zugang zu anderen Bereichen von Home Assistant", "Without sidebar, search and access to other areas of Home Assistant"), prefs.flag("kiosk")) { local("kiosk", it) }
         pick(R.drawable.ic_moon, L("Darstellung des Dashboards", "Dashboard appearance"), "theme", listOf("dark" to L("Dunkel", "Dark"), "light" to L("Hell", "Light")))
         a.row(R.drawable.ic_person, L("Anmeldung", "Sign-in"), if (paired) L("Automatisch über die Kopplung, ohne Zugangsdaten", "Automatic through pairing, no credentials") else L("Automatisch, sobald der Rahmen gekoppelt ist", "Automatic as soon as the frame is paired"))
@@ -613,9 +613,9 @@ class SettingsPages(private val a: SettingsActivity) {
             a.startActivity(Intent(a, SetupActivity::class.java)); a.finish()
         }
         a.header(L("Bilder hinzufügen", "Add images"))
-        a.note(L("Am einfachsten in Home Assistant: links „Panel“ öffnen und Bilder hochladen. Nach etwa 15 Sekunden erscheinen sie hier. Alternativ über USB-Stick oder Computer unter „Fotos verwalten“, das gilt auch für Videos.", "Easiest in Home Assistant: open “Panel” in the sidebar and upload images. They appear here after about 15 seconds. Alternatively use a USB stick or computer under “Manage photos”, which also works for videos."))
+        a.note(L("Am einfachsten in Home Assistant: links „Wandpanel“ öffnen und Bilder hochladen. Nach etwa 15 Sekunden erscheinen sie hier. Alternativ über USB-Stick oder Computer unter „Fotos verwalten“, das gilt auch für Videos.", "Easiest in Home Assistant: open “Wandpanel” in the sidebar and upload images. They appear here after about 15 seconds. Alternatively use a USB stick or computer under “Manage photos”, which also works for videos."))
         a.header(L("Mit Home Assistant koppeln", "Pair with Home Assistant"))
-        a.note(L("1. In Home Assistant „Panel“ öffnen und „Rahmen koppeln“ drücken.\n2. Hier unter „Home Assistant“ die Adresse von Home Assistant prüfen und dann den Code eingeben.\n3. In Home Assistant unter „Panel“ dem Rahmen ein Panel zuweisen.", "1. Open “Panel” in Home Assistant and press “Pair frame”.\n2. Check the Home Assistant address here under “Home Assistant”, then enter the code.\n3. Assign a panel to the frame in Home Assistant under “Panel”."))
+        a.note(L("1. In Home Assistant „Wandpanel“ öffnen und „Rahmen koppeln“ drücken.\n2. Hier unter „Home Assistant“ die Adresse von Home Assistant prüfen und dann den Code eingeben.\n3. In Home Assistant unter „Wandpanel“ dem Rahmen ein Panel zuweisen.", "1. Open “Wandpanel” in Home Assistant and press “Pair frame”.\n2. Check the Home Assistant address here under “Home Assistant”, then enter the code.\n3. Assign a panel to the frame in Home Assistant under “Wandpanel”."))
         a.header(L("Wenn etwas nicht klappt", "If something does not work"))
         a.note(L("Prüfe unter „WLAN“ die Verbindung und unter „Home Assistant“ den letzten Abgleich. Unter „Über“ kommst du in die Android-Einstellungen.", "Check the connection under “Wi-Fi” and the last sync under “Home Assistant”. The Android settings are under “About”."))
     }
@@ -627,7 +627,8 @@ class SettingsPages(private val a: SettingsActivity) {
         a.row(R.drawable.ic_tablet, L("Hardware und Modell", "Hardware and model"), "${Build.MANUFACTURER} ${Build.MODEL}, ${Build.HARDWARE}")
         a.row(R.drawable.ic_info, L("Panel-Version", "Panel version"), info.versionName)
         a.row(R.drawable.ic_android, L("Android-Version", "Android version"), L("${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), Sicherheitsstand ${Build.VERSION.SECURITY_PATCH}", "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), security patch ${Build.VERSION.SECURITY_PATCH}"))
-        a.row(R.drawable.ic_code, "Firmware", Build.DISPLAY)
+        val firmware = Build.DISPLAY.replace(Regex("^Panel (?=\\d)"), "Home Assistant Wandpanel ") // Kennung bis 4.0.0
+        a.row(R.drawable.ic_code, "Firmware", "$firmware\n© ${java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)} Daniel Lippert")
         val web = try { android.webkit.WebView.getCurrentWebViewPackage()?.versionName } catch (e: Exception) { null }
         a.row(R.drawable.ic_globe, L("WebView-Version", "WebView version"), web ?: "unbekannt")
         a.row(R.drawable.ic_net, L("Netzwerk", "Network"), L("IP-Adresse ${Wifi.address() ?: "keine"}\nMAC-Adresse ${Wifi.mac() ?: "unbekannt"}", "IP address ${Wifi.address() ?: "none"}\nMAC address ${Wifi.mac() ?: "unknown"}"))
@@ -641,7 +642,6 @@ class SettingsPages(private val a: SettingsActivity) {
                 .setMessage(L("Symbole: Material Design Icons (pictogrammers.com), Apache License 2.0\n\nKotlin-Standardbibliothek, Apache License 2.0\n\nHome Assistant ist eine Marke der Open Home Foundation.", "Icons: Material Design Icons (pictogrammers.com), Apache License 2.0\n\nKotlin standard library, Apache License 2.0\n\nHome Assistant is a trademark of the Open Home Foundation."))
                 .setPositiveButton("Ok", null).show()
         }
-        a.note("© ${java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)} Daniel Lippert")
     }
 
     private fun android(action: String) = ReturnButton.leave(a) { a.startActivity(Intent(action)) }

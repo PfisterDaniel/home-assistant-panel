@@ -66,11 +66,11 @@ Home Assistant shows the integration in the language of the signed-in user. On t
 
 **Up to Home Assistant 2026.10:** In HACS, choose "Custom repositories" at the top right, enter the address with type "Integration" and download "Home Assistant Panel". Continue with step 4.
 
-Then click "Panel" in the sidebar. This is where you pair frames, create panels and upload pictures, not under "Devices & services". If the item is missing, reload the page in your browser.
+Then click "Wandpanel" in the sidebar. This is where you pair frames, create panels and upload pictures, not under "Devices & services". If the item is missing, reload the page in your browser.
 
 ## Create the installation card
 
-1. Open "Panel" in Home Assistant and download the program for your computer under "Prepare a new frame".
+1. Open "Wandpanel" in Home Assistant and download the program for your computer under "Prepare a new frame".
 2. Start the program. It is not registered with Apple or Microsoft, so you are asked the first time:
    - **macOS:** Unpack the ZIP and open "Panel Karte". After the message, open "System Settings > Privacy & Security" and choose "Open Anyway" at the bottom.
    - **Windows:** If "Windows protected your PC" appears, click "More info" and "Run anyway". Then confirm the request for administrator rights, which are required to write a card.
@@ -128,7 +128,7 @@ After the installation the setup assistant starts. "Back" takes you to the previ
 
 ![Step 4: Name and location](../bilder/einrichtung-4-en.png)
 
-**5. Get the code in Home Assistant.** Open "Panel" in the sidebar and press "Pair frame". The code is valid for 10 minutes and for one frame.
+**5. Get the code in Home Assistant.** Open "Wandpanel" in the sidebar and press "Pair frame". The code is valid for 10 minutes and for one frame.
 
 ![Pairing code in Home Assistant](../bilder/ha-koppeln-en.png)
 
@@ -140,7 +140,7 @@ After the installation the setup assistant starts. "Back" takes you to the previ
 
 ![Step 6: Done](../bilder/einrichtung-6-en.png)
 
-**8. Assign a panel.** The frame now appears on the "Panel" page and as a device in Home Assistant. Create a [panel](#panels) and tap the frame below it. After that, a tap on the slideshow opens the dashboard.
+**8. Assign a panel.** The frame now appears on the "Wandpanel" page and as a device in Home Assistant. Create a [panel](#panels) and tap the frame below it. After that, a tap on the slideshow opens the dashboard.
 
 ![Frame on the Panel page](../bilder/ha-rahmen-en.png)
 
@@ -152,7 +152,7 @@ You can start the assistant again later under "Help" and pair again under "Home 
 
 A panel is a dashboard for the frames only. It does not appear in the sidebar and cannot be left on the frame.
 
-1. On the "Panel" page, press "New panel" under "Panels", either empty or as a copy of an existing dashboard.
+1. On the "Wandpanel" page, press "New panel" under "Panels", either empty or as a copy of an existing dashboard.
 2. Press "Edit" to design it in the usual Home Assistant editor.
 3. Below it, tap the frames that should show it.
 
@@ -162,13 +162,13 @@ Panels can only be opened on the frames and by administrators. Other users do no
 
 **Fast mode:** The frame only loads the cards of its panel and the entities that are named in it or belong to the same device. If something is missing on the frame that you can see in the browser, switch this mode off for the frame under "My frame".
 
-**Dark or light:** The default is dark. Change it per frame on the "Panel" page, on the frame under "Home Assistant", or with the entity "Dashboard appearance".
+**Dark or light:** The default is dark. Change it per frame on the "Wandpanel" page, on the frame under "Home Assistant", or with the entity "Dashboard appearance".
 
 ## Images and albums
 
 ![Images on the Panel page](../bilder/ha-bilder-en.png)
 
-- **Upload:** Drag photos into the "Images" section of the "Panel" page or select them. The frames fetch them on their own.
+- **Upload:** Drag photos into the "Images" section of the "Wandpanel" page or select them. The frames fetch them on their own.
 - **Selection per frame:** Below each image you choose the frames it is shown on.
 - **Adjust:** Rotate, enlarge and move images. The original stays unchanged.
 - **Caption:** Text for the image, optionally shown in the slideshow.
@@ -192,7 +192,7 @@ Without a touch the frame returns to the slideshow after an adjustable time.
 
 ![Settings on the frame](../bilder/einstellungen-en.png)
 
-Settings marked **HA** can also be changed on the "Panel" page. If both change at the same time, the value from Home Assistant wins.
+Settings marked **HA** can also be changed on the "Wandpanel" page. If both change at the same time, the value from Home Assistant wins.
 
 | Section | Settings |
 |---|---|

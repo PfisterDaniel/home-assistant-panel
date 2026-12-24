@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Home Assistant Panel",
-        "description": "Turns digital photo frames running the Panel launcher into wall panels: a slideshow of your pictures, your dashboard on tap, and scheduled standby.\n\nAdds the sidebar entry \"Panel\", where you upload pictures, pair frames and change their settings. Each frame also becomes a device with entities for automations."
+        "description": "Turns digital photo frames running the Panel launcher into wall panels: a slideshow of your pictures, your dashboard on tap, and scheduled standby.\n\nAdds the sidebar entry \"Wandpanel\", where you upload pictures, pair frames and change their settings. Each frame also becomes a device with entities for automations."
       }
     },
     "abort": {

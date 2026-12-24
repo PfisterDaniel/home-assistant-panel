@@ -83,7 +83,7 @@ fi
 
 SYS=$(teil rknand system); VEN=$(teil rknand vendor); RES=$(teil rknand resource)
 if [ -z "$PROBE" ] && [ "$MODUS" = installieren ] && mount -t ext4 -o ro,noload "$SYS" /ziel; then
-  grep -q "^ro.build.display.id=Panel $VERSION\$" /ziel/build.prop && ALT=1
+  grep -q "^ro.build.display.id=Home Assistant Wandpanel $VERSION\$" /ziel/build.prop && ALT=1
   umount /ziel
   [ -n "$ALT" ] && ende bereits
 fi

@@ -45,7 +45,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         frontend_url_path=PANEL_URL,
         webcomponent_name="wandpanel-panel",
         module_url=f"{STATIC_URL}/panel.js?v={VERSION}",
-        sidebar_title="Panel",
+        sidebar_title="Wandpanel",
         sidebar_icon="mdi:image-frame",
         require_admin=False,
     )

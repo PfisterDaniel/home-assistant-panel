@@ -29,7 +29,7 @@ class SetupActivity : SettingsActivity() {
         Step(R.drawable.ic_wifi, L("WLAN", "Wi-Fi"), L("Der Rahmen braucht WLAN für Home Assistant, neue Bilder und die richtige Uhrzeit.", "The frame needs Wi-Fi for Home Assistant, new images and the correct time."), ::network, ::afterNetwork),
         Step(R.drawable.ic_clock, L("Datum und Zeit", "Date and time"), L("Prüfe Uhrzeit und Zeitzone. Danach richtet sich auch der Schlafmodus.", "Check time and time zone. Sleep mode depends on them too."), { pages.dateTime() }, ::forward),
         Step(R.drawable.ic_person, L("Dein Bilderrahmen", "Your frame"), L("Unter diesem Namen erscheint der Rahmen in Home Assistant.", "The frame appears in Home Assistant under this name."), ::frame, ::saveFrame),
-        Step(R.drawable.ic_home, "Home Assistant", L("Wähle dein Home Assistant aus. Den Code bekommst du dort: links „Panel“ öffnen und „Rahmen koppeln“ drücken.", "Choose your Home Assistant. You get the code there: open “Panel” in the sidebar and press “Pair frame”."), ::home, ::pair),
+        Step(R.drawable.ic_home, "Home Assistant", L("Wähle dein Home Assistant aus. Den Code bekommst du dort: links „Wandpanel“ öffnen und „Rahmen koppeln“ drücken.", "Choose your Home Assistant. You get the code there: open “Wandpanel” in the sidebar and press “Pair frame”."), ::home, ::pair),
         Step(R.drawable.ic_show, L("Fertig", "Done"), L("Dein Bilderrahmen ist eingerichtet.", "Your frame is set up."), ::summary, ::done),
     )
     private var step = 0
@@ -288,7 +288,7 @@ class SetupActivity : SettingsActivity() {
         row(R.drawable.ic_wifi, L("WLAN", "Wi-Fi"), Wifi(this).current?.let { L("Verbunden mit $it", "Connected to $it") } ?: L("Nicht verbunden", "Not connected"))
         row(R.drawable.ic_home, "Home Assistant", if (prefs.token != null) L("Gekoppelt", "Paired") else L("Nicht gekoppelt", "Not paired"))
         header(L("So geht es weiter", "What’s next"))
-        note(L("Bilder lädst du in Home Assistant unter „Panel“ hoch.\nDort weist du dem Rahmen auch sein Panel zu.\nTippen auf die Diashow öffnet das Panel.\n2 Sekunden oben links halten öffnet die Einstellungen.", "Upload images in Home Assistant under “Panel”.\nYou also assign the panel to the frame there.\nTap the slideshow to open the panel.\nHold the top left corner for 2 seconds to open the settings."))
+        note(L("Bilder lädst du in Home Assistant unter „Wandpanel“ hoch.\nDort weist du dem Rahmen auch sein Panel zu.\nTippen auf die Diashow öffnet das Panel.\n2 Sekunden oben links halten öffnet die Einstellungen.", "Upload images in Home Assistant under “Wandpanel”.\nYou also assign the panel to the frame there.\nTap the slideshow to open the panel.\nHold the top left corner for 2 seconds to open the settings."))
     }
 
     private fun done() {

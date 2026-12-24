@@ -154,7 +154,7 @@ class Dashboard(context: Context, private val prefs: Prefs) : FrameLayout(contex
         host = Uri.parse(prefs.url).encodedAuthority
         skip = try { JSONObject(prefs.lean).getJSONArray("skip").let { a -> (0 until a.length()).map { a.getString(it) } }.toSet() } catch (e: Exception) { emptySet() }
         if (!prefs.hasPanel) {
-            status.text = L("Noch kein Panel zugewiesen\n\nWähle es in Home Assistant unter „Panel“ für diesen Rahmen aus.", "No panel assigned yet\n\nChoose one for this frame in Home Assistant under “Panel”.")
+            status.text = L("Noch kein Panel zugewiesen\n\nWähle es in Home Assistant unter „Wandpanel“ für diesen Rahmen aus.", "No panel assigned yet\n\nChoose one for this frame in Home Assistant under “Wandpanel”.")
             status.visibility = View.VISIBLE
             web?.loadUrl("about:blank")
             return

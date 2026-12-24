@@ -117,7 +117,7 @@ def main():
         for p in ("/priv-app/Frameo", "/app/FotaUpdate", "/app/RKUpdateService", "/app/DeviceTest", "/priv-app/StressTest"):
             s.remove(p)
         s.put("/build.prop", props(s.get("/build.prop").decode(), [
-            ("ro.build.display.id", f"Panel {VERSION}"), ("persist.sys.timezone", "Europe/Berlin"), ("ro.product.locale", "de-DE")]))
+            ("ro.build.display.id", f"Home Assistant Wandpanel {VERSION}"), ("persist.sys.timezone", "Europe/Berlin"), ("ro.product.locale", "de-DE")]))
         for f in ("platform.xml", "privapp-permissions-platform.xml"):
             x = s.get(f"/etc/permissions/{f}").decode()
             x = re.sub(r"\s*<!--[^>]*ADUPS_FOTA[^>]*-->", "", x)

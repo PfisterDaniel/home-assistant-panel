@@ -108,7 +108,7 @@ dialog label{display:block;margin-top:12px}
 .pick button[aria-pressed=true] canvas{opacity:1}
 .pick button[aria-pressed=true]::after{content:"✓";position:absolute;top:4px;right:4px;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--primary-color);color:var(--text-primary-color,#fff)}
 `;
-const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Panel</span></header>
+const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span></header>
 <main>
 <div id="error" class="error" role="alert"></div>
 <section><div class="row"><h2>Rahmen</h2><button id="pair">Rahmen koppeln</button></div>
@@ -147,7 +147,7 @@ const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Panel</span></he
 <details><summary><b>Entfernen</b></summary>
 <p>Entfernst du einen Rahmen, bekommt er nichts Neues mehr. Entfernst du die ganze Integration, werden auch alle hier hochgeladenen Bilder aus Home Assistant gelöscht.</p></details></section>
 </main>`;
-const HTML_EN = `<header><ha-menu-button></ha-menu-button><span>Panel</span></header>
+const HTML_EN = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span></header>
 <main>
 <div id="error" class="error" role="alert"></div>
 <section><div class="row"><h2>Frames</h2><button id="pair">Pair frame</button></div>

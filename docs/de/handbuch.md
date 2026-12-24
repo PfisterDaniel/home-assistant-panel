@@ -66,11 +66,11 @@ Die Sprache des Rahmens wählst du im ersten Schritt des Einrichtungsassistenten
 
 **Bis Home Assistant 2026.10:** In HACS oben rechts „Benutzerdefinierte Repositories“ wählen, die Adresse als Typ „Integration“ eintragen und „Home Assistant Panel“ herunterladen. Weiter mit Schritt 4.
 
-Danach in der Seitenleiste auf „Panel“ klicken. Dort koppelst du Rahmen, legst Panels an und lädst Bilder hoch, nicht unter „Geräte & Dienste“. Fehlt der Eintrag, die Seite im Browser neu laden.
+Danach in der Seitenleiste auf „Wandpanel“ klicken. Dort koppelst du Rahmen, legst Panels an und lädst Bilder hoch, nicht unter „Geräte & Dienste“. Fehlt der Eintrag, die Seite im Browser neu laden.
 
 ## Installationskarte erstellen
 
-1. In Home Assistant „Panel“ öffnen und unter „Neuen Rahmen vorbereiten“ das Programm für deinen Computer laden.
+1. In Home Assistant „Wandpanel“ öffnen und unter „Neuen Rahmen vorbereiten“ das Programm für deinen Computer laden.
 2. Programm starten. Es ist nicht bei Apple oder Microsoft registriert, deshalb kommt beim ersten Start eine Rückfrage:
    - **macOS:** ZIP entpacken und „Panel Karte“ öffnen. Nach der Meldung „Systemeinstellungen > Datenschutz & Sicherheit“ öffnen und unten „Dennoch öffnen“ wählen.
    - **Windows:** Bei „Der Computer wurde durch Windows geschützt“ auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken. Danach die Abfrage nach Administratorrechten bestätigen, ohne sie lässt sich keine Karte beschreiben.
@@ -128,7 +128,7 @@ Nach der Installation startet der Einrichtungsassistent. Mit „Zurück“ komms
 
 ![Schritt 4: Name und Ort](../bilder/einrichtung-4-de.png)
 
-**5. Code in Home Assistant holen.** Dort in der Seitenleiste „Panel“ öffnen und „Rahmen koppeln“ drücken. Der Code gilt 10 Minuten und für einen Rahmen.
+**5. Code in Home Assistant holen.** Dort in der Seitenleiste „Wandpanel“ öffnen und „Rahmen koppeln“ drücken. Der Code gilt 10 Minuten und für einen Rahmen.
 
 ![Kopplungscode in Home Assistant](../bilder/ha-koppeln-de.png)
 
@@ -140,9 +140,9 @@ Nach der Installation startet der Einrichtungsassistent. Mit „Zurück“ komms
 
 ![Schritt 6: Fertig](../bilder/einrichtung-6-de.png)
 
-**8. Panel zuweisen.** Der Rahmen steht jetzt auf der Seite „Panel“ und als Gerät in Home Assistant. Lege ein [Panel](#panels) an und tippe darunter den Rahmen an. Danach öffnet ein Tippen auf die Diashow das Dashboard.
+**8. Panel zuweisen.** Der Rahmen steht jetzt auf der Seite „Wandpanel“ und als Gerät in Home Assistant. Lege ein [Panel](#panels) an und tippe darunter den Rahmen an. Danach öffnet ein Tippen auf die Diashow das Dashboard.
 
-![Rahmen auf der Seite „Panel“](../bilder/ha-rahmen-de.png)
+![Rahmen auf der Seite „Wandpanel“](../bilder/ha-rahmen-de.png)
 
 Den Assistenten kannst du später unter „Hilfe“ erneut starten, neu koppeln geht unter „Home Assistant“.
 
@@ -152,7 +152,7 @@ Den Assistenten kannst du später unter „Hilfe“ erneut starten, neu koppeln 
 
 Ein Panel ist ein Dashboard nur für die Rahmen. Es erscheint nicht in der Seitenleiste und lässt sich am Rahmen nicht verlassen.
 
-1. Auf der Seite „Panel“ unter „Panels“ auf „Neues Panel“ drücken, leer oder als Kopie eines vorhandenen Dashboards.
+1. Auf der Seite „Wandpanel“ unter „Panels“ auf „Neues Panel“ drücken, leer oder als Kopie eines vorhandenen Dashboards.
 2. Mit „Bearbeiten“ im gewohnten Editor von Home Assistant gestalten.
 3. Darunter die Rahmen antippen, die es zeigen sollen.
 
@@ -162,13 +162,13 @@ Ein Panel ist ein Dashboard nur für die Rahmen. Es erscheint nicht in der Seite
 
 **Schneller Modus:** Der Rahmen lädt nur die Karten seines Panels und die Entitäten, die darin genannt sind oder zum selben Gerät gehören. Fehlt auf dem Rahmen etwas, das im Browser zu sehen ist, schalte den Modus beim Rahmen unter „Mein Bilderrahmen“ ab.
 
-**Hell oder dunkel:** Vorgabe ist dunkel. Umstellen lässt es sich je Rahmen auf der Seite „Panel“, am Rahmen unter „Home Assistant“ oder über die Entität „Darstellung des Dashboards“.
+**Hell oder dunkel:** Vorgabe ist dunkel. Umstellen lässt es sich je Rahmen auf der Seite „Wandpanel“, am Rahmen unter „Home Assistant“ oder über die Entität „Darstellung des Dashboards“.
 
 ## Bilder und Alben
 
-![Bilder auf der Seite „Panel“](../bilder/ha-bilder-de.png)
+![Bilder auf der Seite „Wandpanel“](../bilder/ha-bilder-de.png)
 
-- **Hochladen:** Auf der Seite „Panel“ Fotos in den Bereich „Bilder“ ziehen oder auswählen. Die Rahmen holen sie sich von selbst.
+- **Hochladen:** Auf der Seite „Wandpanel“ Fotos in den Bereich „Bilder“ ziehen oder auswählen. Die Rahmen holen sie sich von selbst.
 - **Auswahl je Rahmen:** Unter jedem Bild wählst du, auf welchen Rahmen es läuft.
 - **Anpassen:** Bilder drehen, vergrößern und verschieben. Das Original bleibt unverändert.
 - **Beschreibung:** Text zum Bild, auf Wunsch in der Diashow sichtbar.
@@ -192,7 +192,7 @@ Ohne Berührung kehrt der Rahmen nach einstellbarer Zeit zur Diashow zurück.
 
 ![Einstellungen am Rahmen](../bilder/einstellungen-de.png)
 
-Einstellungen mit **HA** lassen sich auch auf der Seite „Panel“ ändern. Bei gleichzeitiger Änderung gilt der Wert aus Home Assistant.
+Einstellungen mit **HA** lassen sich auch auf der Seite „Wandpanel“ ändern. Bei gleichzeitiger Änderung gilt der Wert aus Home Assistant.
 
 | Bereich | Einstellungen |
 |---|---|

@@ -1,4 +1,4 @@
-# Panel
+# Home Assistant Panel
 
 Home-Assistant-Integration für digitale Bilderrahmen mit dem Panel-Launcher / Home Assistant integration for photo frames running the Panel launcher.
 

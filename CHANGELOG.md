@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.0.1
+
+- Integration: heißt „Home Assistant Panel“, ihr Eintrag in der Seitenleiste „Wandpanel“ / is called "Home Assistant Panel", its sidebar item "Wandpanel"
+- Launcher: „Über > Firmware“ zeigt „Home Assistant Wandpanel“ mit Version und Copyright / "About > Firmware" shows "Home Assistant Wandpanel" with version and copyright
+
 ## 4.0.0
 
 Erste öffentliche Version. Launcher, Integration, Firmware und „Panel Karte“ tragen ab jetzt dieselbe Versionsnummer.
