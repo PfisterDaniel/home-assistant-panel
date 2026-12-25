@@ -168,21 +168,21 @@ Panels can only be opened on the frames and by administrators. Other users do no
 
 ![Images on the Panel page](../bilder/ha-bilder-en.png)
 
-- **Upload:** Drag photos into the "Images" section of the "Wandpanel" page or select them. The frames fetch them on their own.
+- **Upload:** On the "Wandpanel" page, drag images into the field under "Photos" or select them. The frames fetch them on their own.
 - **Images per frame:** Tap a frame above the images to see only its images. "Choose images" sets all of them at once, the other frames keep theirs.
 - **Frames per image:** With two or more frames, each image shows below it where it appears. Tap it and tick one, several or all frames. "All frames, including future ones" also covers frames you pair later.
-- **Adjust:** Rotate, enlarge and move images. The original stays unchanged.
+- **Adjust:** Use the pencil icon on the image to rotate, enlarge and move images. The original stays unchanged.
 - **Caption:** Text for the image, optionally shown in the slideshow.
 - **Albums:** A photo can be in several albums. Which album a frame shows is set under "Slideshow" in its settings. "All photos" removes the selection.
 ### Send photos by phone
 
 Family and friends send photos through a link, without an app or account. The link can only send photos: it does not show existing images and gives no access to Home Assistant.
 
-1. On the "Wandpanel" page, tap "New invitation" under "Photos by phone" and enter a name, the frames and, if you like, an album and end date.
+1. On the "Wandpanel" page, tap "New invitation" under "Invitations" and enter a name, the frames and, if you like, an album and end date.
 2. Copy and share the link or show the QR code.
 3. The recipient opens the link, chooses photos, optionally adds a message and sends them. Shortly after, they are on the frame.
 
-- **Approval:** With "Show photos only after my approval", new photos wait above the images under "To approve", and Home Assistant notifies you.
+- **Approval:** With "Show photos only after my approval", new photos wait under "Photos" and "To approve", and Home Assistant notifies you.
 - **Revoke:** The link stops working immediately, sent photos are kept.
 - **Message and sender:** They appear in the slideshow if "Caption" is switched on there.
 - **Guests at your home:** Press and hold the frame during the slideshow and choose "Send photos from a phone", or open "Manage photos" and "Photos from a phone" in the settings. The QR code is valid for 15 minutes and only for this frame. The frame needs launcher 4.3.0 or later.

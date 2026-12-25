@@ -4,6 +4,7 @@
 
 - Fotos per Handy: Familie und Freunde schicken Fotos über einen Link oder QR-Code auf den Rahmen, ohne App und ohne Konto, je Einladung mit Rahmen, Album, Enddatum und Freigabe / photos by phone: family and friends send photos to the frame through a link or QR code, without an app or account, each invitation with frames, album, end date and approval
 - Launcher: QR-Code für Gäste, 15 Minuten gültig, über langes Drücken in der Diashow oder „Fotos verwalten“ / QR code for guests, valid for 15 minutes, by long-pressing the slideshow or in "Manage photos"
+- Seite „Wandpanel“ neu gestaltet: Reiter statt einer langen Seite, Vorschau je Rahmen, größere Fotokacheln, am Handy besser bedienbar / redesigned "Wandpanel" page: tabs instead of one long page, a preview per frame, larger photo tiles, easier to use on phones
 
 ## 4.2.0
 

@@ -168,21 +168,21 @@ Ein Panel ist ein Dashboard nur für die Rahmen. Es erscheint nicht in der Seite
 
 ![Bilder auf der Seite „Wandpanel“](../bilder/ha-bilder-de.png)
 
-- **Hochladen:** Auf der Seite „Wandpanel“ Fotos in den Bereich „Bilder“ ziehen oder auswählen. Die Rahmen holen sie sich von selbst.
+- **Hochladen:** Auf der Seite „Wandpanel“ unter „Fotos“ Bilder in das Feld ziehen oder auswählen. Die Rahmen holen sie sich von selbst.
 - **Bilder je Rahmen:** Über den Bildern den Rahmen antippen, dann siehst du nur seine Bilder. „Bilder auswählen“ legt alle auf einmal fest, die anderen Rahmen behalten ihre.
 - **Rahmen je Bild:** Ab zwei Rahmen steht unter jedem Bild, wo es läuft. Antippen und einen, mehrere oder alle Rahmen ankreuzen. „Alle Rahmen, auch künftige“ gilt auch für Rahmen, die du später koppelst.
-- **Anpassen:** Bilder drehen, vergrößern und verschieben. Das Original bleibt unverändert.
+- **Anpassen:** Über das Stiftsymbol am Bild drehen, vergrößern und verschieben. Das Original bleibt unverändert.
 - **Beschreibung:** Text zum Bild, auf Wunsch in der Diashow sichtbar.
 - **Alben:** Ein Foto darf in mehreren Alben liegen. Welches Album ein Rahmen zeigt, steht in seinen Einstellungen unter „Diashow“. „Alle Fotos“ hebt die Auswahl auf.
 ### Fotos per Handy schicken
 
 Familie und Freunde schicken Fotos über einen Link, ohne App und ohne Konto. Der Link kann nur Fotos senden: Er zeigt keine vorhandenen Bilder und gibt keinen Zugang zu Home Assistant.
 
-1. Auf der Seite „Wandpanel“ unter „Fotos per Handy“ auf „Neue Einladung“ tippen und Namen, Rahmen und auf Wunsch Album und Enddatum angeben.
+1. Auf der Seite „Wandpanel“ unter „Einladungen“ auf „Neue Einladung“ tippen und Namen, Rahmen und auf Wunsch Album und Enddatum angeben.
 2. Link kopieren und verschicken oder den QR-Code zeigen.
 3. Der Empfänger öffnet den Link, wählt Fotos aus, schreibt auf Wunsch einen Gruß dazu und sendet. Kurz darauf sind sie auf dem Rahmen.
 
-- **Freigabe:** Mit „Fotos erst nach meiner Freigabe zeigen“ warten neue Fotos über den Bildern unter „Zur Freigabe“, Home Assistant meldet sie dir.
+- **Freigabe:** Mit „Fotos erst nach meiner Freigabe zeigen“ warten neue Fotos unter „Fotos“ und „Zur Freigabe“, Home Assistant meldet sie dir.
 - **Sperren:** Der Link gilt dann sofort nicht mehr, gesendete Fotos bleiben.
 - **Gruß und Absender:** Sie erscheinen in der Diashow, wenn dort „Beschreibung“ eingeschaltet ist.
 - **Gäste vor Ort:** In der Diashow lange auf den Rahmen drücken und „Fotos vom Handy senden“ wählen, oder in den Einstellungen „Fotos verwalten“ und „Fotos vom Handy“. Der QR-Code gilt 15 Minuten und nur für diesen Rahmen. Dafür braucht der Rahmen den Launcher ab 4.3.0.

@@ -1,14 +1,32 @@
 const REPO = "https://github.com/PfisterDaniel/home-assistant-panel";
+/** Symbole aus Material Design Icons. */
+const ICONS = {
+  frame: "M10,14.29L6.5,19H17.46L14.75,15.46L12.78,17.8L10,14.29M5,21V7H18.96V21H5M12,2.4L14.61,5.03H9.37L12,2.4M5,5.03C4.5,5.03 4,5.22 3.61,5.61C3.2,6 3,6.46 3,7V21C3,21.5 3.2,22 3.61,22.39C4,22.8 4.5,23 5,23H18.96C19.5,23 19.96,22.8 20.37,22.39C20.77,22 21,21.5 21,21V7C21,6.46 20.77,6 20.37,5.61C19.96,5.22 19.5,5.03 18.96,5.03H16L12,1L7.96,5.03H5Z",
+  photos: "M21,17H7V3H21M21,1H7A2,2 0 0,0 5,3V17A2,2 0 0,0 7,19H21A2,2 0 0,0 23,17V3A2,2 0 0,0 21,1M3,5H1V21A2,2 0 0,0 3,23H19V21H3M15.96,10.29L13.21,13.83L11.25,11.47L8.5,15H19.5L15.96,10.29Z",
+  panels: "M19,5V7H15V5H19M9,5V11H5V5H9M19,13V19H15V13H19M9,17V19H5V17H9M21,3H13V9H21V3M11,3H3V13H11V3M21,11H13V21H21V11M11,15H3V21H11V15Z",
+  invites: "M17,1H7A2,2 0 0,0 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3A2,2 0 0,0 17,1M17,19H7V5H17V19M16,13H13V8H11V13H8L12,17L16,13Z",
+  help: "M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z",
+  plus: "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z",
+  upload: "M6.5 20Q4.22 20 2.61 18.43 1 16.85 1 14.58 1 12.63 2.17 11.1 3.35 9.57 5.25 9.15 5.88 6.85 7.75 5.43 9.63 4 12 4 14.93 4 16.96 6.04 19 8.07 19 11 20.73 11.2 21.86 12.5 23 13.78 23 15.5 23 17.38 21.69 18.69 20.38 20 18.5 20H13Q12.18 20 11.59 19.41 11 18.83 11 18V12.85L9.4 14.4L8 13L12 9L16 13L14.6 14.4L13 12.85V18H18.5Q19.55 18 20.27 17.27 21 16.55 21 15.5 21 14.45 20.27 13.73 19.55 13 18.5 13H17V11Q17 8.93 15.54 7.46 14.08 6 12 6 9.93 6 8.46 7.46 7 8.93 7 11H6.5Q5.05 11 4.03 12.03 3 13.05 3 14.5 3 15.95 4.03 17 5.05 18 6.5 18H9V20M12 13Z",
+  edit: "M14.06,9L15,9.94L5.92,19H5V18.08L14.06,9M17.66,3C17.41,3 17.15,3.1 16.96,3.29L15.13,5.12L18.88,8.87L20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18.17,3.09 17.92,3 17.66,3M14.06,6.19L3,17.25V21H6.75L17.81,9.94L14.06,6.19Z",
+  trash: "M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z",
+  screen: "M21,16H3V4H21M21,2H3C1.89,2 1,2.89 1,4V16A2,2 0 0,0 3,18H10V20H8V22H16V20H14V18H21A2,2 0 0,0 23,16V4C23,2.89 22.1,2 21,2Z",
+  check: "M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z",
+  qr: "M3,11H5V13H3V11M11,5H13V9H11V5M9,11H13V15H11V13H9V11M15,11H17V13H19V11H21V13H19V15H21V19H19V21H17V19H13V21H11V17H15V15H17V13H15V11M19,19V15H17V19H19M15,3H21V9H15V3M17,5V7H19V5H17M3,3H9V9H3V3M5,5V7H7V5H5M3,15H9V21H3V15M5,17V19H7V17H5Z",
+  card: "M18,8H16V4H18M15,8H13V4H15M12,8H10V4H12M18,2H10L4,8V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V4A2,2 0 0,0 18,2Z",
+};
+const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 const CSS = `
+:host{--soft:color-mix(in srgb,var(--primary-text-color) 5%,var(--card-background-color));--tint:color-mix(in srgb,var(--primary-color) 18%,var(--card-background-color))}
 :host{display:block;min-height:100vh;background:var(--primary-background-color);color:var(--primary-text-color)}
 [hidden]{display:none!important}
 header{display:flex;align-items:center;gap:8px;height:var(--header-height,56px);padding:0 12px;background:var(--app-header-background-color,var(--primary-color));color:var(--app-header-text-color,#fff);font-size:20px}
-main{max-width:1100px;margin:0 auto;padding:16px}
-section{background:var(--card-background-color);border-radius:var(--ha-card-border-radius,12px);border:1px solid var(--divider-color);padding:16px;margin-bottom:16px}
-h2{font-size:18px;font-weight:500;margin:0}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 48px}
+section{background:var(--card-background-color);border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.05);padding:24px;margin-bottom:20px}
+h2{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .muted{color:var(--secondary-text-color)}
-button{font:inherit;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--primary-color);color:var(--text-primary-color,#fff);cursor:pointer}
+button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:20px;background:var(--primary-color);color:var(--text-primary-color,#fff);font-weight:500;cursor:pointer;transition:background .15s,filter .15s}
 a.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--primary-color);color:var(--primary-color);text-decoration:none}
 a.btn.main{background:var(--primary-color);color:var(--text-primary-color,#fff)}
 #builder .line{display:flex;flex-wrap:wrap;gap:12px}
@@ -16,11 +34,12 @@ a.btn.main{background:var(--primary-color);color:var(--text-primary-color,#fff)}
 button.quiet{background:none;color:var(--error-color)}
 button:disabled{opacity:.5}
 input:not([type=checkbox]):not([type=file]):not([type=range]),select{font:inherit;box-sizing:border-box;width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--divider-color);border-radius:8px;background:var(--primary-background-color);color:var(--primary-text-color)}
-.card{border:1px solid var(--divider-color);border-radius:16px;margin-top:16px;overflow:hidden}
-.head{display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:12px 16px;border-radius:0;background:none;color:inherit;text-align:left}
+.card{border-radius:18px;background:var(--soft);overflow:hidden}
+.head{display:flex;align-items:center;gap:16px;width:100%;justify-content:flex-start;min-height:72px;padding:16px;border-radius:0;background:none;color:inherit;font-weight:400;text-align:left}
 .head:focus-visible,.tabs button:focus-visible{outline:2px solid var(--primary-color);outline-offset:-2px}
-.pic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--primary-color) 16%,transparent);color:var(--primary-color)}
-.pic svg{width:28px;height:28px;fill:currentColor}
+.pic{flex:none;position:relative;display:grid;place-items:center;box-sizing:border-box;width:128px;aspect-ratio:8/5;border:5px solid #16191c;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--primary-color) 22%,#16191c);color:#fff;box-shadow:0 0 0 1px rgba(128,128,128,.35),0 4px 12px rgba(0,0,0,.18)}
+.pic .icon{width:32px;height:32px;opacity:.8}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%}
 .names{flex:1;min-width:0}
 .names b{display:block;font-size:18px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .chip{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--secondary-text-color);text-align:right}
@@ -29,10 +48,10 @@ input:not([type=checkbox]):not([type=file]):not([type=range]),select{font:inheri
 .dot.wait{background:var(--warning-color,#ffa600)}
 .arrow{width:24px;height:24px;fill:var(--secondary-text-color);transition:transform .2s}
 .card.open .arrow{transform:rotate(180deg)}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 12px;border-top:1px solid var(--divider-color);border-bottom:1px solid var(--divider-color)}
-.tabs button{flex:none;min-height:48px;border-radius:0;background:none;color:var(--secondary-text-color);border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--primary-color);border-bottom-color:var(--primary-color)}
-.pane{padding:4px 20px 16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
+.tabs button{flex:none;padding:0 14px;background:none;color:var(--secondary-text-color)}
+.tabs button[aria-selected=true]{background:var(--tint);color:var(--primary-text-color)}
+.pane{margin:0 16px 16px;padding:4px 20px;border-radius:14px;background:var(--card-background-color)}
 .item{display:flex;align-items:center;gap:8px 24px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--divider-color)}
 .item:last-child{border-bottom:0}
 .item>.what{flex:1;min-width:0;line-height:1.35}
@@ -57,59 +76,74 @@ input.sw:focus-visible,.days button:focus-visible,.seg button:focus-visible{outl
 .days button{flex:0 1 40px;min-width:0;padding:0;background:var(--divider-color);color:inherit;font-size:14px}
 .days button[aria-pressed=true]{background:var(--primary-color);color:var(--text-primary-color,#fff)}
 .off.days,.plan.off{opacity:.5}
-#help details{border-top:1px solid var(--divider-color);margin-top:8px}
+#help details{margin-top:12px;padding:0 18px;border-radius:14px;background:var(--soft)}
+#help details[open]{padding-bottom:6px}
 #help p,#help li{line-height:1.5}
-#help summary{padding:12px 0;cursor:pointer}
+#help summary{padding:16px 0;cursor:pointer}
 #help summary b{font-weight:500}
 @media(max-width:600px){.days{flex:1 0 100%;gap:4px}.item{flex-wrap:wrap}.item:not(.short)>.what,.item:not(.short)>.ctl{flex:1 0 100%;width:100%}.chip span{display:none}.pane{padding:4px 14px 12px}}
-#drop{display:block;text-align:center;padding:32px 16px;margin-top:12px;border:2px dashed var(--divider-color);border-radius:8px;cursor:pointer}
-#drop.over,#drop:focus-within{border-color:var(--primary-color)}
+#drop{display:grid;justify-items:center;gap:4px;text-align:center;padding:28px 16px;margin-top:16px;border:2px dashed var(--divider-color);border-radius:16px;background:var(--soft);cursor:pointer;transition:border-color .15s,background .15s}
+#drop .icon{width:36px;height:36px;color:var(--primary-color)}
+#drop:hover,#drop.over,#drop:focus-within{border-color:var(--primary-color);background:var(--tint)}
 #file{position:absolute;opacity:0;width:1px;height:1px}
 #target{width:auto}
-#code{font-size:32px;letter-spacing:6px;font-weight:500}
+#code{display:flex;gap:8px;margin-top:16px}
+#code:empty{display:none}
+#code span{display:grid;place-items:center;width:44px;height:56px;border-radius:12px;background:var(--tint);font-size:28px;font-weight:600}
+#codehint{margin-top:8px}
 .error{color:var(--error-color);white-space:pre-line}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-figure{margin:0;border-radius:8px;overflow:hidden;background:var(--secondary-background-color)}
+#error{margin-bottom:20px;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--error-color) 14%,var(--card-background-color))}
+#error:empty{display:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 16px}
+figure{margin:0;min-width:0}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:var(--soft)}
+.tools{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+.tools button{width:40px;min-height:40px;padding:0;background:rgba(0,0,0,.55);color:#fff}
+@media(hover:hover){.tools{opacity:0;transition:opacity .15s}figure:hover .tools,figure:focus-within .tools{opacity:1}}
 figure img{display:none}
 figure canvas{display:block;width:100%;aspect-ratio:8/5;cursor:pointer}
-dialog{box-sizing:border-box;width:min(680px,96vw);padding:16px;border:0;border-radius:12px;background:var(--card-background-color);color:var(--primary-text-color)}
+dialog{box-sizing:border-box;width:min(680px,96vw);padding:24px;border:0;border-radius:24px;background:var(--card-background-color);color:var(--primary-text-color)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
-dialog h2{margin:0 0 12px;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog h2{margin:0 0 12px;font-size:20px;overflow-wrap:anywhere}
 dialog canvas{display:block;width:100%;aspect-ratio:8/5;border-radius:8px;touch-action:none;cursor:move}
 dialog canvas:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
-dialog .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+dialog .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
 dialog .seg{flex:1 1 100%}
 dialog .line.end{justify-content:flex-end}
-figcaption{padding:4px 8px 8px;font-size:13px}
-figcaption div{display:flex;justify-content:space-between;gap:4px}
+figcaption{padding:8px 2px 0;font-size:14px}
 figcaption span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-figcaption button{min-height:36px;padding:0 6px}
-figcaption input{margin:4px 0}
-.panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--divider-color)}
-.panel:last-child{border-bottom:0}
+figcaption>span{font-weight:500}
+figure figcaption input:not([type=checkbox]):not([type=file]):not([type=range]){min-height:36px;margin:2px 0;padding:4px 8px;margin-left:-8px;width:calc(100% + 8px);border-color:transparent;background:none;font-size:14px}
+figure figcaption input:not([type=checkbox]):not([type=file]):not([type=range]):is(:hover,:focus){border-color:var(--divider-color);background:var(--soft)}
+.panel,.invite{margin-top:12px;padding:16px 18px;border-radius:16px;background:var(--soft)}
+.panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px}
+.panel>b,.invite b{font-size:17px}
 .panel>b{flex:1 1 180px;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis}
 .panel button.quiet{padding:0 8px;color:var(--primary-color)}
 .panel button.quiet.del{color:var(--error-color)}
 .on{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:8px}
-.on button{min-height:36px;background:var(--secondary-background-color);color:inherit;font-size:14px}
+.on button{min-height:36px;padding:0 14px;background:var(--card-background-color);color:inherit;font-size:14px}
 .on button[aria-pressed=true]{background:var(--primary-color);color:var(--text-primary-color,#fff)}
 dialog label{display:block;margin-top:12px}
 .chips:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chips button{min-height:40px;background:var(--secondary-background-color);color:inherit;font-size:14px}
+.chips button{min-height:36px;padding:0 14px;background:var(--soft);color:inherit;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--primary-color);color:var(--text-primary-color,#fff)}
 .chips button.new{background:none;color:var(--primary-color)}
 #albumbar{margin-bottom:12px}
 #albumtools button.quiet:first-child{color:var(--primary-color)}
 .sort{display:flex;align-items:center;gap:8px;margin-left:auto}
-button.release{width:calc(100% - 16px);margin:8px 8px 0}
-.invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:10px 0;border-top:1px solid var(--divider-color)}
+button.release{width:100%;margin-top:8px}
+.invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.invite .line{display:flex;flex-wrap:wrap}
+@media(max-width:600px){.invite .line{margin-left:-18px}}
 .invite>div:first-child{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
 dialog canvas.qr{display:block;width:min(300px,70vw);height:auto;aspect-ratio:1;cursor:default;margin:12px auto;image-rendering:pixelated;border-radius:8px}
 dialog h3{font-size:15px;margin:16px 0 0}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .check input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--primary-color)}
 button.quiet.where,button.quiet.set{color:var(--primary-color)}
-.where{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.quiet.where{justify-content:flex-start;gap:6px;max-width:100%;min-height:36px;padding:0;font-size:13px}
+.where .icon{width:18px;height:18px}
 .chips .muted{flex-basis:100%}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:50vh;overflow:auto;margin-top:12px;padding:3px}
 .pick button{position:relative;min-height:0;padding:0;border-radius:8px;overflow:hidden;background:var(--secondary-background-color)}
@@ -117,32 +151,51 @@ button.quiet.where,button.quiet.set{color:var(--primary-color)}
 .pick button[aria-pressed=true]{outline:3px solid var(--primary-color)}
 .pick button[aria-pressed=true] canvas{opacity:1}
 .pick button[aria-pressed=true]::after{content:"✓";position:absolute;top:4px;right:4px;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--primary-color);color:var(--text-primary-color,#fff)}
+.icon{flex:none;width:20px;height:20px;fill:currentColor}
+button.danger{background:var(--error-color);color:#fff}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.08)}button.quiet:hover,.tabs button:hover{background:var(--tint)}.card:not(.open) .head:hover{background:var(--tint)}}
+button:focus-visible,a.btn:focus-visible,summary:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
+.blank{display:grid;justify-items:center;gap:12px;margin:0;padding:40px 16px;text-align:center;color:var(--secondary-text-color)}
+.blank .icon{width:48px;height:48px;opacity:.5}
+nav{position:sticky;top:0;z-index:2;display:flex;justify-content:safe center;gap:4px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;background:var(--card-background-color);border-bottom:1px solid var(--divider-color)}
+nav button{flex:none;min-height:44px;background:none;color:var(--secondary-text-color)}
+nav button[aria-selected=true]{background:var(--tint);color:var(--primary-text-color)}
+.badge{display:grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:var(--error-color);color:#fff;font:600 12px/1 inherit;font-size:12px;font-style:normal}
+main[data-view=frames]>section:not([data-view=frames]),main[data-view=photos]>section:not([data-view=photos]),main[data-view=panels]>section:not([data-view=panels]),main[data-view=invites]>section:not([data-view=invites]),main[data-view=help]>section:not([data-view=help]){display:none}
+#frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
+#frames:empty{display:none}
+.card.open{grid-column:1/-1}
+.card:not(.open) .head{flex-wrap:wrap}
+.card:not(.open) .pic{width:100%;border-width:8px;border-radius:16px}
+@media(max-width:600px){main{padding:12px 12px 40px}section{padding:18px 16px;border-radius:18px}nav{justify-content:space-between;gap:0;padding:4px}nav button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;min-height:56px;padding:4px 2px;border-radius:14px;font-size:12px;position:relative}nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}.badge{position:absolute;top:2px;left:55%}#grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px 12px}.pic{width:96px}.pane{margin:0 8px 8px}.sort{margin-left:0}#code span{width:38px;height:50px}dialog{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 `;
 const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span></header>
-<main>
+<nav id="nav" role="tablist"><button type="button" role="tab" id="nav-frames" data-view="frames">${icon("frame")}<span>Rahmen</span></button><button type="button" role="tab" id="nav-photos" data-view="photos">${icon("photos")}<span>Fotos</span></button><button type="button" role="tab" id="nav-panels" data-view="panels">${icon("panels")}<span>Panels</span></button><button type="button" role="tab" id="nav-invites" data-view="invites">${icon("invites")}<span>Einladungen</span></button><button type="button" role="tab" id="nav-help" data-view="help">${icon("help")}<span>Hilfe</span></button></nav>
+<main data-view="frames">
 <div id="error" class="error" role="alert"></div>
-<section><div class="row"><h2>Rahmen</h2><button id="pair">Rahmen koppeln</button></div>
+<section data-view="frames"><div class="row"><h2>Rahmen</h2><button id="pair">${icon("plus")}Rahmen koppeln</button></div>
 <div id="code"></div><div id="codehint" class="muted"></div>
-<div id="frames"></div><p id="noframes" class="muted" hidden>Noch kein Rahmen gekoppelt.</p></section>
-<section id="panelbox" hidden><div class="row"><h2>Panels</h2><button id="addpanel">Neues Panel</button></div>
+<div id="frames"></div><p id="noframes" class="blank" hidden>${icon("frame")}Noch kein Rahmen gekoppelt.</p></section>
+<section data-view="panels" id="panelbox" hidden><div class="row"><h2>Panels</h2><button id="addpanel">${icon("plus")}Neues Panel</button></div>
 <p class="muted">Was der Rahmen nach dem Antippen zeigt. Panels erscheinen nicht in der Seitenleiste.</p>
 <div id="panels"></div></section>
-<section><div class="row"><h2>Bilder</h2><label id="targetbox" hidden>Neue Bilder für <select id="target"></select></label></div>
-<label id="drop"><input id="file" type="file" accept="image/*" multiple><strong>Bilder auswählen oder hierher ziehen</strong><div id="progress" class="muted">JPEG, PNG oder WebP, bis 40 MB je Bild</div></label></section>
-<section id="library"><div class="chips" id="byframe" hidden></div><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sortieren <select id="sort"><option value="new">Zuletzt hinzugefügt</option><option value="old">Zuerst hinzugefügt</option><option value="taken">Aufnahme, neueste zuerst</option><option value="takenold">Aufnahme, älteste zuerst</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
-<section id="empty" class="muted" hidden>Noch keine Bilder hochgeladen.</section>
-<section id="sharebox" hidden><div class="row"><h2>Fotos per Handy</h2><button id="addinvite">Neue Einladung</button></div>
+<section data-view="photos"><div class="row"><h2>Fotos</h2><label id="targetbox" hidden>Neue Bilder für <select id="target"></select></label></div>
+<label id="drop"><input id="file" type="file" accept="image/*" multiple>${icon("upload")}<strong>Bilder auswählen oder hierher ziehen</strong><div id="progress" class="muted">JPEG, PNG oder WebP, bis 40 MB je Bild</div></label></section>
+<section data-view="photos" id="library"><div class="chips" id="byframe" hidden></div><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sortieren <select id="sort"><option value="new">Zuletzt hinzugefügt</option><option value="old">Zuerst hinzugefügt</option><option value="taken">Aufnahme, neueste zuerst</option><option value="takenold">Aufnahme, älteste zuerst</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
+<section data-view="photos" id="empty" hidden><p class="blank">${icon("photos")}Noch keine Bilder hochgeladen.</p></section>
+<section data-view="invites" id="sharebox" hidden><div class="row"><h2>Fotos per Handy</h2><button id="addinvite">${icon("plus")}Neue Einladung</button></div>
 <p class="muted">Mit einer Einladung schicken Familie und Freunde Fotos direkt auf den Rahmen, ohne App und ohne Konto. Der Link kann nur Fotos senden und zeigt keine vorhandenen Bilder.</p>
 <div id="invites"></div></section>
-<section id="builder" hidden><h2>Neuen Rahmen vorbereiten</h2>
+<section data-view="frames" id="builder" hidden><h2>Neuen Rahmen vorbereiten</h2>
 <p>Das Programm „Panel Karte“ lädt die neueste Firmware und schreibt sie auf eine Speicherkarte ab 4 GB. Karte in den ausgeschalteten Rahmen stecken und einschalten, die Installation läuft dann von selbst. <b>Dabei werden alle Daten auf dem Rahmen gelöscht.</b></p>
 <div class="line"><a class="btn" id="dlmac" target="_blank" rel="noopener">Für macOS laden</a><a class="btn" id="dlwin" target="_blank" rel="noopener">Für Windows laden (x64 und ARM)</a></div>
 <p class="muted">Beim ersten Start fragt macOS oder Windows nach, weil das Programm nicht bei Apple oder Microsoft registriert ist. <a id="dlhelp" target="_blank" rel="noopener">Anleitung</a></p>
 </section>
-<section id="help"><h2>Über diese Integration</h2>
+<section data-view="help" id="help"><h2>Über diese Integration</h2>
 <p>Macht digitale Bilderrahmen mit dem Panel-Launcher zu Panels für Home Assistant. Im Ruhezustand läuft eine Diashow mit deinen Bildern, beim Antippen erscheint dein Dashboard. Zu festen Zeiten schaltet der Rahmen das Display ab und lässt sich durch Berühren aufwecken.</p>
 <details><summary><b>Rahmen koppeln</b></summary><ol>
-<li>Oben auf „Rahmen koppeln“ drücken. Der Code gilt 10 Minuten und für einen Rahmen.</li>
+<li>Unter „Rahmen“ auf „Rahmen koppeln“ drücken. Der Code gilt 10 Minuten und für einen Rahmen.</li>
 <li>Am Rahmen 2 Sekunden oben links halten, bis die Einstellungen erscheinen.</li>
 <li>Unter „Home Assistant“ die Adresse prüfen, dann „Rahmen koppeln“ antippen und den Code eingeben.</li>
 <li>Hier unter „Panels“ antippen, welches Panel der Rahmen zeigen soll.</li></ol>
@@ -161,30 +214,31 @@ const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <p>Entfernst du einen Rahmen, bekommt er nichts Neues mehr. Entfernst du die ganze Integration, werden auch alle hier hochgeladenen Bilder aus Home Assistant gelöscht.</p></details></section>
 </main>`;
 const HTML_EN = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span></header>
-<main>
+<nav id="nav" role="tablist"><button type="button" role="tab" id="nav-frames" data-view="frames">${icon("frame")}<span>Frames</span></button><button type="button" role="tab" id="nav-photos" data-view="photos">${icon("photos")}<span>Photos</span></button><button type="button" role="tab" id="nav-panels" data-view="panels">${icon("panels")}<span>Panels</span></button><button type="button" role="tab" id="nav-invites" data-view="invites">${icon("invites")}<span>Invitations</span></button><button type="button" role="tab" id="nav-help" data-view="help">${icon("help")}<span>Help</span></button></nav>
+<main data-view="frames">
 <div id="error" class="error" role="alert"></div>
-<section><div class="row"><h2>Frames</h2><button id="pair">Pair frame</button></div>
+<section data-view="frames"><div class="row"><h2>Frames</h2><button id="pair">${icon("plus")}Pair frame</button></div>
 <div id="code"></div><div id="codehint" class="muted"></div>
-<div id="frames"></div><p id="noframes" class="muted" hidden>No frame paired yet.</p></section>
-<section id="panelbox" hidden><div class="row"><h2>Panels</h2><button id="addpanel">New panel</button></div>
+<div id="frames"></div><p id="noframes" class="blank" hidden>${icon("frame")}No frame paired yet.</p></section>
+<section data-view="panels" id="panelbox" hidden><div class="row"><h2>Panels</h2><button id="addpanel">${icon("plus")}New panel</button></div>
 <p class="muted">What the frame shows when tapped. Panels do not appear in the sidebar.</p>
 <div id="panels"></div></section>
-<section><div class="row"><h2>Images</h2><label id="targetbox" hidden>New images for <select id="target"></select></label></div>
-<label id="drop"><input id="file" type="file" accept="image/*" multiple><strong>Choose images or drag them here</strong><div id="progress" class="muted">JPEG, PNG or WebP, up to 40 MB per image</div></label></section>
-<section id="library"><div class="chips" id="byframe" hidden></div><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sort <select id="sort"><option value="new">Last added</option><option value="old">First added</option><option value="taken">Date taken, newest first</option><option value="takenold">Date taken, oldest first</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
-<section id="empty" class="muted" hidden>No images uploaded yet.</section>
-<section id="sharebox" hidden><div class="row"><h2>Photos by phone</h2><button id="addinvite">New invitation</button></div>
+<section data-view="photos"><div class="row"><h2>Photos</h2><label id="targetbox" hidden>New images for <select id="target"></select></label></div>
+<label id="drop"><input id="file" type="file" accept="image/*" multiple>${icon("upload")}<strong>Choose images or drag them here</strong><div id="progress" class="muted">JPEG, PNG or WebP, up to 40 MB per image</div></label></section>
+<section data-view="photos" id="library"><div class="chips" id="byframe" hidden></div><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sort <select id="sort"><option value="new">Last added</option><option value="old">First added</option><option value="taken">Date taken, newest first</option><option value="takenold">Date taken, oldest first</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
+<section data-view="photos" id="empty" hidden><p class="blank">${icon("photos")}No images uploaded yet.</p></section>
+<section data-view="invites" id="sharebox" hidden><div class="row"><h2>Photos by phone</h2><button id="addinvite">${icon("plus")}New invitation</button></div>
 <p class="muted">With an invitation, family and friends send photos straight to the frame, without an app or account. The link can only send photos and does not show existing images.</p>
 <div id="invites"></div></section>
-<section id="builder" hidden><h2>Prepare a new frame</h2>
+<section data-view="frames" id="builder" hidden><h2>Prepare a new frame</h2>
 <p>The program “Panel Karte” downloads the latest firmware and writes it to a memory card of 4 GB or more. Insert the card into the powered-off frame and switch it on, the installation then runs by itself. <b>This erases all data on the frame.</b></p>
 <div class="line"><a class="btn" id="dlmac" target="_blank" rel="noopener">Download for macOS</a><a class="btn" id="dlwin" target="_blank" rel="noopener">Download for Windows (x64 and ARM)</a></div>
 <p class="muted">macOS or Windows asks for confirmation on first launch because the program is not registered with Apple or Microsoft. <a id="dlhelp" target="_blank" rel="noopener">Instructions</a></p>
 </section>
-<section id="help"><h2>About this integration</h2>
+<section data-view="help" id="help"><h2>About this integration</h2>
 <p>Turns digital photo frames running the panel launcher into panels for Home Assistant. When idle, a slideshow with your images is shown, a tap opens your dashboard. At set times the frame turns its display off and wakes up when touched.</p>
 <details><summary><b>Pair a frame</b></summary><ol>
-<li>Press “Pair frame” at the top. The code is valid for 10 minutes and for one frame.</li>
+<li>Press “Pair frame” under “Frames”. The code is valid for 10 minutes and for one frame.</li>
 <li>On the frame, hold the top left corner for 2 seconds until the settings appear.</li>
 <li>Check the address under “Home Assistant”, then tap “Pair frame” and enter the code.</li>
 <li>Here under “Panels”, tap the frame that should show the panel.</li></ol>
@@ -237,6 +291,16 @@ ${german ? HTML_DE : HTML_EN}`;
     this.$ = (id) => this.shadowRoot.getElementById(id);
     this._frames = [];
     this._panels = [];
+    const tabs = [...this.$("nav").children];
+    tabs.forEach((b) => b.addEventListener("click", () => this._show(b.dataset.view)));
+    this.$("nav").addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], shown = tabs.filter((b) => !b.hidden);
+      if (!step) return;
+      const next = shown[(shown.indexOf(this.shadowRoot.activeElement) + step + shown.length) % shown.length];
+      next.focus();
+      this._show(next.dataset.view);
+    });
+    this._show(sessionStorage.getItem("wandpanel-view") || "frames");
     this.$("addpanel").addEventListener("click", () => this._newPanel());
     this.$("sort").addEventListener("change", () => { this.$("sort").blur(); this._arrange(); });
     this.$("file").addEventListener("change", (e) => { const f = [...e.target.files]; e.target.value = ""; this._upload(f); });
@@ -265,6 +329,25 @@ ${german ? HTML_DE : HTML_EN}`;
     this.shadowRoot.querySelectorAll("figure img").forEach((i) => URL.revokeObjectURL(i.src));
     this.$("grid").replaceChildren();
   }
+  /** Bereich der Seite wechseln. */
+  _show(view) {
+    const tabs = [...this.$("nav").children];
+    if (!tabs.some((b) => b.dataset.view === view && !b.hidden)) view = "frames";
+    this._view = view;
+    sessionStorage.setItem("wandpanel-view", view);
+    this.shadowRoot.querySelector("main").dataset.view = view;
+    tabs.forEach((b) => { const on = b.dataset.view === view; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+  }
+  /** Reiter ohne Inhalt ausblenden, wartende Fotos anzeigen. */
+  _renderNav() {
+    this.$("nav-panels").hidden = this.$("panelbox").hidden;
+    this.$("nav-invites").hidden = this.$("sharebox").hidden;
+    const waiting = this._hass.user.is_admin ? this._images.filter((i) => i.pending).length : 0;
+    const tab = this.$("nav-photos");
+    tab.querySelector("i")?.remove();
+    if (waiting) tab.append(el("i", { className: "badge", textContent: waiting, ariaLabel: L(`${waiting} zur Freigabe`, `${waiting} to approve`) }));
+    if (this.$(`nav-${this._view}`).hidden) this._show("frames");
+  }
   async _api(path, method = "GET", data) {
     const options = { method };
     if (data instanceof FormData) options.body = data;
@@ -280,6 +363,7 @@ ${german ? HTML_DE : HTML_EN}`;
   async _try(action) {
     try { this.$("error").textContent = ""; await action(); } catch (e) { this.$("error").textContent = e.message; }
     await this._refresh();
+    if (this.$("error").textContent) this.$("error").scrollIntoView({ block: "center" });
   }
   async _refresh() {
     let d;
@@ -296,6 +380,7 @@ ${german ? HTML_DE : HTML_EN}`;
     this._renderPanels();
     this._renderImages(d.images);
     this.$("sharebox").hidden = !this._hass.user.is_admin || !d.frames.length;
+    this._renderNav();
     if (!this.$("sharebox").hidden) try { this._renderInvites(await (await this._api("invites")).json()); } catch (_) { /* kommt beim naechsten Mal */ }
   }
   _targets(select, value) {
@@ -337,7 +422,7 @@ ${german ? HTML_DE : HTML_EN}`;
         button(L("Umbenennen", "Rename"), () => this._rename(p)),
         button(L("Löschen", "Delete"), () => this._deletePanel(p), "quiet del"), on);
     }));
-    if (!this._panels.length) box.append(el("p", { className: "muted", textContent: L("Noch kein Panel angelegt.", "No panel created yet.") }));
+    if (!this._panels.length) box.append(el("p", { className: "blank", innerHTML: `${icon("panels")}${L("Noch kein Panel angelegt.", "No panel created yet.")}` }));
   }
   _open(path) {
     history.pushState(null, "", path);
@@ -352,13 +437,17 @@ ${german ? HTML_DE : HTML_EN}`;
     return d;
   }
   _rename(p) {
-    const title = prompt(L("Name des Panels", "Panel name"), p.title)?.trim();
-    if (title && title !== p.title) this._try(async () => this._ws("lovelace/dashboards/update", { dashboard_id: (await this._dashboard(p.path)).id, title }));
+    const name = el("input", { type: "text", maxLength: 60, required: true, value: p.title });
+    this._dialog(L("Panel umbenennen", "Rename panel"), [el("label", {}, "Name", name)], el("button", { type: "submit", textContent: L("Speichern", "Save") }), () => {
+      const title = name.value.trim();
+      if (!title) return false;
+      if (title !== p.title) this._try(async () => this._ws("lovelace/dashboards/update", { dashboard_id: (await this._dashboard(p.path)).id, title }));
+    });
   }
   _deletePanel(p) {
     const used = this._frames.filter((f) => f.path === p.path).map((f) => f.name);
     if (used.length) { this.$("error").textContent = L(`„${p.title}“ wird noch gezeigt auf: ${used.join(", ")}. Weise dort zuerst ein anderes Panel zu.`, `“${p.title}” is still shown on: ${used.join(", ")}. Assign another panel there first.`); this.$("error").scrollIntoView({ block: "center" }); return; }
-    if (confirm(L(`„${p.title}“ mit allen Karten löschen? Das lässt sich nicht rückgängig machen.`, `Delete “${p.title}” with all cards? This cannot be undone.`))) this._try(async () => this._ws("lovelace/dashboards/delete", { dashboard_id: (await this._dashboard(p.path)).id }));
+    this._ask(L(`„${p.title}“ mit allen Karten löschen? Das lässt sich nicht rückgängig machen.`, `Delete “${p.title}” with all cards? This cannot be undone.`), () => this._try(async () => this._ws("lovelace/dashboards/delete", { dashboard_id: (await this._dashboard(p.path)).id })));
   }
   async _newPanel() {
     let boards;
@@ -475,7 +564,7 @@ ${german ? HTML_DE : HTML_EN}`;
         if (e.dataset.sig !== sig) { e.dataset.sig = sig; e.replaceChildren(...list.map(([v, t]) => new Option(t, v))); }
         if (idle(e)) e.value = own ? "" : !path ? "-" : isPanel() ? path : "";
       });
-      return item("Panel", L("Erscheint beim Antippen des Rahmens. Panels legst du unten an.", "Appears when the frame is tapped. Create panels below."), e);
+      return item("Panel", L("Erscheint beim Antippen des Rahmens. Neue legst du oben unter „Panels“ an.", "Appears when the frame is tapped. Create new ones under “Panels” above."), e);
     };
     const address = () => {
       const row = input("url", L("Dashboard-Adresse", "Dashboard address"), L("Beliebige Seite in Home Assistant", "Any page in Home Assistant"), { type: "url", maxLength: 255 });
@@ -536,7 +625,7 @@ ${german ? HTML_DE : HTML_EN}`;
     const remove = el("button", { type: "button", className: "quiet", textContent: L("Entfernen", "Remove") });
     remove.addEventListener("click", () => {
       const name = this._frames.find((x) => x.id === id)?.name;
-      if (confirm(L(`„${name}“ entfernen? Er bekommt dann keine neuen Bilder und Einstellungen mehr. Bereits geladene Bilder bleiben auf dem Rahmen.`, `Remove “${name}”? It will no longer receive new images and settings. Images already loaded stay on the frame.`))) this._try(() => this._api(`frames/${id}`, "DELETE"));
+      this._ask(L(`„${name}“ entfernen? Er bekommt dann keine neuen Bilder und Einstellungen mehr. Bereits geladene Bilder bleiben auf dem Rahmen.`, `Remove “${name}”? It will no longer receive new images and settings. Images already loaded stay on the frame.`), () => this._try(() => this._api(`frames/${id}`, "DELETE")));
     });
     const info = el("small");
     updates.push((f) => { info.textContent = `Launcher ${f.version || L("unbekannt", "unknown")}, ${L("letzter Kontakt", "last contact")} ${f.last_seen ? new Date(f.last_seen).toLocaleString(german ? "de-DE" : navigator.language) : L("noch keiner seit dem Start", "none since startup")}`; });
@@ -562,7 +651,7 @@ ${german ? HTML_DE : HTML_EN}`;
       ],
       "Widgets": [
         toggle("clock", L("Uhr und Datum", "Clock and date"), ""),
-        toggle("caption", L("Beschreibung", "Caption"), L("Den Text legst du unten am Bild fest", "Set the text on the image below")),
+        toggle("caption", L("Beschreibung", "Caption"), L("Den Text legst du unter „Fotos“ am Bild fest", "Set the text on the image under “Photos”")),
         toggle("weather", L("Wetter", "Weather"), ""),
         select("weather_entity", L("Wetterstandort", "Weather location"), "", () => [["", L("Automatisch", "Automatic")], ...this._weather.map((w) => [w.id, w.name])], () => settings.weather),
         segment("unit", L("Temperatureinheit", "Temperature unit"), "", [["C", "Celsius"], ["F", "Fahrenheit"]], () => settings.weather),
@@ -595,7 +684,8 @@ ${german ? HTML_DE : HTML_EN}`;
     body.append(tabs, ...views, wait);
     const name = el("b"), place = el("span", { className: "muted" }), dot = el("i", { className: "dot" }), state = el("span");
     const pic = el("span", { className: "pic" });
-    pic.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 3H3C2 3 1 4 1 5V19C1 20 2 21 3 21H21C22 21 23 20 23 19V5C23 4 22 3 21 3M5 17L8.5 12.5L11 15.5L14.5 11L19 17H5Z"/></svg>';
+    pic.innerHTML = icon("frame");
+    pic.append(el("canvas", { width: 480, height: 300, hidden: true }));
     const head = el("button", { type: "button", className: "head" }, pic, el("span", { className: "names" }, name, place), el("span", { className: "chip" }, state, dot));
     const card = el("div", { className: "card" }, head, body);
     if (this._hass.user.is_admin) {
@@ -740,7 +830,7 @@ ${german ? HTML_DE : HTML_EN}`;
     const edit = el("button", { className: "quiet", textContent: L("Album bearbeiten", "Edit album") });
     edit.addEventListener("click", () => this._editAlbum(name));
     const drop = el("button", { className: "quiet", textContent: L("Album auflösen", "Dissolve album") });
-    drop.addEventListener("click", () => { if (confirm(L(`Album „${name}“ auflösen? Die Bilder bleiben erhalten.`, `Dissolve album “${name}”? The images are kept.`))) this._try(() => this._api("albums", "POST", { old: name, name: "" })); });
+    drop.addEventListener("click", () => { this._ask(L(`Album „${name}“ auflösen? Die Bilder bleiben erhalten.`, `Dissolve album “${name}”? The images are kept.`), () => this._try(() => this._api("albums", "POST", { old: name, name: "" }))); });
     tools.append(edit, drop);
   }
   /** Filter und Sortierung auf das Raster anwenden. */
@@ -775,10 +865,17 @@ ${german ? HTML_DE : HTML_EN}`;
     const form = el("form", {}, el("h2", { textContent: title }), ...content, el("div", { className: "line end" }, cancel, save));
     const box = el("dialog", {}, form);
     cancel.addEventListener("click", () => box.close());
-    form.addEventListener("submit", (e) => { e.preventDefault(); if (submit() !== false) box.close(); });
+    form.addEventListener("submit", (e) => { e.preventDefault(); if (submit() === false) return; box.close(); });
     box.addEventListener("close", () => box.remove());
     this.shadowRoot.append(box);
     box.showModal();
+  }
+  /** Rueckfrage vor dem Loeschen. Der Text beginnt mit der Frage, danach folgt die Erklaerung. */
+  _ask(text, run) {
+    const cut = text.indexOf("? ") + 1, question = cut ? text.slice(0, cut) : text;
+    const verb = question.replace("?", "").split(" ");
+    const label = german ? verb.pop() : verb[0];
+    this._dialog(question, cut ? [el("p", { textContent: text.slice(cut + 1) })] : [], el("button", { type: "submit", className: "danger", textContent: label[0].toUpperCase() + label.slice(1) }), run);
   }
   _editFrameImages(frame) {
     const chosen = new Set(this._images.filter((i) => this._shows(i, frame.id)).map((i) => i.id));
@@ -837,8 +934,9 @@ ${german ? HTML_DE : HTML_EN}`;
       return el("div", { className: "invite" }, el("div", {}, el("b", { textContent: i.name }), el("div", { className: "muted", textContent: facts.join(" · ") })), el("div", { className: "line" },
         ...(i.valid ? [button(L("Link zeigen", "Show link"), () => this._showLink(i), "set")] : []),
         button(L("Ändern", "Edit"), () => this._editInvite(i), "set"),
-        button(L("Sperren", "Revoke"), () => { if (confirm(L(`Einladung „${i.name}“ sperren? Der Link funktioniert dann nicht mehr, gesendete Fotos bleiben.`, `Revoke the invitation “${i.name}”? The link stops working, sent photos are kept.`))) this._try(() => this._api(`invites/${i.id}`, "DELETE")); })));
+        button(L("Sperren", "Revoke"), () => { this._ask(L(`Einladung „${i.name}“ sperren? Der Link funktioniert dann nicht mehr, gesendete Fotos bleiben.`, `Revoke the invitation “${i.name}”? The link stops working, sent photos are kept.`), () => this._try(() => this._api(`invites/${i.id}`, "DELETE"))); })));
     }));
+    if (!invites.length) box.append(el("p", { className: "blank", innerHTML: `${icon("invites")}${L("Noch keine Einladung angelegt.", "No invitation created yet.")}` }));
   }
   _editInvite(old) {
     const name = el("input", { type: "text", maxLength: 40, required: true, value: old?.name || "", placeholder: L("Zum Beispiel Oma", "For example Grandma") });
@@ -912,27 +1010,27 @@ ${german ? HTML_DE : HTML_EN}`;
         const canvas = el("canvas", { width: 480, height: 300 });
         canvas.setAttribute("role", "img");
         canvas.setAttribute("aria-label", i.name);
-        const edit = el("button", { className: "quiet", textContent: L("Anpassen", "Adjust") });
+        const edit = el("button", { title: L("Anpassen", "Adjust"), innerHTML: icon("edit") });
         edit.setAttribute("aria-label", L(`${i.name} anpassen`, `Adjust ${i.name}`));
         const adjust = () => { if (img.naturalWidth) this._adjust(fig.image, img); };
         edit.addEventListener("click", adjust);
         canvas.addEventListener("click", adjust);
         img.addEventListener("load", () => fig.draw(true));
-        const del = el("button", { className: "quiet", textContent: L("Löschen", "Delete") });
+        const del = el("button", { title: L("Löschen", "Delete"), innerHTML: icon("trash") });
         del.setAttribute("aria-label", L(`${i.name} löschen`, `Delete ${i.name}`));
-        del.addEventListener("click", () => { if (confirm(L(`„${i.name}“ löschen? Das Bild verschwindet auch von den Rahmen.`, `Delete “${i.name}”? The image also disappears from the frames.`))) this._try(() => this._api(`images/${i.id}`, "DELETE")); });
+        del.addEventListener("click", () => { this._ask(L(`„${i.name}“ löschen? Das Bild verschwindet auch von den Rahmen.`, `Delete “${i.name}”? The image also disappears from the frames.`), () => this._try(() => this._api(`images/${i.id}`, "DELETE"))); });
         const where = el("button", { className: "quiet where" });
         where.addEventListener("click", () => this._editFrames(fig.image));
         const caption = el("input", { type: "text", maxLength: 200, placeholder: L("Beschreibung", "Caption"), ariaLabel: L(`Beschreibung für ${i.name}`, `Caption for ${i.name}`) });
         caption.addEventListener("change", () => this._try(() => this._api(`images/${i.id}`, "POST", { caption: caption.value.trim() })));
         const release = el("button", { className: "release", textContent: L("Freigeben", "Approve") });
         release.addEventListener("click", () => this._try(() => this._api(`images/${i.id}`, "POST", { pending: false })));
-        fig = el("figure", {}, img, canvas, release, el("figcaption", {}, el("span", { textContent: i.name, title: i.name }), el("div", {}, edit, del), caption, where));
+        fig = el("figure", {}, img, el("div", { className: "shot" }, canvas, el("div", { className: "tools" }, edit, del)), release, el("figcaption", {}, el("span", { textContent: i.name, title: i.name }), caption, where));
         const figure = fig;
         let drawn = "";
         fig.draw = (force) => {
           const v = { ...VIEW, ...figure.image.view }, fill = this._fills(figure.image, v.fit), key = JSON.stringify([v, fill]);
-          if (force || key !== drawn) { drawn = key; draw(canvas, img, v, fill); }
+          if (force || key !== drawn) { drawn = key; draw(canvas, img, v, fill); this._previews(); }
         };
         fig.dataset.id = i.id;
         grid.prepend(fig);
@@ -946,7 +1044,8 @@ ${german ? HTML_DE : HTML_EN}`;
       const title = fig.querySelector("figcaption span");
       title.textContent = i.from ? L(`Von ${i.from}`, `From ${i.from}`) : i.name;
       const where = fig.querySelector(".where");
-      where.textContent = this._frameNames(i.frames);
+      where.innerHTML = icon("screen");
+      where.append(el("span", { textContent: this._frameNames(i.frames) }));
       where.title = where.textContent;
       where.setAttribute("aria-label", L(`Rahmen für ${i.name}: ${where.textContent}`, `Frames for ${i.name}: ${where.textContent}`));
       where.hidden = this._frames.length < 2 && i.frames === null;
@@ -955,6 +1054,21 @@ ${german ? HTML_DE : HTML_EN}`;
     this._renderByFrame();
     this._renderAlbums();
     this._arrange();
+    this._previews();
+  }
+  /** Vorschau je Rahmen: das neueste Foto, das er zeigen kann. */
+  _previews() {
+    const figs = [...this.$("grid").children].filter((f) => f.querySelector("img").naturalWidth).sort((a, b) => Date.parse(b.image.added) - Date.parse(a.image.added));
+    for (const card of this.$("frames").children) {
+      const album = this._frames.find((f) => f.id === card.dataset.id)?.settings?.album;
+      const fig = figs.find((f) => this._shows(f.image, card.dataset.id) && (!album || (f.image.albums || []).includes(album)));
+      const canvas = card.querySelector("canvas"), v = { ...VIEW, ...fig?.image.view };
+      const fill = fig && this._fills(fig.image, v.fit), key = JSON.stringify([fig?.dataset.id, v, fill]);
+      canvas.hidden = !fig;
+      if (!fig || canvas.dataset.key === key) continue;
+      canvas.dataset.key = key;
+      draw(canvas, fig.querySelector("img"), v, fill);
+    }
   }
   async _upload(files) {
     if (!files.length || this._busy) return;
@@ -980,7 +1094,7 @@ ${german ? HTML_DE : HTML_EN}`;
     return this._try(async () => {
       const d = await (await this._api("code", "POST")).json();
       this._pairing = new Set(this._frames.filter((f) => f.online).map((f) => f.id));
-      this.$("code").textContent = d.code;
+      this.$("code").replaceChildren(...[...d.code].map((c) => el("span", { textContent: c })));
       this.$("codehint").textContent = L("Am Rahmen eingeben: 2 Sekunden oben links halten, dann „Home Assistant“ und „Rahmen koppeln“. Der Code gilt 10 Minuten und für einen Rahmen.", "Enter it on the frame: hold the top left corner for 2 seconds, then “Home Assistant” and “Pair frame”. The code is valid for 10 minutes and for one frame.");
       clearTimeout(this._codeTimer);
       this._codeTimer = setTimeout(() => this._clearCode(), d.seconds * 1000);
