@@ -186,10 +186,15 @@ Familie und Freunde schicken Fotos über einen Link, ohne App und ohne Konto. De
 2. Link kopieren und verschicken oder den QR-Code zeigen.
 3. Der Empfänger öffnet den Link, wählt Fotos aus, schreibt auf Wunsch einen Gruß dazu und sendet. Kurz darauf sind sie auf dem Rahmen.
 
+<img src="../bilder/handy-senden-de.png" alt="Seite zum Senden am Handy" width="280">
+
 - **Freigabe:** Mit „Fotos erst nach meiner Freigabe zeigen“ warten neue Fotos unter „Fotos“ und „Zur Freigabe“, Home Assistant meldet sie dir.
 - **Sperren:** Der Link gilt dann sofort nicht mehr, gesendete Fotos bleiben.
 - **Gruß und Absender:** Sie erscheinen in der Diashow, wenn dort „Beschreibung“ eingeschaltet ist.
 - **Gäste vor Ort:** In der Diashow lange auf den Rahmen drücken und „Fotos vom Handy senden“ wählen, oder in den Einstellungen „Fotos verwalten“ und „Fotos vom Handy“. Der QR-Code gilt 15 Minuten und nur für diesen Rahmen. Dafür braucht der Rahmen den Launcher ab 4.3.0.
+
+  ![QR-Code für Gäste am Rahmen](../bilder/gast-qr-de.png)
+
 - **Von unterwegs:** Home Assistant muss aus dem Internet erreichbar sein, und unter Einstellungen, System, Netzwerk muss diese Adresse eingetragen sein. Sonst funktioniert der Link nur im eigenen WLAN. Ein vorgeschalteter Proxy muss `/api/wandpanel/share/` durchlassen.
 - **Grenzen:** 40 MB je Foto, 200 Fotos je Einladung und Tag, 50 je QR-Code. Videos gehen nicht. Zu große Fotos verkleinert das Handy vor dem Senden.
 

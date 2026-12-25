@@ -186,10 +186,15 @@ Family and friends send photos through a link, without an app or account. The li
 2. Copy and share the link or show the QR code.
 3. The recipient opens the link, chooses photos, optionally adds a message and sends them. Shortly after, they are on the frame.
 
+<img src="../bilder/handy-senden-en.png" alt="Page for sending photos on the phone" width="280">
+
 - **Approval:** With "Show photos only after my approval", new photos wait under "Photos" and "To approve", and Home Assistant notifies you.
 - **Revoke:** The link stops working immediately, sent photos are kept.
 - **Message and sender:** They appear in the slideshow if "Caption" is switched on there.
 - **Guests at your home:** Press and hold the frame during the slideshow and choose "Send photos from a phone", or open "Manage photos" and "Photos from a phone" in the settings. The QR code is valid for 15 minutes and only for this frame. The frame needs launcher 4.3.0 or later.
+
+  ![QR code for guests on the frame](../bilder/gast-qr-en.png)
+
 - **From anywhere:** Home Assistant must be reachable from the internet, and this address must be set under Settings, System, Network. Otherwise the link only works in your own Wi-Fi. A proxy in front of it must let `/api/wandpanel/share/` through.
 - **Limits:** 40 MB per photo, 200 photos per invitation and day, 50 per QR code. Videos are not supported. The phone shrinks photos that are too large before sending.
 

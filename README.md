@@ -11,6 +11,8 @@ Turns the **Frameo GBZK-Y1000** digital photo frame (10 inch, Android 8.1) into 
 | ![Slideshow with clock and weather](docs/bilder/diashow-en.jpg) | ![Settings](docs/bilder/einstellungen-en.png) |
 | **Management in Home Assistant** | **Installation from a memory card** |
 | ![Panel page in Home Assistant](docs/bilder/ha-rahmen-en.png) | ![Installation](docs/bilder/installation.png) |
+| **Several panels per frame** | **Photos by phone** |
+| ![Assigning panels to frames](docs/bilder/ha-panels-en.png) | ![QR code for guests on the frame](docs/bilder/gast-qr-en.png) |
 
 ## Features
 

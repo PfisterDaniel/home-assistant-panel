@@ -11,6 +11,8 @@ Macht aus dem digitalen Bilderrahmen **Frameo GBZK-Y1000** (10 Zoll, Android 8.1
 | ![Diashow mit Uhr und Wetter](docs/bilder/diashow-de.jpg) | ![Einstellungen](docs/bilder/einstellungen-de.png) |
 | **Verwaltung in Home Assistant** | **Installation per Speicherkarte** |
 | ![Seite „Wandpanel“ in Home Assistant](docs/bilder/ha-rahmen-de.png) | ![Installation](docs/bilder/installation.png) |
+| **Mehrere Panels je Rahmen** | **Fotos per Handy** |
+| ![Panels auf Rahmen verteilen](docs/bilder/ha-panels-de.png) | ![QR-Code für Gäste am Rahmen](docs/bilder/gast-qr-de.png) |
 
 ## Was es kann
 
@@ -22,7 +24,7 @@ Macht aus dem digitalen Bilderrahmen **Frameo GBZK-Y1000** (10 Zoll, Android 8.1
 - **Alles in Home Assistant steuerbar:** Einstellungen je Rahmen, Entitäten für Automationen, Messwerte wie CPU, RAM, Temperatur und WLAN-Signal
 - **Alarmmeldungen:** bildschirmfüllend aus jeder Automation, weckt den Rahmen, mit Knopf zum Quittieren
 - **Updates über WLAN:** Home Assistant bietet neue Launcher-Versionen als Update an
-- **Mehrere Rahmen**, jeder mit eigenem Panel und eigenem Album
+- **Mehrere Rahmen**, jeder mit eigenem Album und einem oder mehreren Panels, Wechsel durch Wischen
 - **Installation per Speicherkarte:** Karte einstecken, einschalten, fertig
 
 ## Was sich am Rahmen ändert
