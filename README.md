@@ -22,7 +22,7 @@ Turns the **Frameo GBZK-Y1000** digital photo frame (10 inch, Android 8.1) into 
 - **Controlled from Home Assistant:** settings per frame, entities for automations, readings such as CPU, RAM, temperature and Wi-Fi signal
 - **Alarm messages:** full screen from any automation, wakes the frame, with acknowledge button
 - **Updates over Wi-Fi:** Home Assistant offers new launcher versions as an update
-- **Multiple frames**, each with its own panel and album
+- **Multiple frames**, each with its own album and one or more panels, swipe to switch between them
 - **SD card installation:** insert the card, power on, done
 
 ## What changes on the frame

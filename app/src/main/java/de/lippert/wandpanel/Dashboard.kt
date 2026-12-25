@@ -54,7 +54,7 @@ class Dashboard(context: Context, private val prefs: Prefs) : FrameLayout(contex
         override fun run() {
             val v = web ?: return
             v.evaluateJavascript("${Kiosk.READY} ? 1 : ${Kiosk.ERROR} || $waited > 75 && ${Kiosk.BROKEN} ? 2 : 0") {
-                if (web !== v || failed || signingIn) return@evaluateJavascript
+                if (web !== v || failed || signingIn || loaded) return@evaluateJavascript // Seite kann mehrfach fertig werden
                 if (it == "2") return@evaluateJavascript unreachable(L("Home Assistant startet noch", "Home Assistant is still starting"), 10_000)
                 if (it == "1" || ++waited > 76) {
                     loaded = true
@@ -231,7 +231,7 @@ class Dashboard(context: Context, private val prefs: Prefs) : FrameLayout(contex
                 }
                 v.evaluateJavascript(Kiosk.theme(prefs.text("theme") != "light"), null)
                 if (prefs.flag("kiosk") && Uri.parse(url).path?.startsWith("/auth/") != true) {
-                    v.evaluateJavascript(Kiosk.script(prefs.url), null)
+                    v.evaluateJavascript(Kiosk.script(prefs.url, prefs.pages), null)
                     waited = 0
                     ui.removeCallbacks(ready)
                     ui.post(ready)

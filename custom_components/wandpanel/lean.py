@@ -25,6 +25,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
+from .store import Frame
 
 _LOGGER = logging.getLogger(__name__)
 ENTITY = re.compile(r"\b[a-z_]+\.[a-z0-9_]+")
@@ -185,6 +186,18 @@ async def async_lean(hass: HomeAssistant, path: str) -> Lean | None:
     return cache[path]
 
 
+async def async_frame(hass: HomeAssistant, frame: Frame) -> Lean | None:
+    """Bedarf aller Panels eines Rahmens zusammen."""
+    needs = [await async_lean(hass, p) for p in list(hass.data[DOMAIN].pages(frame)) or [frame.path]]
+    if None in needs:
+        return None
+    if len(needs) == 1:
+        return needs[0]
+    refs = None if any(n.refs is None for n in needs) else frozenset().union(*(n.refs for n in needs))
+    skip = set(needs[0].skip).intersection(*(n.skip for n in needs[1:]))
+    return Lean(refs, tuple(sorted(skip)), hashlib.sha256("".join(n.key for n in needs).encode()).hexdigest()[:16])
+
+
 @callback
 def protect(hass: HomeAssistant) -> None:
     """Rahmen im schnellen Modus nur die Entitaeten ihres Panels abonnieren lassen."""
@@ -200,7 +213,7 @@ def protect(hass: HomeAssistant) -> None:
         frame = next((f for f in store.frames.values() if f.login and f.login == connection.refresh_token_id), None)
         if frame and frame.lean:
             try:
-                if (lean := await async_lean(hass, frame.path)) and (ids := lean.entities(hass)):
+                if (lean := await async_frame(hass, frame)) and (ids := lean.entities(hass)):
                     msg = {**msg, "entity_ids": ids}
             except Exception:  # noqa: BLE001 lieber alles senden als nichts
                 _LOGGER.exception("Bedarf des Panels nicht ermittelt")

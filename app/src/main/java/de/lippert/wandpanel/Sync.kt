@@ -165,6 +165,8 @@ class Sync private constructor(private val context: Context) {
             ui.post { Alarm.update(context, alarm?.takeIf { it.id != prefs.alarmDone }) }
             val panel = answer.optString("panel")
             if (panel != prefs.panelTitle) { prefs.local("panel", panel); ui.post { page() } }
+            val pages = answer.optJSONArray("pages")?.toString() ?: "[]"
+            if (pages != prefs.pages) { prefs.local("seiten", pages); ui.post { settings() } }
             if (answer.optBoolean("login") && prefs.once("login_kopplung")) {
                 prefs.local("login_neu", true) // bisherige Sitzung beenden, die neue kommt ueber die Kopplung
                 ui.post { settings(); page() }

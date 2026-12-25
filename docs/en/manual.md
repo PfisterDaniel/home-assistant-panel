@@ -154,13 +154,17 @@ A panel is a dashboard for the frames only. It does not appear in the sidebar an
 
 1. On the "Wandpanel" page, press "New panel" under "Panels", either empty or as a copy of an existing dashboard.
 2. Press "Edit" to design it in the usual Home Assistant editor.
-3. Below it, tap the frames that should show it.
+3. Below it, tap the frames that should show it. A frame can have several panels.
+
+![Assigning panels to several frames](../bilder/ha-panels-en.png)
+
+**Several panels on one frame:** Swipe left or right on the frame to change the panel. The name and dots at the bottom briefly show which one is visible. After the last one, the first one follows. Tapping the slideshow always opens the start panel, which you can change for the frame under "Panel" or with the entity "Panel". Swiping on sliders, maps, charts and areas that scroll sideways operates those and does not change the panel. This requires the setting "Show only the dashboard" on the frame, which is on by default.
 
 Panels can only be opened on the frames and by administrators. Other users do not see them and do not receive their content.
 
 **Design tips:** The display has 1280 x 800 pixels in landscape. Several views appear as tabs at the top. The frame has 1 GB of memory, so a few large cards run smoother than many small ones.
 
-**Fast mode:** The frame only loads the cards of its panel and the entities that are named in it or belong to the same device. If something is missing on the frame that you can see in the browser, switch this mode off for the frame under "My frame".
+**Fast mode:** The frame only loads the cards of its panels and the entities that are named in it or belong to the same device. If something is missing on the frame that you can see in the browser, switch this mode off for the frame under "My frame".
 
 **Dark or light:** The default is dark. Change it per frame on the "Wandpanel" page, on the frame under "Home Assistant", or with the entity "Dashboard appearance".
 

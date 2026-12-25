@@ -247,6 +247,7 @@ class Frame:
         self.acked: int | None = None
         self.version: str | None = None
         self.login: str | None = data.get("login")  # ID des Refresh-Tokens fuer das Dashboard
+        self.more: list[str] = data.get("more", [])  # weitere Panels, am Rahmen durch Wischen erreichbar
         self.lean: bool = data.get("lean", True)  # nur Karten und Entitaeten des Panels laden
         self.alarm: dict[str, Any] | None = data.get("alarm")  # steht gerade auf dem Rahmen
         self.update: dict[str, Any] | None = None  # angestossenes Update des Launchers
@@ -256,7 +257,7 @@ class Frame:
         self.base: str | None = None  # Adresse, unter der dieser Rahmen Home Assistant erreicht
 
     def data(self) -> dict[str, Any]:
-        return {"id": self.id, "name": self.name, "token": self.token, "settings": self.settings, "rev": self.rev, "login": self.login, "lean": self.lean, "alarm": self.alarm}
+        return {"id": self.id, "name": self.name, "token": self.token, "settings": self.settings, "rev": self.rev, "login": self.login, "lean": self.lean, "more": self.more, "alarm": self.alarm}
 
     @property
     def online(self) -> bool:
@@ -493,12 +494,28 @@ class PanelStore:
             await self._save()
         async_dispatcher_send(self.hass, SIGNAL_UPDATE)
 
+    def pages(self, frame: Frame) -> dict[str, str]:
+        """Panels dieses Rahmens mit Namen, das erste erscheint beim Antippen. Leer bei eigener Adresse."""
+        known = self.panels()
+        return {p: known[p] for p in (frame.path, *frame.more) if p in known} if frame.path in known else {}
+
     async def async_assign(self, frame: Frame, path: Any) -> None:
-        """Dieses Panel auf dem Rahmen zeigen."""
-        if not isinstance(path, str) or path not in self.panels():
+        """Dieses Panel zuerst zeigen. Gehoert es schon zum Rahmen, tauscht es nur den Platz."""
+        pages = list(self.pages(frame))
+        await self.async_set_panels(frame, [path, *(p for p in (pages if path in pages else pages[1:]) if p != path)])
+
+    async def async_set_panels(self, frame: Frame, paths: Any) -> None:
+        """Alle Panels des Rahmens festlegen, das erste erscheint beim Antippen."""
+        known = self.panels()
+        if not isinstance(paths, list) or not paths or not all(isinstance(p, str) and p in known for p in paths):
             raise HomeAssistantError(L("Panel nicht gefunden", "Panel not found"))
         if not frame.ready:
             raise HomeAssistantError(L("Der Rahmen hat seine Einstellungen noch nicht gemeldet", "The frame has not reported its settings yet"))
+        path, *more = dict.fromkeys(paths)
+        if more != frame.more:
+            frame.more = more
+            await self._save()
+            async_dispatcher_send(self.hass, SIGNAL_UPDATE)
         if frame.path != path:
             now = urlsplit(frame.settings["url"])
             await self.async_change(frame, {"url": f"{frame.base or f'{now.scheme}://{now.netloc}'}/{path}"})
@@ -523,7 +540,7 @@ class PanelStore:
 
     def stamp(self, frame: Frame) -> str:
         """Aendert sich, sobald der Rahmen etwas abholen soll."""
-        state = [frame.rev, frame.lean, self.panels().get(frame.path), self.meta(frame), frame.alarm and frame.alarm["id"], frame.update and frame.update["id"]]
+        state = [frame.rev, frame.lean, list(self.pages(frame).items()), self.meta(frame), frame.alarm and frame.alarm["id"], frame.update and frame.update["id"]]
         return hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest()[:16]
 
     async def async_wait(self, frame: Frame, stamp: Any) -> bool:

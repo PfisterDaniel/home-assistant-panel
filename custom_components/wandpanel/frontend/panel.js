@@ -151,6 +151,8 @@ button.quiet.where{justify-content:flex-start;gap:6px;max-width:100%;min-height:
 .pick button[aria-pressed=true]{outline:3px solid var(--primary-color)}
 .pick button[aria-pressed=true] canvas{opacity:1}
 .pick button[aria-pressed=true]::after{content:"✓";position:absolute;top:4px;right:4px;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--primary-color);color:var(--text-primary-color,#fff)}
+.ctl .on{flex:0 1 auto;justify-content:flex-end}
+.ctl .on button:not([aria-pressed=true]){background:var(--soft)}
 .icon{flex:none;width:20px;height:20px;fill:currentColor}
 button.danger{background:var(--error-color);color:#fff}
 @media(hover:hover){button:not(:disabled):hover{filter:brightness(1.08)}button.quiet:hover,.tabs button:hover{background:var(--tint)}.card:not(.open) .head:hover{background:var(--tint)}}
@@ -204,7 +206,7 @@ const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <p>JPEG, PNG oder WebP bis 40 MB je Bild. Bilder werden passend verkleinert und auf dem Rahmen gespeichert, die Diashow läuft also auch ohne Verbindung. Tippe über den Bildern einen Rahmen an, um nur seine Bilder zu sehen und mit „Bilder auswählen“ festzulegen. Ab zwei Rahmen wählst du auch unter jedem Bild, wo es erscheint.</p>
 <p>Mit „Neues Album“ fasst du Bilder zusammen, ein Bild darf in mehreren Alben liegen. Welches Album ein Rahmen zeigt, stellst du bei ihm unter „Diashow“ ein oder in Automationen über die Entität „Album“.</p></details>
 <details><summary><b>Panels</b></summary>
-<p>Ein Panel ist ein Dashboard nur für deine Rahmen. Lege es leer oder als Kopie eines vorhandenen Dashboards an, gestalte es mit „Bearbeiten“ im gewohnten Editor und tippe darunter die Rahmen an, die es zeigen sollen. Mehrere Ansichten erscheinen am Rahmen als Reiter.</p>
+<p>Ein Panel ist ein Dashboard nur für deine Rahmen. Lege es leer oder als Kopie eines vorhandenen Dashboards an, gestalte es mit „Bearbeiten“ im gewohnten Editor und tippe darunter die Rahmen an, die es zeigen sollen. Ein Rahmen kann mehrere Panels haben, zwischen ihnen wechselst du durch Wischen. Mehrere Ansichten eines Panels erscheinen als Reiter.</p>
 <p>Am Rahmen lässt sich das Panel nicht verlassen, solange dort unter „Home Assistant“ die Einstellung „Nur das Dashboard zeigen“ an ist.</p>
 <p>Öffnen können es nur die Rahmen und Administratoren, die es bearbeiten. Andere Benutzer bekommen es nicht zu sehen.</p></details>
 <details><summary><b>Einstellungen und Automationen</b></summary>
@@ -247,7 +249,7 @@ const HTML_EN = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <p>JPEG, PNG or WebP up to 40 MB per image. Images are scaled to fit and stored on the frame, so the slideshow also runs without a connection. Tap a frame above the images to see only its images and set them with “Choose images”. With two or more frames you can also choose below each image where it appears.</p>
 <p>Use “New album” to group images, an image can be in several albums. Choose the album a frame shows under “Slideshow”, or in automations with the entity “Album”.</p></details>
 <details><summary><b>Panels</b></summary>
-<p>A panel is a dashboard only for your frames. Create it empty or as a copy of an existing dashboard, design it with “Edit” in the usual editor and tap the frames below that should show it. Several views appear as tabs on the frame.</p>
+<p>A panel is a dashboard only for your frames. Create it empty or as a copy of an existing dashboard, design it with “Edit” in the usual editor and tap the frames below that should show it. A frame can have several panels, swipe to switch between them. Several views appear as tabs on the frame.</p>
 <p>The panel cannot be left on the frame as long as “Show only the dashboard” is on there under “Home Assistant”.</p>
 <p>Only the frames and administrators who edit it can open it. Other users do not see it.</p></details>
 <details><summary><b>Settings and automations</b></summary>
@@ -405,15 +407,16 @@ ${german ? HTML_DE : HTML_EN}`;
   }
   _renderPanels() {
     const box = this.$("panels");
-    const key = JSON.stringify([this._panels, this._frames.map((f) => [f.id, f.name, f.path, f.ready])]);
+    const key = JSON.stringify([this._panels, this._frames.map((f) => [f.id, f.name, f.panels, f.ready])]);
     if (box.dataset.key === key) return;
     box.dataset.key = key;
     const button = (textContent, run, className = "quiet") => { const b = el("button", { type: "button", textContent, className }); b.addEventListener("click", run); return b; };
     box.replaceChildren(...this._panels.map((p) => {
       const on = el("div", { className: "on" }, el("span", { className: "muted", textContent: this._frames.length ? L("Zeigen auf", "Show on") : L("Noch kein Rahmen gekoppelt", "No frame paired yet") }));
       for (const f of this._frames) {
-        const b = button(f.name, () => { if (f.path !== p.path) this._try(() => this._api(`frames/${f.id}`, "POST", { panel: p.path })); }, "");
-        b.setAttribute("aria-pressed", String(f.path === p.path));
+        const first = f.panels.length > 1 && f.panels[0] === p.path;
+        const b = button(first ? L(`${f.name} (Start)`, `${f.name} (start)`) : f.name, () => this._togglePanel(f, p.path), "");
+        b.setAttribute("aria-pressed", String(f.panels.includes(p.path)));
         b.disabled = !f.ready;
         on.append(b);
       }
@@ -423,6 +426,11 @@ ${german ? HTML_DE : HTML_EN}`;
         button(L("Löschen", "Delete"), () => this._deletePanel(p), "quiet del"), on);
     }));
     if (!this._panels.length) box.append(el("p", { className: "blank", innerHTML: `${icon("panels")}${L("Noch kein Panel angelegt.", "No panel created yet.")}` }));
+  }
+  /** Panel zum Rahmen nehmen oder wieder weg. Das letzte bleibt, ein Rahmen zeigt immer etwas. */
+  _togglePanel(f, path) {
+    const panels = f.panels.includes(path) ? f.panels.filter((x) => x !== path) : [...f.panels, path];
+    if (panels.length) this._try(() => this._api(`frames/${f.id}`, "POST", { panels }));
   }
   _open(path) {
     history.pushState(null, "", path);
@@ -445,8 +453,8 @@ ${german ? HTML_DE : HTML_EN}`;
     });
   }
   _deletePanel(p) {
-    const used = this._frames.filter((f) => f.path === p.path).map((f) => f.name);
-    if (used.length) { this.$("error").textContent = L(`„${p.title}“ wird noch gezeigt auf: ${used.join(", ")}. Weise dort zuerst ein anderes Panel zu.`, `“${p.title}” is still shown on: ${used.join(", ")}. Assign another panel there first.`); this.$("error").scrollIntoView({ block: "center" }); return; }
+    const used = this._frames.filter((f) => f.path === p.path || f.panels.includes(p.path)).map((f) => f.name);
+    if (used.length) { this.$("error").textContent = L(`„${p.title}“ wird noch gezeigt auf: ${used.join(", ")}. Nimm es dort zuerst weg.`, `“${p.title}” is still shown on: ${used.join(", ")}. Remove it there first.`); this.$("error").scrollIntoView({ block: "center" }); return; }
     this._ask(L(`„${p.title}“ mit allen Karten löschen? Das lässt sich nicht rückgängig machen.`, `Delete “${p.title}” with all cards? This cannot be undone.`), () => this._try(async () => this._ws("lovelace/dashboards/delete", { dashboard_id: (await this._dashboard(p.path)).id })));
   }
   async _newPanel() {
@@ -564,7 +572,25 @@ ${german ? HTML_DE : HTML_EN}`;
         if (e.dataset.sig !== sig) { e.dataset.sig = sig; e.replaceChildren(...list.map(([v, t]) => new Option(t, v))); }
         if (idle(e)) e.value = own ? "" : !path ? "-" : isPanel() ? path : "";
       });
-      return item("Panel", L("Erscheint beim Antippen des Rahmens. Neue legst du oben unter „Panels“ an.", "Appears when the frame is tapped. Create new ones under “Panels” above."), e);
+      return item(L("Startpanel", "Start panel"), L("Erscheint beim Antippen des Rahmens. Neue legst du oben unter „Panels“ an.", "Appears when the frame is tapped. Create new ones under “Panels” above."), e);
+    };
+    const others = () => {
+      const box = el("div", { className: "on" });
+      const row = item(L("Weitere Panels", "More panels"), L("Am Rahmen durch Wischen nach links oder rechts erreichbar", "Swipe left or right on the frame to reach them"), box);
+      updates.push((f) => {
+        const list = this._panels.filter((p) => p.path !== f.path);
+        row.hidden = own || !isPanel() || !list.length;
+        const sig = JSON.stringify([list, f.panels]);
+        if (box.dataset.sig === sig) return;
+        box.dataset.sig = sig;
+        box.replaceChildren(...list.map((p) => {
+          const b = el("button", { type: "button", textContent: p.title });
+          b.setAttribute("aria-pressed", String(f.panels.includes(p.path)));
+          b.addEventListener("click", () => this._togglePanel(f, p.path));
+          return b;
+        }));
+      });
+      return row;
     };
     const address = () => {
       const row = input("url", L("Dashboard-Adresse", "Dashboard address"), L("Beliebige Seite in Home Assistant", "Any page in Home Assistant"), { type: "url", maxLength: 255 });
@@ -662,6 +688,7 @@ ${german ? HTML_DE : HTML_EN}`;
       ],
       "Panel": [
         panel(),
+        others(),
         address(),
         select("idle", L("Zurück zur Diashow", "Return to slideshow"), L("Zeit ohne Berührung", "Time without touch"), seconds([15, 30, 60, 120, 300, 600])),
       ],

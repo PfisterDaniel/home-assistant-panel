@@ -51,7 +51,7 @@ class ImagesView(HomeAssistantView):
 
     async def get(self, request: web.Request) -> web.Response:
         store = _store(request)
-        return self.json({"images": store.images, "panels": [{"path": p, "title": t} for p, t in store.panels().items()], "frames": [f.public() for f in store.frames.values()], "weather": store.weather_places()})
+        return self.json({"images": store.images, "panels": [{"path": p, "title": t} for p, t in store.panels().items()], "frames": [f.public() | {"panels": list(store.pages(f))} for f in store.frames.values()], "weather": store.weather_places()})
 
     async def post(self, request: web.Request) -> web.Response:
         store = _store(request)
@@ -151,6 +151,8 @@ class FrameView(HomeAssistantView):
         try:
             if "panel" in data:
                 await store.async_assign(frame, data["panel"])
+            elif "panels" in data:
+                await store.async_set_panels(frame, data["panels"])
             elif "lean" in data:
                 await store.async_set_lean(frame, data["lean"])
             else:
@@ -270,9 +272,9 @@ class SyncView(HomeAssistantView):
         )
         await store.async_views(frame, data.get("views"))
         await store.async_albums(frame, data.get("own_albums", []), data.get("albums"))
-        need = await lean.async_lean(request.app[KEY_HASS], frame.path) if frame.lean else None
+        need = await lean.async_frame(request.app[KEY_HASS], frame) if frame.lean else None
         store.async_update_failed(frame, data.get("update_error"))
-        return self.json({"stamp": store.stamp(frame), "update": store.update_for(frame), "alarm": store.alarm_for(frame), "lean": {"key": need.key, "skip": need.skip} if need else {}, "views": True, "login": True, "albums": True, "panel": store.panels().get(frame.path, ""), "rev": frame.rev, "settings": frame.settings, "images": store.images_for(frame), "meta": store.meta(frame), "weather": store.weather(frame)})
+        return self.json({"stamp": store.stamp(frame), "update": store.update_for(frame), "alarm": store.alarm_for(frame), "lean": {"key": need.key, "skip": need.skip} if need else {}, "views": True, "login": True, "albums": True, "panel": ", ".join(store.pages(frame).values()), "pages": [{"path": f"/{p}", "title": t} for p, t in store.pages(frame).items()], "rev": frame.rev, "settings": frame.settings, "images": store.images_for(frame), "meta": store.meta(frame), "weather": store.weather(frame)})
 
 
 class WaitView(HomeAssistantView):

@@ -154,13 +154,17 @@ Ein Panel ist ein Dashboard nur für die Rahmen. Es erscheint nicht in der Seite
 
 1. Auf der Seite „Wandpanel“ unter „Panels“ auf „Neues Panel“ drücken, leer oder als Kopie eines vorhandenen Dashboards.
 2. Mit „Bearbeiten“ im gewohnten Editor von Home Assistant gestalten.
-3. Darunter die Rahmen antippen, die es zeigen sollen.
+3. Darunter die Rahmen antippen, die es zeigen sollen. Ein Rahmen kann mehrere Panels haben.
+
+![Panels auf mehrere Rahmen verteilen](../bilder/ha-panels-de.png)
+
+**Mehrere Panels auf einem Rahmen:** Am Rahmen nach links oder rechts wischen, um das Panel zu wechseln. Name und Punkte am unteren Rand zeigen kurz, welches gerade zu sehen ist. Nach dem letzten kommt wieder das erste. Beim Antippen der Diashow erscheint immer das Startpanel, es lässt sich beim Rahmen unter „Panel“ oder über die Entität „Panel“ ändern. Wischen auf Schiebereglern, Karten von Orten, Diagrammen und seitlich rollenden Bereichen bedient diese und wechselt nicht. Voraussetzung ist die Einstellung „Nur das Dashboard zeigen“ am Rahmen, sie ist ab Werk an.
 
 Öffnen lassen sich Panels nur auf den Rahmen und durch Administratoren. Andere Benutzer sehen sie nicht und bekommen ihren Inhalt nicht geliefert.
 
 **Tipps für die Gestaltung:** Das Display hat 1280 x 800 Punkte im Querformat. Mehrere Ansichten erscheinen oben als Reiter. Der Rahmen hat 1 GB Arbeitsspeicher, deshalb sind wenige große Karten flüssiger als viele kleine.
 
-**Schneller Modus:** Der Rahmen lädt nur die Karten seines Panels und die Entitäten, die darin genannt sind oder zum selben Gerät gehören. Fehlt auf dem Rahmen etwas, das im Browser zu sehen ist, schalte den Modus beim Rahmen unter „Mein Bilderrahmen“ ab.
+**Schneller Modus:** Der Rahmen lädt nur die Karten seiner Panels und die Entitäten, die darin genannt sind oder zum selben Gerät gehören. Fehlt auf dem Rahmen etwas, das im Browser zu sehen ist, schalte den Modus beim Rahmen unter „Mein Bilderrahmen“ ab.
 
 **Hell oder dunkel:** Vorgabe ist dunkel. Umstellen lässt es sich je Rahmen auf der Seite „Wandpanel“, am Rahmen unter „Home Assistant“ oder über die Entität „Darstellung des Dashboards“.
 

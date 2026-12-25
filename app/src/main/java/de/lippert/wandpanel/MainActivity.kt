@@ -131,7 +131,7 @@ class MainActivity : Activity() {
         if (!code.isNullOrEmpty()) sync.pair(code) { Toast.makeText(this, it, Toast.LENGTH_LONG).show() }
     }
 
-    private fun page() = prefs.url + prefs.flag("kiosk") + prefs.lean
+    private fun page() = prefs.url + prefs.flag("kiosk") + prefs.lean + prefs.pages
 
     private fun state() = page() + prefs.settings().toString() + prefs.folder + prefs.zone + prefs.hidden.hashCode() + prefs.views + prefs.albums + prefs.flag("external") + prefs.flag("h24")
 

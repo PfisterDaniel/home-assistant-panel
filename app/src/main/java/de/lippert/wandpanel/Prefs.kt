@@ -187,6 +187,8 @@ class Prefs(context: Context) {
     val backupState: String get() = p.getString("sicherung_stand", null) ?: ""
 
     /** Was das Panel laut Home Assistant nicht braucht: {"key":…,"skip":[Pfade]} */
+    /** Panels dieses Rahmens als [{path, title}], zwischen ihnen wechselt man durch Wischen. */
+    val pages: String get() = p.getString("seiten", null) ?: "[]"
     val lean: String get() = p.getString("schnell", null) ?: ""
 
     /** Gespeicherte Sitzung des Dashboards beim naechsten Laden verwerfen. */
@@ -329,6 +331,6 @@ class Prefs(context: Context) {
             "unit" to listOf("C", "F"), "video" to listOf("loop", "once", "next"),
         )
         private val LOCK = Any()
-        private val PRIVATE = setOf("token", "api", "server", "panel", "rev", "acked", "edits", "wetter", "schritt", "sicherung", "sicherung_stand", "login_neu", "login_kopplung", "login_weg", "schnell")
+        private val PRIVATE = setOf("token", "api", "server", "panel", "seiten", "rev", "acked", "edits", "wetter", "schritt", "sicherung", "sicherung_stand", "login_neu", "login_kopplung", "login_weg", "schnell")
     }
 }
