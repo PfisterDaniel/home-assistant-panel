@@ -190,7 +190,7 @@ Family and friends send photos through a link, without an app or account. The li
 
 - **Approval:** With "Show photos only after my approval", new photos wait under "Photos" and "To approve", and Home Assistant notifies you.
 - **Revoke:** The link stops working immediately, sent photos are kept.
-- **Message and sender:** They appear in the slideshow if "Caption" is switched on there.
+- **Message and sender:** They appear in the slideshow if "Caption" is switched on there. The switch "Sender" hides "From …" per frame, the message stays.
 - **Guests at your home:** Press and hold the frame during the slideshow and choose "Send photos from a phone", or open "Manage photos" and "Photos from a phone" in the settings. The QR code is valid for 15 minutes and only for this frame. The frame needs launcher 4.3.0 or later.
 
   ![QR code for guests on the frame](../bilder/gast-qr-en.png)
@@ -224,7 +224,7 @@ Settings marked **HA** can also be changed on the "Wandpanel" page. If both chan
 | Home Assistant | Connection, pairing, address, show only the dashboard, dark or light (HA), return to slideshow (HA) |
 | Manage photos | Storage, my photos, albums, photos from a phone, transfer from computer, import and export, playback from external storage |
 | Display | Brightness (HA), sleep mode on schedule (HA), text size, display size |
-| Slideshow | Album, duration, fill frame, keep faces in view, background, order, caption, clock, weather, collage, video playback (all HA) |
+| Slideshow | Album, duration, fill frame, keep faces in view, background, order, caption, sender, clock, weather, collage, video playback (all HA) |
 | Wi-Fi | On and off, details, networks |
 | Notifications | Notes at the top edge |
 | Backup and restore | Backup to USB storage, automatic backup, reset |
@@ -238,7 +238,7 @@ Settings marked **HA** can also be changed on the "Wandpanel" page. If both chan
 | `binary_sensor` | Connected, alarm (on while an alarm message is shown on the frame) |
 | `notify` | Send alarm |
 | `update` | Launcher |
-| `switch` | Sleep mode on schedule, fill frame, clock, weather, caption, collage, keep faces in view |
+| `switch` | Sleep mode on schedule, fill frame, clock, weather, caption, sender, collage, keep faces in view |
 | `time` | Sleep from, wake up at (first schedule) |
 | `number` | Seconds per image, return to slideshow, brightness, video volume |
 | `select` | Panel, album, dashboard appearance, background, order, video playback |

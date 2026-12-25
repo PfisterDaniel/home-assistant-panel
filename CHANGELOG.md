@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.4.0
+
+- Absender in der Diashow je Rahmen abschaltbar: „Von …“ verschwindet, die Beschreibung bleibt / sender in the slideshow can be switched off per frame: "From …" disappears, the caption stays
+
 ## 4.3.0
 
 - Mehrere Panels je Rahmen: am Rahmen nach links oder rechts wischen, um das Panel zu wechseln, Name und Punkte zeigen kurz, welches zu sehen ist / several panels per frame: swipe left or right on the frame to change the panel, the name and dots briefly show which one is visible

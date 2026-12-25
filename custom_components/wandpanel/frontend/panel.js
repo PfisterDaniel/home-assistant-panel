@@ -678,6 +678,7 @@ ${german ? HTML_DE : HTML_EN}`;
       "Widgets": [
         toggle("clock", L("Uhr und Datum", "Clock and date"), ""),
         toggle("caption", L("Beschreibung", "Caption"), L("Den Text legst du unter „Fotos“ am Bild fest", "Set the text on the image under “Photos”")),
+        toggle("sender", L("Absender", "Sender"), L("Zeigt „Von …“ bei Fotos, die per Handy kamen. Braucht die Beschreibung.", "Shows “From …” on photos sent by phone. Requires the caption.")),
         toggle("weather", L("Wetter", "Weather"), ""),
         select("weather_entity", L("Wetterstandort", "Weather location"), "", () => [["", L("Automatisch", "Automatic")], ...this._weather.map((w) => [w.id, w.name])], () => settings.weather),
         segment("unit", L("Temperatureinheit", "Temperature unit"), "", [["C", "Celsius"], ["F", "Fahrenheit"]], () => settings.weather),

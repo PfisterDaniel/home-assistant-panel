@@ -504,6 +504,7 @@ class SettingsPages(private val a: SettingsActivity) {
 
         a.header(L("Diashow-Widgets", "Slideshow widgets"))
         a.toggle(R.drawable.ic_caption, L("Beschreibung anzeigen", "Show caption"), L("Texte legst du in Home Assistant am Bild fest", "Set the text on the image in Home Assistant"), prefs.flag("caption")) { set("caption", it) }
+        a.toggle(R.drawable.ic_person, L("Absender anzeigen", "Show sender"), L("„Von …“ bei Fotos, die per Handy kamen", "“From …” on photos sent by phone"), prefs.flag("sender")) { set("sender", it) }
         a.toggle(R.drawable.ic_clock, L("Uhr anzeigen", "Show clock"), null, prefs.flag("clock")) { set("clock", it) }
         a.toggle(R.drawable.ic_sun, L("Wetter anzeigen", "Show weather"), L("Aus Home Assistant", "From Home Assistant"), prefs.flag("weather")) { set("weather", it) }
 

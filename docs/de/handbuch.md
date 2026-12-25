@@ -190,7 +190,7 @@ Familie und Freunde schicken Fotos über einen Link, ohne App und ohne Konto. De
 
 - **Freigabe:** Mit „Fotos erst nach meiner Freigabe zeigen“ warten neue Fotos unter „Fotos“ und „Zur Freigabe“, Home Assistant meldet sie dir.
 - **Sperren:** Der Link gilt dann sofort nicht mehr, gesendete Fotos bleiben.
-- **Gruß und Absender:** Sie erscheinen in der Diashow, wenn dort „Beschreibung“ eingeschaltet ist.
+- **Gruß und Absender:** Sie erscheinen in der Diashow, wenn dort „Beschreibung“ eingeschaltet ist. Mit dem Schalter „Absender“ lässt sich „Von …“ je Rahmen ausblenden, der Gruß bleibt stehen.
 - **Gäste vor Ort:** In der Diashow lange auf den Rahmen drücken und „Fotos vom Handy senden“ wählen, oder in den Einstellungen „Fotos verwalten“ und „Fotos vom Handy“. Der QR-Code gilt 15 Minuten und nur für diesen Rahmen. Dafür braucht der Rahmen den Launcher ab 4.3.0.
 
   ![QR-Code für Gäste am Rahmen](../bilder/gast-qr-de.png)
@@ -224,7 +224,7 @@ Einstellungen mit **HA** lassen sich auch auf der Seite „Wandpanel“ ändern.
 | Home Assistant | Verbindung, Koppeln, Adresse, nur das Dashboard zeigen, Darstellung hell oder dunkel (HA), Zurück zur Diashow (HA) |
 | Fotos verwalten | Speicher, Meine Fotos, Alben, Fotos vom Handy, Übertragung vom Computer, Import und Export, Wiedergabe von externem Speicher |
 | Anzeige | Helligkeit (HA), Schlafmodus nach Zeitplan (HA), Textgröße, Anzeigegröße |
-| Diashow | Album, Anzeigedauer, Rahmen füllen, Gesichter im Bild halten, Hintergrund, Reihenfolge, Beschreibung, Uhr, Wetter, Collage, Videowiedergabe (alles HA) |
+| Diashow | Album, Anzeigedauer, Rahmen füllen, Gesichter im Bild halten, Hintergrund, Reihenfolge, Beschreibung, Absender, Uhr, Wetter, Collage, Videowiedergabe (alles HA) |
 | WLAN | Ein und Aus, Details, Netzwerke |
 | Benachrichtigungen | Hinweise am oberen Rand |
 | Sichern und Wiederherstellen | Sicherung auf USB-Speicher, automatische Sicherung, Zurücksetzen |
@@ -238,7 +238,7 @@ Einstellungen mit **HA** lassen sich auch auf der Seite „Wandpanel“ ändern.
 | `binary_sensor` | Verbunden, Alarm (an, solange eine Alarmmeldung auf dem Rahmen steht) |
 | `notify` | Alarm senden |
 | `update` | Launcher |
-| `switch` | Schlafmodus nach Zeitplan, Rahmen füllen, Uhr, Wetter, Beschreibung, Collage, Gesichter im Bild halten |
+| `switch` | Schlafmodus nach Zeitplan, Rahmen füllen, Uhr, Wetter, Beschreibung, Absender, Collage, Gesichter im Bild halten |
 | `time` | Schlafen ab, Aufwachen um (erster Zeitplan) |
 | `number` | Sekunden pro Bild, Rückkehr zur Diashow, Helligkeit, Videolautstärke |
 | `select` | Panel, Album, Darstellung des Dashboards, Hintergrund, Reihenfolge, Videowiedergabe |

@@ -312,7 +312,7 @@ class Prefs(context: Context) {
             "slide" to 20, "idle" to 60,
             "standby" to true, "from" to 22 * 60, "to" to 6 * 60, "days" to Standby.ALL_DAYS, "more" to "[]",
             "brightness" to 70, "fill" to false, "background" to "blur", "order" to "random", "newest" to true,
-            "caption" to true, "clock" to false, "weather" to false, "weather_entity" to "", "unit" to "C",
+            "caption" to true, "sender" to true, "clock" to false, "weather" to false, "weather_entity" to "", "unit" to "C",
             "collage" to false, "collage_max" to 3,
             "volume" to 50, "video" to "once", "autoplay" to true, "automute" to false,
             "album" to "", "faces" to true, "theme" to "dark",

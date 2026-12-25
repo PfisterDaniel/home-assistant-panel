@@ -200,6 +200,7 @@ SETTINGS: dict[str, Callable[[Any], Any]] = {
     "order": _choice(*ORDERS),
     "newest": _flag,
     "caption": _flag,
+    "sender": _flag,  # „Von …“ bei Fotos, die per Handy kamen
     "clock": _flag,
     "weather": _flag,
     "weather_entity": _text(255),
@@ -835,9 +836,12 @@ class PanelStore:
         else:  # nur ergaenzen, was hier noch fehlt
             new = {**values, **frame.settings}
         new.setdefault("name", frame.name)
-        if new != frame.settings:
+        new.setdefault("sender", True)  # kennen Launcher bis 4.3 nicht, wirkt trotzdem
+        # Nach einem Launcher-Update stehen neue Einstellungen dort auf Vorgabe: einmal neu schicken
+        stale = was[2] != version and rev == frame.rev and any(new[k] != v for k, v in values.items())
+        if new != frame.settings or stale:
             # Kennt der Rahmen schon alles, gilt der neue Stand als uebernommen
-            known = all(values.get(k) == v for k, v in new.items())
+            known = all(values.get(k) == v for k, v in new.items() if k in values or k != "sender")
             await self._apply(frame, new)
             frame.acked = frame.rev if known else rev
             async_dispatcher_send(self.hass, SIGNAL_UPDATE)
@@ -886,12 +890,13 @@ class PanelStore:
     def meta(self, frame: Frame) -> dict[str, dict[str, Any]]:
         """Beschreibung und Zeitpunkte der Bilder, fuer Anzeige und Reihenfolge."""
         shown = set(self.images_for(frame))
+        sender = frame.settings.get("sender", True)
         result = {}
         for image in self.images:
             if image["id"] in shown:
                 added = dt_util.parse_datetime(image["added"])
                 result[image["id"]] = {
-                    "caption": "\n".join(filter(None, (image.get("caption", ""), image.get("from") and L(f"Von {image['from']}", f"From {image['from']}")))),
+                    "caption": "\n".join(filter(None, (image.get("caption", ""), sender and image.get("from") and L(f"Von {image['from']}", f"From {image['from']}")))),
                     "added": int(added.timestamp()) if added else 0,
                     "taken": image.get("taken", 0),
                     "view": image.get("view", {}),

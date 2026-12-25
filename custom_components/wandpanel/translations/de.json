@@ -59,6 +59,9 @@
       "caption": {
         "name": "Beschreibung anzeigen"
       },
+      "sender": {
+        "name": "Absender anzeigen"
+      },
       "collage": {
         "name": "Collage-Modus"
       },

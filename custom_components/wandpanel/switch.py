@@ -9,7 +9,7 @@ from homeassistant.const import EntityCategory
 
 from .entity import FrameEntity, setup_frames
 
-KEYS = ("standby", "fill", "clock", "weather", "caption", "collage", "faces")
+KEYS = ("standby", "fill", "clock", "weather", "caption", "sender", "collage", "faces")
 
 
 async def async_setup_entry(hass, entry, async_add_entities) -> None:
