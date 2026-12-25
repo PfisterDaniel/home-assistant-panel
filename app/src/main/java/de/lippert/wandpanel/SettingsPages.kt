@@ -191,6 +191,9 @@ class SettingsPages(private val a: SettingsActivity) {
         val status = a.row(R.drawable.ic_storage, L("Speicher", "Storage"), L("Wird berechnet …", "Calculating …")) as LinearLayout
         a.row(R.drawable.ic_grid, L("Meine Fotos", "My photos"), L("Fotos und Videos ansehen, ausblenden oder löschen", "View, hide or delete photos and videos")) { a.openSub(::gallery) }
         a.row(R.drawable.ic_collage, L("Alben", "Albums"), prefs.text("album").ifEmpty { null }?.let { L("In der Diashow läuft „$it“", "The slideshow plays “$it”") } ?: L("Fotos zusammenfassen und einzeln in der Diashow zeigen", "Group photos and show them separately in the slideshow")) { a.openSub(::albums) }
+        a.row(R.drawable.ic_phone, L("Fotos vom Handy", "Photos from a phone"), L("QR-Code zeigen, über den Gäste Fotos senden", "Show a QR code guests can use to send photos"), prefs.token != null) {
+            a.startActivity(Intent(a, GuestActivity::class.java))
+        }
         a.row(R.drawable.ic_usb, L("Übertragung vom Computer", "Transfer from computer"), L("Fotos über eine USB-Verbindung übertragen", "Transfer photos via USB")) {
             a.confirm(L("Übertragung vom Computer", "Transfer from computer"), L("Verbinde den Rahmen per USB-Kabel mit dem Computer. Er erscheint dort als Gerät. ", "Connect the frame to the computer with a USB cable. It appears there as a device. ") +
                 L("Kopiere Fotos und Videos nach\n\n${prefs.folder.replace("/sdcard/", "Interner Speicher/")}", "Copy photos and videos to\n\n${prefs.folder.replace("/sdcard/", "Internal storage/")}"), L("Dateiübertragung starten", "Start file transfer")) {

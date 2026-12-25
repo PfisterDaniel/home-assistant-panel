@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 from PIL import Image, ImageOps
 
+from homeassistant.components import persistent_notification
 from homeassistant.components.lovelace.const import LOVELACE_DATA
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import callback, HomeAssistant
@@ -36,13 +37,21 @@ from .const import (
     CODE_ATTEMPTS,
     CODE_SECONDS,
     DOMAIN,
+    GUEST_IMAGES,
+    GUEST_SECONDS,
     IMAGE_SIZE,
+    INVITE_IMAGES,
+    MIN_FREE,
     MAX_PIXELS,
     ONLINE_SECONDS,
     SIGNAL_NEW,
     SIGNAL_UPDATE,
     THUMB_SIZE,
 )
+
+
+class ShareLimit(Exception):
+    """Zu viele Bilder ueber einen Link oder zu wenig Speicherplatz."""
 
 
 class InvalidImage(Exception):
@@ -325,6 +334,9 @@ class PanelStore:
         self._convert_lock = asyncio.Lock()
         self.images: list[dict[str, Any]] = []
         self.frames: dict[str, Frame] = {}
+        self.invites: list[dict[str, Any]] = []
+        self._guests: dict[str, dict[str, Any]] = {}  # QR-Codes der Rahmen, nur im Speicher
+        self._received: dict[str, tuple[str, int]] = {}  # Bilder je Link und Tag
         self._panels: list[str] = []
         self.lean: dict[str, Any] = {}  # Bedarf je Panel, siehe lean.py
         self.user_id: str | None = None  # Benutzer, mit dem die Rahmen ihr Dashboard oeffnen
@@ -337,6 +349,7 @@ class PanelStore:
     async def async_load(self) -> None:
         data = await self._store.async_load() or {}
         self.user_id = data.get("user")
+        self.invites = data.get("invites", [])
         self.frames = {f["id"]: Frame(f) for f in data.get("frames", [])}
         self.images = await self.hass.async_add_executor_job(self._existing, data.get("images", []))
         if "panels" in data:
@@ -451,7 +464,7 @@ class PanelStore:
 
     async def _save(self) -> None:
         await self._store.async_save(
-            {"frames": [f.data() for f in self.frames.values()], "images": self.images, "panels": list(self.panels()), "user": self.user_id}
+            {"frames": [f.data() for f in self.frames.values()], "images": self.images, "panels": list(self.panels()), "user": self.user_id, "invites": self.invites}
         )
 
     async_save = _save
@@ -506,7 +519,7 @@ class PanelStore:
         return next((i for i in self.images if i["id"] == image_id), None)
 
     def images_for(self, frame: Frame) -> list[str]:
-        return [i["id"] for i in self.images if i["frames"] is None or frame.id in i["frames"]]
+        return [i["id"] for i in self.images if not i.get("pending") and (i["frames"] is None or frame.id in i["frames"])]
 
     def stamp(self, frame: Frame) -> str:
         """Aendert sich, sobald der Rahmen etwas abholen soll."""
@@ -554,11 +567,13 @@ class PanelStore:
             raise ValueError(L("Rahmen nicht gefunden", "Frame not found"))
         return [f for f in self.frames if f in value]
 
-    async def async_add(self, name: str, raw: bytes, frames: list[str] | None) -> dict[str, Any]:
+    async def async_add(self, name: str, raw: bytes, frames: list[str] | None, extra: dict[str, Any] | None = None) -> dict[str, Any]:
         async with self._convert_lock:  # nacheinander, schont den Speicher
             full, thumb, taken = await self.hass.async_add_executor_job(_convert, raw)
             image_id = hashlib.sha256(full).hexdigest()[:32]
             if image := self.image(image_id):
+                if extra and extra.get("pending"):  # ohne Freigabe aendert sich an vorhandenen Bildern nichts
+                    return image
                 shown = image["frames"]  # dasselbe Bild fuer weitere Rahmen
                 both = None if shown is None or frames is None else shown + [f for f in frames if f not in shown]
                 if both != shown:
@@ -571,7 +586,7 @@ class PanelStore:
                 self.path(image_id).write_bytes(full)
 
             await self.hass.async_add_executor_job(write)
-            image = {"id": image_id, "name": name[:200], "added": dt_util.utcnow().isoformat(), "frames": frames, "caption": "", "taken": taken}
+            image = {"id": image_id, "name": name[:200], "added": dt_util.utcnow().isoformat(), "frames": frames, "caption": "", "taken": taken, **(extra or {})}
             self.images.append(image)
             await self._save()
             return image
@@ -580,12 +595,91 @@ class PanelStore:
         image.update(values)
         await self._save()
 
+    # Fotos per Link
+
+    def share(self, token: str) -> dict[str, Any] | None:
+        """Gueltige Einladung oder gueltiger QR-Code zu einem Link."""
+        if (guest := self._guests.get(token)) is not None:
+            return guest if time.monotonic() < guest["end"] else None
+        invite = next((i for i in self.invites if hmac.compare_digest(i["token"].encode(), token.encode())), None)
+        if invite is None or (invite["until"] and dt_util.now().date().isoformat() > invite["until"]):
+            return None
+        return invite
+
+    def new_guest(self, frame: Frame) -> str:
+        """Link fuer den QR-Code am Rahmen, der vorige dieses Rahmens gilt dann nicht mehr."""
+        now = time.monotonic()
+        self._guests = {t: g for t, g in self._guests.items() if g["end"] > now and g["frames"] != [frame.id]}
+        token = secrets.token_urlsafe(16)
+        self._guests[token] = {"id": token, "guest": True, "name": "", "frames": [frame.id], "album": "", "approve": False, "end": now + GUEST_SECONDS}
+        return token
+
+    async def async_save_invite(self, data: dict[str, Any]) -> dict[str, Any]:
+        """Einladung anlegen oder aendern, der Link bleibt dabei gleich."""
+        name, album, until = data.get("name"), data.get("album", ""), data.get("until") or None
+        if not isinstance(name, str) or not (name := " ".join(name.split())) or len(name) > 40:
+            raise ValueError(L("Gib einen Namen mit höchstens 40 Zeichen ein", "Enter a name with up to 40 characters"))
+        if not isinstance(album, str):
+            raise ValueError(L("Ungültiges Album", "Invalid album"))
+        album = check_albums([album])[0] if album.strip() else ""
+        if until is not None and (not isinstance(until, str) or dt_util.parse_date(until) is None):
+            raise ValueError(L("Ungültiges Datum", "Invalid date"))
+        values = {"name": name, "frames": self.check_frames(data.get("frames")), "album": album, "approve": data.get("approve") is True, "until": dt_util.parse_date(until).isoformat() if until else None}
+        if data.get("id"):
+            if (invite := next((i for i in self.invites if i["id"] == data["id"]), None)) is None:
+                raise ValueError(L("Einladung nicht gefunden", "Invitation not found"))
+            invite.update(values)
+        else:
+            invite = {"id": secrets.token_hex(8), "token": secrets.token_urlsafe(16), "created": dt_util.utcnow().isoformat(), "count": 0, **values}
+            self.invites.append(invite)
+        await self._save()
+        return invite
+
+    async def async_remove_invite(self, invite_id: str) -> bool:
+        left = [i for i in self.invites if i["id"] != invite_id]
+        if len(left) == len(self.invites):
+            return False
+        self.invites = left
+        await self._save()
+        return True
+
+    async def async_receive(self, invite: dict[str, Any], name: str, raw: bytes, caption: str, sender: str) -> None:
+        """Bild von der Upload-Seite uebernehmen."""
+        guest = bool(invite.get("guest"))
+        day = "" if guest else dt_util.now().date().isoformat()
+        seen, count = self._received.get(invite["id"], (day, 0))
+        count = count if seen == day else 0
+        if count >= (GUEST_IMAGES if guest else INVITE_IMAGES):
+            raise ShareLimit
+        self._received[invite["id"]] = (day, count + 1)  # auch Fehlversuche kosten Rechenzeit
+        if (await self.hass.async_add_executor_job(shutil.disk_usage, self.root)).free < MIN_FREE:
+            raise ShareLimit
+        # Zeigt ein Rahmen nur ein Album, muss das Bild auch darin liegen
+        frames = [f for f in self.frames.values() if invite["frames"] is None or f.id in invite["frames"]]
+        albums = sorted({a for a in (invite["album"], *(f.settings.get("album", "") for f in frames)) if a}, key=str.casefold)
+        extra = {"caption": caption, "from": sender if guest else invite["name"], "albums": check_albums(albums)}
+        if invite["approve"]:
+            extra["pending"] = True
+        image = await self.async_add(name or L("Foto", "Photo"), raw, invite["frames"], extra)
+        if not guest:
+            invite["count"] = invite.get("count", 0) + 1
+            await self._save()
+        if image.get("pending"):
+            persistent_notification.async_create(
+                self.hass,
+                L(f"Neue Fotos von {extra['from']} warten auf der Seite [Wandpanel](/wandpanel) auf deine Freigabe.", f"New photos from {extra['from']} are waiting for your approval on the page [Wandpanel](/wandpanel)."),
+                L("Fotos für den Bilderrahmen", "Photos for the photo frame"),
+                "wandpanel_freigabe",
+            )
+
     async def async_frame_images(self, frame: Frame, images: Any) -> None:
         """Genau diese Bilder auf dem Rahmen zeigen, die anderen Rahmen behalten ihre."""
         if not isinstance(images, list) or not all(isinstance(i, str) for i in images):
             raise ValueError(L("Ungültige Bilder", "Invalid images"))
         chosen = set(images)
         for image in self.images:
+            if image.get("pending"):
+                continue
             shown = image["frames"]
             if (image["id"] in chosen) == (shown is None or frame.id in shown):
                 continue
@@ -780,7 +874,7 @@ class PanelStore:
             if image["id"] in shown:
                 added = dt_util.parse_datetime(image["added"])
                 result[image["id"]] = {
-                    "caption": image.get("caption", ""),
+                    "caption": "\n".join(filter(None, (image.get("caption", ""), image.get("from") and L(f"Von {image['from']}", f"From {image['from']}")))),
                     "added": int(added.timestamp()) if added else 0,
                     "taken": image.get("taken", 0),
                     "view": image.get("view", {}),
@@ -791,7 +885,8 @@ class PanelStore:
     async def async_remove_frame(self, frame: Frame) -> None:
         """Zugang entziehen. Nur ihm zugeordnete Bilder bleiben, erscheinen aber auf keinem anderen Rahmen."""
         self.frames.pop(frame.id, None)
-        for image in self.images:
+        self._guests = {t: g for t, g in self._guests.items() if g["frames"] != [frame.id]}
+        for image in [*self.images, *self.invites]:
             if image["frames"] is not None:
                 image["frames"] = [f for f in image["frames"] if f != frame.id]
         await self._save()

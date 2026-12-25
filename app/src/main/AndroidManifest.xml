@@ -52,6 +52,13 @@
             android:theme="@style/Settings"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".GuestActivity"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Settings" />
+        <activity
             android:name=".SetupActivity"
             android:exported="false"
             android:launchMode="singleTop"

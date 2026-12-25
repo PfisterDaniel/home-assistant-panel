@@ -174,6 +174,20 @@ Panels can only be opened on the frames and by administrators. Other users do no
 - **Adjust:** Rotate, enlarge and move images. The original stays unchanged.
 - **Caption:** Text for the image, optionally shown in the slideshow.
 - **Albums:** A photo can be in several albums. Which album a frame shows is set under "Slideshow" in its settings. "All photos" removes the selection.
+### Send photos by phone
+
+Family and friends send photos through a link, without an app or account. The link can only send photos: it does not show existing images and gives no access to Home Assistant.
+
+1. On the "Wandpanel" page, tap "New invitation" under "Photos by phone" and enter a name, the frames and, if you like, an album and end date.
+2. Copy and share the link or show the QR code.
+3. The recipient opens the link, chooses photos, optionally adds a message and sends them. Shortly after, they are on the frame.
+
+- **Approval:** With "Show photos only after my approval", new photos wait above the images under "To approve", and Home Assistant notifies you.
+- **Revoke:** The link stops working immediately, sent photos are kept.
+- **Message and sender:** They appear in the slideshow if "Caption" is switched on there.
+- **Guests at your home:** Press and hold the frame during the slideshow and choose "Send photos from a phone", or open "Manage photos" and "Photos from a phone" in the settings. The QR code is valid for 15 minutes and only for this frame. The frame needs launcher 4.3.0 or later.
+- **From anywhere:** Home Assistant must be reachable from the internet, and this address must be set under Settings, System, Network. Otherwise the link only works in your own Wi-Fi. A proxy in front of it must let `/api/wandpanel/share/` through.
+- **Limits:** 40 MB per photo, 200 photos per invitation and day, 50 per QR code. Videos are not supported. The phone shrinks photos that are too large before sending.
 
 More ways on the frame under "Manage photos": transfer from a computer via USB, import from a USB stick or SD card, or play directly from it.
 
@@ -199,7 +213,7 @@ Settings marked **HA** can also be changed on the "Wandpanel" page. If both chan
 |---|---|
 | My frame | Name and location (HA), weather location, temperature unit, date, time and time zone, 24-hour format, first day of the week, rest, restart, power off |
 | Home Assistant | Connection, pairing, address, show only the dashboard, dark or light (HA), return to slideshow (HA) |
-| Manage photos | Storage, my photos, albums, transfer from computer, import and export, playback from external storage |
+| Manage photos | Storage, my photos, albums, photos from a phone, transfer from computer, import and export, playback from external storage |
 | Display | Brightness (HA), sleep mode on schedule (HA), text size, display size |
 | Slideshow | Album, duration, fill frame, keep faces in view, background, order, caption, clock, weather, collage, video playback (all HA) |
 | Wi-Fi | On and off, details, networks |

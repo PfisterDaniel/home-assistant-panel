@@ -1,7 +1,7 @@
 """Konstanten."""
 
 DOMAIN = "wandpanel"
-VERSION = "4.2.0"
+VERSION = "4.3.0"
 PANEL_URL = "wandpanel"
 STATIC_URL = "/wandpanel_static"
 MAX_UPLOAD = 40 * 1024 * 1024
@@ -21,3 +21,7 @@ APK_NAME = "Panel-Launcher.apk"
 APK_MAX = 30 * 1024 * 1024
 UPDATE_FROM = "4.2.0"  # ab hier aktualisiert sich der Launcher selbst
 UPDATE_SECONDS = 300
+GUEST_SECONDS = 900  # so lange gilt der QR-Code am Rahmen
+GUEST_IMAGES = 50  # Bilder je QR-Code
+INVITE_IMAGES = 200  # Bilder je Einladung und Tag
+MIN_FREE = 1024 * 1024 * 1024  # darunter nimmt die Upload-Seite nichts an

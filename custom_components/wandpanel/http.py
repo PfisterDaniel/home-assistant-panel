@@ -97,6 +97,8 @@ class ImageView(HomeAssistantView):
         if not isinstance(caption, str) or len(caption) > 200:
             return self.json_message(L("Beschreibung ist zu lang (max. 200 Zeichen)", "The caption is too long (max. 200 characters)"), HTTPStatus.BAD_REQUEST)
         values = {k: data[k] for k in ("caption",) if k in data}
+        if data.get("pending") is False:
+            values["pending"] = False
         if "frames" in data:
             try:
                 values["frames"] = store.check_frames(data["frames"])

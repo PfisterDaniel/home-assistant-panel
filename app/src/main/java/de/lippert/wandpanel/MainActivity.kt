@@ -314,6 +314,7 @@ class MainActivity : Activity() {
             val names = listOf("") + Albums.all(prefs).keys
             list(L("Album abspielen", "Play album"), names.map { n -> (if (n == prefs.text("album")) "✓  " else "") + n.ifEmpty { Albums.ALL } to { prefs.set("album", n); changed() } })
         }
+        if (prefs.token != null) items += L("Fotos vom Handy senden", "Send photos from a phone") to { startActivity(Intent(this, GuestActivity::class.java)) }
         items += L("Galerie", "Gallery") to { settings("galerie") }
         items += L("Ruhen", "Rest") to { resting = true; rest() }
         items += L("Einstellungen", "Settings") to { settings(null) }

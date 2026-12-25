@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
-from . import access, http, lean, notify, sprache
+from . import access, http, lean, notify, share, sprache
 from .const import DOMAIN, PANEL_URL, STATIC_URL, VERSION
 from .store import PanelStore
 
@@ -28,6 +28,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         [StaticPathConfig(STATIC_URL, str(Path(__file__).parent / "frontend"), False)]
     )
     http.register(hass)
+    share.register(hass)
     access.protect(hass)
     lean.protect(hass)
     notify.register(hass)

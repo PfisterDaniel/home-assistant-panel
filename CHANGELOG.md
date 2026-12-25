@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.3.0
+
+- Fotos per Handy: Familie und Freunde schicken Fotos über einen Link oder QR-Code auf den Rahmen, ohne App und ohne Konto, je Einladung mit Rahmen, Album, Enddatum und Freigabe / photos by phone: family and friends send photos to the frame through a link or QR code, without an app or account, each invitation with frames, album, end date and approval
+- Launcher: QR-Code für Gäste, 15 Minuten gültig, über langes Drücken in der Diashow oder „Fotos verwalten“ / QR code for guests, valid for 15 minutes, by long-pressing the slideshow or in "Manage photos"
+
 ## 4.2.0
 
 **Einmalig nötig:** Der Launcher ist ab jetzt mit einem eigenen Schlüssel signiert. Rahmen mit 4.1.0 oder älter brauchen einmal eine neue Installationskarte, das setzt sie zurück. Danach gehen Updates über WLAN.

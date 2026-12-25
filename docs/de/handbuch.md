@@ -174,6 +174,20 @@ Ein Panel ist ein Dashboard nur für die Rahmen. Es erscheint nicht in der Seite
 - **Anpassen:** Bilder drehen, vergrößern und verschieben. Das Original bleibt unverändert.
 - **Beschreibung:** Text zum Bild, auf Wunsch in der Diashow sichtbar.
 - **Alben:** Ein Foto darf in mehreren Alben liegen. Welches Album ein Rahmen zeigt, steht in seinen Einstellungen unter „Diashow“. „Alle Fotos“ hebt die Auswahl auf.
+### Fotos per Handy schicken
+
+Familie und Freunde schicken Fotos über einen Link, ohne App und ohne Konto. Der Link kann nur Fotos senden: Er zeigt keine vorhandenen Bilder und gibt keinen Zugang zu Home Assistant.
+
+1. Auf der Seite „Wandpanel“ unter „Fotos per Handy“ auf „Neue Einladung“ tippen und Namen, Rahmen und auf Wunsch Album und Enddatum angeben.
+2. Link kopieren und verschicken oder den QR-Code zeigen.
+3. Der Empfänger öffnet den Link, wählt Fotos aus, schreibt auf Wunsch einen Gruß dazu und sendet. Kurz darauf sind sie auf dem Rahmen.
+
+- **Freigabe:** Mit „Fotos erst nach meiner Freigabe zeigen“ warten neue Fotos über den Bildern unter „Zur Freigabe“, Home Assistant meldet sie dir.
+- **Sperren:** Der Link gilt dann sofort nicht mehr, gesendete Fotos bleiben.
+- **Gruß und Absender:** Sie erscheinen in der Diashow, wenn dort „Beschreibung“ eingeschaltet ist.
+- **Gäste vor Ort:** In der Diashow lange auf den Rahmen drücken und „Fotos vom Handy senden“ wählen, oder in den Einstellungen „Fotos verwalten“ und „Fotos vom Handy“. Der QR-Code gilt 15 Minuten und nur für diesen Rahmen. Dafür braucht der Rahmen den Launcher ab 4.3.0.
+- **Von unterwegs:** Home Assistant muss aus dem Internet erreichbar sein, und unter Einstellungen, System, Netzwerk muss diese Adresse eingetragen sein. Sonst funktioniert der Link nur im eigenen WLAN. Ein vorgeschalteter Proxy muss `/api/wandpanel/share/` durchlassen.
+- **Grenzen:** 40 MB je Foto, 200 Fotos je Einladung und Tag, 50 je QR-Code. Videos gehen nicht. Zu große Fotos verkleinert das Handy vor dem Senden.
 
 Weitere Wege am Rahmen unter „Fotos verwalten“: vom Computer über USB, von USB-Stick oder Speicherkarte importieren oder direkt davon abspielen.
 
@@ -199,7 +213,7 @@ Einstellungen mit **HA** lassen sich auch auf der Seite „Wandpanel“ ändern.
 |---|---|
 | Mein Bilderrahmen | Name und Ort (HA), Wetterstandort, Temperatureinheit, Datum, Uhrzeit und Zeitzone, 24-Stunden-Format, Wochenbeginn, Ruhen, Neu starten, Ausschalten |
 | Home Assistant | Verbindung, Koppeln, Adresse, nur das Dashboard zeigen, Darstellung hell oder dunkel (HA), Zurück zur Diashow (HA) |
-| Fotos verwalten | Speicher, Meine Fotos, Alben, Übertragung vom Computer, Import und Export, Wiedergabe von externem Speicher |
+| Fotos verwalten | Speicher, Meine Fotos, Alben, Fotos vom Handy, Übertragung vom Computer, Import und Export, Wiedergabe von externem Speicher |
 | Anzeige | Helligkeit (HA), Schlafmodus nach Zeitplan (HA), Textgröße, Anzeigegröße |
 | Diashow | Album, Anzeigedauer, Rahmen füllen, Gesichter im Bild halten, Hintergrund, Reihenfolge, Beschreibung, Uhr, Wetter, Collage, Videowiedergabe (alles HA) |
 | WLAN | Ein und Aus, Details, Netzwerke |

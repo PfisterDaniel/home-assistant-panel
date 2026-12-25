@@ -17,6 +17,7 @@ Turns the **Frameo GBZK-Y1000** digital photo frame (10 inch, Android 8.1) into 
 - **Distraction-free dashboard:** no sidebar, no search, no way into other areas, dark or light per frame
 - **No credentials on the frame:** pair once with a code, after that it signs in by itself
 - **Slideshow:** photos and videos from Home Assistant, USB storage or your computer, with albums, collages, clock and weather
+- **Photos by phone:** family and friends send photos to the frame through a link or QR code, without an app or account
 - **Sleep mode:** display off on a schedule, wakes up on touch
 - **Controlled from Home Assistant:** settings per frame, entities for automations, readings such as CPU, RAM, temperature and Wi-Fi signal
 - **Alarm messages:** full screen from any automation, wakes the frame, with acknowledge button

@@ -89,6 +89,17 @@ class Sync private constructor(private val context: Context) {
         ui.post { done(message) }
     }
 
+    /** Kurz gueltiger Link fuer Gaeste mit QR-Code. null, wenn Home Assistant keinen liefert. */
+    fun guest(done: (JSONObject?) -> Unit) = worker.execute {
+        val answer = try {
+            val c = open(api(), "frame/guest", prefs.token ?: throw IOException("nicht gekoppelt"))
+            send(c, JSONObject())
+            if (c.responseCode != 200) throw IOException("HTTP ${c.responseCode}")
+            JSONObject(c.inputStream.bufferedReader().use { it.readText() }).also { it.getJSONArray("qr") }
+        } catch (e: Exception) { Log.w("Wandpanel", "QR-Code", e); null }
+        ui.post { done(answer) }
+    }
+
     /** Am Rahmen quittiert. Ohne Verbindung geht es beim naechsten Abgleich hinaus. */
     fun acknowledge(id: String) {
         prefs.local("alarm_done", id)

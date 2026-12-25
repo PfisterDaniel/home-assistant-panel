@@ -101,6 +101,11 @@ dialog label{display:block;margin-top:12px}
 #albumbar{margin-bottom:12px}
 #albumtools button.quiet:first-child{color:var(--primary-color)}
 .sort{display:flex;align-items:center;gap:8px;margin-left:auto}
+button.release{width:calc(100% - 16px);margin:8px 8px 0}
+.invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:10px 0;border-top:1px solid var(--divider-color)}
+.invite>div:first-child{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+dialog canvas.qr{display:block;width:min(300px,70vw);height:auto;aspect-ratio:1;cursor:default;margin:12px auto;image-rendering:pixelated;border-radius:8px}
+dialog h3{font-size:15px;margin:16px 0 0}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .check input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--primary-color)}
 button.quiet.where,button.quiet.set{color:var(--primary-color)}
@@ -126,6 +131,9 @@ const HTML_DE = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <label id="drop"><input id="file" type="file" accept="image/*" multiple><strong>Bilder auswählen oder hierher ziehen</strong><div id="progress" class="muted">JPEG, PNG oder WebP, bis 40 MB je Bild</div></label></section>
 <section id="library"><div class="chips" id="byframe" hidden></div><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sortieren <select id="sort"><option value="new">Zuletzt hinzugefügt</option><option value="old">Zuerst hinzugefügt</option><option value="taken">Aufnahme, neueste zuerst</option><option value="takenold">Aufnahme, älteste zuerst</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
 <section id="empty" class="muted" hidden>Noch keine Bilder hochgeladen.</section>
+<section id="sharebox" hidden><div class="row"><h2>Fotos per Handy</h2><button id="addinvite">Neue Einladung</button></div>
+<p class="muted">Mit einer Einladung schicken Familie und Freunde Fotos direkt auf den Rahmen, ohne App und ohne Konto. Der Link kann nur Fotos senden und zeigt keine vorhandenen Bilder.</p>
+<div id="invites"></div></section>
 <section id="builder" hidden><h2>Neuen Rahmen vorbereiten</h2>
 <p>Das Programm „Panel Karte“ lädt die neueste Firmware und schreibt sie auf eine Speicherkarte ab 4 GB. Karte in den ausgeschalteten Rahmen stecken und einschalten, die Installation läuft dann von selbst. <b>Dabei werden alle Daten auf dem Rahmen gelöscht.</b></p>
 <div class="line"><a class="btn" id="dlmac" target="_blank" rel="noopener">Für macOS laden</a><a class="btn" id="dlwin" target="_blank" rel="noopener">Für Windows laden (x64 und ARM)</a></div>
@@ -165,6 +173,9 @@ const HTML_EN = `<header><ha-menu-button></ha-menu-button><span>Wandpanel</span>
 <label id="drop"><input id="file" type="file" accept="image/*" multiple><strong>Choose images or drag them here</strong><div id="progress" class="muted">JPEG, PNG or WebP, up to 40 MB per image</div></label></section>
 <section id="library"><div class="chips" id="byframe" hidden></div><div class="chips" id="albums"></div><div class="row" id="albumbar"><div id="albumtools"></div><label class="sort">Sort <select id="sort"><option value="new">Last added</option><option value="old">First added</option><option value="taken">Date taken, newest first</option><option value="takenold">Date taken, oldest first</option><option value="name">Name</option></select></label></div><div id="grid"></div></section>
 <section id="empty" class="muted" hidden>No images uploaded yet.</section>
+<section id="sharebox" hidden><div class="row"><h2>Photos by phone</h2><button id="addinvite">New invitation</button></div>
+<p class="muted">With an invitation, family and friends send photos straight to the frame, without an app or account. The link can only send photos and does not show existing images.</p>
+<div id="invites"></div></section>
 <section id="builder" hidden><h2>Prepare a new frame</h2>
 <p>The program “Panel Karte” downloads the latest firmware and writes it to a memory card of 4 GB or more. Insert the card into the powered-off frame and switch it on, the installation then runs by itself. <b>This erases all data on the frame.</b></p>
 <div class="line"><a class="btn" id="dlmac" target="_blank" rel="noopener">Download for macOS</a><a class="btn" id="dlwin" target="_blank" rel="noopener">Download for Windows (x64 and ARM)</a></div>
@@ -234,6 +245,7 @@ ${german ? HTML_DE : HTML_EN}`;
     ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
     drop.addEventListener("drop", (e) => this._upload([...e.dataTransfer.files]));
     this.$("pair").addEventListener("click", () => this._pair());
+    this.$("addinvite").addEventListener("click", () => this._editInvite());
     this.$("dlmac").href = `${REPO}/releases/latest/download/Panel-Karte-macOS.zip`;
     this.$("dlwin").href = `${REPO}/releases/latest/download/Panel-Karte-Windows.exe`;
     this.$("dlhelp").href = `${REPO}/blob/main/docs/${german ? "de/handbuch.md#installationskarte-erstellen" : "en/manual.md#create-the-installation-card"}`;
@@ -283,6 +295,8 @@ ${german ? HTML_DE : HTML_EN}`;
     this._renderFrames();
     this._renderPanels();
     this._renderImages(d.images);
+    this.$("sharebox").hidden = !this._hass.user.is_admin || !d.frames.length;
+    if (!this.$("sharebox").hidden) try { this._renderInvites(await (await this._api("invites")).json()); } catch (_) { /* kommt beim naechsten Mal */ }
   }
   _targets(select, value) {
     const options = [["*", L("Alle Rahmen", "All frames")], ...this._frames.map((f) => [f.id, f.name]), ["", L("Keinen Rahmen", "No frame")]];
@@ -608,7 +622,7 @@ ${german ? HTML_DE : HTML_EN}`;
     return card;
   }
   /** Fuellt dieses Bild den Rahmen? Ohne eigene Vorgabe gilt die Einstellung des ersten passenden Rahmens. */
-  _shows(image, id) { return image.frames === null || image.frames.includes(id); }
+  _shows(image, id) { return !image.pending && (image.frames === null || image.frames.includes(id)); }
   _fills(image, fit) {
     if (fit) return fit === "fill";
     const f = this._frames.find((x) => x.ready && (this._shows(image, x.id)));
@@ -679,11 +693,12 @@ ${german ? HTML_DE : HTML_EN}`;
   }
   /** Umschalter je Rahmen: zeigt nur seine Bilder und laesst sie auf einmal auswaehlen. */
   _renderByFrame() {
-    if (!this._frames.some((f) => f.id === this._frame)) this._frame = "";
+    const waiting = this._images.filter((i) => i.pending).length;
+    if (!(this._frame === "?" ? waiting : this._frames.some((f) => f.id === this._frame))) this._frame = "";
     const count = (f) => this._images.filter((i) => this._shows(i, f.id)).length;
     const bar = this.$("byframe");
     bar.hidden = !this._frames.length;
-    const key = JSON.stringify([this._frame, this._images.length, this._frames.map((f) => [f.id, f.name, count(f), f.settings?.album])]);
+    const key = JSON.stringify([this._frame, waiting, this._images.length, this._frames.map((f) => [f.id, f.name, count(f), f.settings?.album])]);
     if (bar.dataset.key === key) return;
     bar.dataset.key = key;
     const chip = (text, id) => {
@@ -692,7 +707,7 @@ ${german ? HTML_DE : HTML_EN}`;
       b.addEventListener("click", () => { this._frame = id; this._renderByFrame(); this._arrange(); });
       return b;
     };
-    bar.replaceChildren(chip(L("Alle Rahmen", "All frames"), ""), ...this._frames.map((f) => chip(`${f.name} (${count(f)})`, f.id)));
+    bar.replaceChildren(chip(L("Alle Rahmen", "All frames"), ""), ...this._frames.map((f) => chip(`${f.name} (${count(f)})`, f.id)), ...(waiting ? [chip(L(`Zur Freigabe (${waiting})`, `To approve (${waiting})`), "?")] : []));
     const frame = this._frames.find((f) => f.id === this._frame);
     if (!frame) return;
     const choose = el("button", { className: "new", textContent: L("Bilder auswählen", "Choose images") });
@@ -736,11 +751,11 @@ ${german ? HTML_DE : HTML_EN}`;
     const figs = [...this.$("grid").children];
     const sorted = figs.slice().sort((a, b) => by(a.image, b.image));
     if (sorted.some((f, n) => f !== figs[n]) && !this.$("grid").contains(this.shadowRoot.activeElement)) this.$("grid").append(...sorted);
-    for (const f of figs) f.hidden = (Boolean(this._album) && !(f.image.albums || []).includes(this._album)) || (Boolean(this._frame) && !this._shows(f.image, this._frame));
+    for (const f of figs) f.hidden = (Boolean(this._album) && !(f.image.albums || []).includes(this._album)) || (this._frame === "?" ? !f.image.pending : Boolean(this._frame) && !this._shows(f.image, this._frame));
   }
   /** Bilder zum Antippen, chosen wird dabei geaendert. */
-  _picker(chosen, changed) {
-    return el("div", { className: "pick" }, ...[...this.$("grid").children].map((f) => {
+  _picker(chosen, changed, pending = true) {
+    return el("div", { className: "pick" }, ...[...this.$("grid").children].filter((f) => pending || !f.image.pending).map((f) => {
       const b = el("button", { type: "button", title: f.image.name, ariaLabel: f.image.name }), c = el("canvas", { width: 240, height: 150 }), img = f.querySelector("img");
       if (img.naturalWidth) draw(c, img, { ...VIEW, ...f.image.view }, this._fills(f.image, (f.image.view || {}).fit));
       b.update = () => b.setAttribute("aria-pressed", String(chosen.has(f.image.id)));
@@ -755,8 +770,8 @@ ${german ? HTML_DE : HTML_EN}`;
     }));
   }
   /** Fenster mit Abbrechen und Speichern. submit liefert false, wenn es offen bleiben soll. */
-  _dialog(title, content, save, submit) {
-    const cancel = el("button", { type: "button", className: "quiet", textContent: L("Abbrechen", "Cancel") });
+  _dialog(title, content, save, submit, close = L("Abbrechen", "Cancel")) {
+    const cancel = el("button", { type: "button", className: "quiet set", textContent: close });
     const form = el("form", {}, el("h2", { textContent: title }), ...content, el("div", { className: "line end" }, cancel, save));
     const box = el("dialog", {}, form);
     cancel.addEventListener("click", () => box.close());
@@ -769,34 +784,106 @@ ${german ? HTML_DE : HTML_EN}`;
     const chosen = new Set(this._images.filter((i) => this._shows(i, frame.id)).map((i) => i.id));
     const save = el("button", { type: "submit", textContent: L("Speichern", "Save") });
     const count = el("div", { className: "muted" });
-    const show = () => { count.textContent = L(`${chosen.size} von ${this._images.length} ausgewählt`, `${chosen.size} of ${this._images.length} selected`); };
-    const pick = this._picker(chosen, show);
+    const show = () => { count.textContent = L(`${chosen.size} von ${images.length} ausgewählt`, `${chosen.size} of ${images.length} selected`); };
+    const images = this._images.filter((i) => !i.pending);
+    const pick = this._picker(chosen, show, false);
     const set = (text, ids) => {
       const b = el("button", { type: "button", className: "quiet set", textContent: text });
       b.addEventListener("click", () => { chosen.clear(); ids().forEach((i) => chosen.add(i)); [...pick.children].forEach((c) => c.update()); show(); });
       return b;
     };
-    const quick = el("div", { className: "line" }, set(L("Alle auswählen", "Select all"), () => this._images.map((i) => i.id)), set(L("Keine auswählen", "Select none"), () => []));
+    const quick = el("div", { className: "line" }, set(L("Alle auswählen", "Select all"), () => images.map((i) => i.id)), set(L("Keine auswählen", "Select none"), () => []));
     show();
     this._dialog(L(`Bilder für „${frame.name}“`, `Images for “${frame.name}”`), [quick, pick, count], save, () => {
       this._try(() => this._api("frame_images", "POST", { frame: frame.id, images: [...chosen] }));
     });
   }
-  /** Rahmen eines einzelnen Bildes. */
-  _editFrames(image) {
+  /** Haken fuer alle und einzelne Rahmen. value() liefert null fuer alle. */
+  _frameChecks(frames) {
     const check = (text, checked) => {
       const box = el("input", { type: "checkbox", checked });
       return [box, el("label", { className: "check" }, box, el("span", { textContent: text }))];
     };
-    const [all, allRow] = check(L("Alle Rahmen, auch künftige", "All frames, including future ones"), image.frames === null);
-    const rows = this._frames.map((f) => [f.id, ...check(f.name, this._shows(image, f.id))]);
+    const [all, allRow] = check(L("Alle Rahmen, auch künftige", "All frames, including future ones"), frames === null);
+    const rows = this._frames.map((f) => [f.id, ...check(f.name, frames === null || frames.includes(f.id))]);
     const sync = () => rows.forEach(([, box]) => { box.disabled = all.checked; if (all.checked) box.checked = true; });
     all.addEventListener("change", sync);
     sync();
-    this._dialog(L("Auf welchen Rahmen?", "On which frames?"), [allRow, ...rows.map(([, , row]) => row)], el("button", { type: "submit", textContent: L("Speichern", "Save") }), () => {
-      const frames = all.checked ? null : rows.filter(([, box]) => box.checked).map(([id]) => id);
-      this._try(() => this._api(`images/${image.id}`, "POST", { frames }));
+    return { rows: [allRow, ...rows.map(([, , row]) => row)], value: () => all.checked ? null : rows.filter(([, box]) => box.checked).map(([id]) => id) };
+  }
+  /** Rahmen eines einzelnen Bildes. */
+  _editFrames(image) {
+    const checks = this._frameChecks(image.frames);
+    this._dialog(L("Auf welchen Rahmen?", "On which frames?"), checks.rows, el("button", { type: "submit", textContent: L("Speichern", "Save") }), () => {
+      this._try(() => this._api(`images/${image.id}`, "POST", { frames: checks.value() }));
     });
+  }
+  _frameNames(frames) {
+    return frames === null ? L("Alle Rahmen", "All frames") : this._frames.filter((f) => frames.includes(f.id)).map((f) => f.name).join(", ") || L("Kein Rahmen", "No frame");
+  }
+  _renderInvites(invites) {
+    const box = this.$("invites");
+    const key = JSON.stringify([invites, this._frames.map((f) => [f.id, f.name])]);
+    if (box.dataset.key === key) return;
+    box.dataset.key = key;
+    const date = (d) => new Date(`${d}T12:00`).toLocaleDateString(german ? "de" : "en", { day: "numeric", month: "long", year: "numeric" });
+    box.replaceChildren(...invites.map((i) => {
+      const button = (text, run, kind = "") => { const b = el("button", { className: `quiet ${kind}`, textContent: text, ariaLabel: `${text}: ${i.name}` }); b.addEventListener("click", run); return b; };
+      const facts = [this._frameNames(i.frames)];
+      if (i.album) facts.push(`Album „${i.album}“`);
+      facts.push(i.until ? i.valid ? L(`gültig bis ${date(i.until)}`, `valid until ${date(i.until)}`) : L(`abgelaufen am ${date(i.until)}`, `expired on ${date(i.until)}`) : L("gültig bis zum Sperren", "valid until revoked"));
+      if (i.approve) facts.push(L("mit Freigabe", "with approval"));
+      facts.push(i.count === 1 ? L("1 Foto", "1 photo") : L(`${i.count} Fotos`, `${i.count} photos`));
+      return el("div", { className: "invite" }, el("div", {}, el("b", { textContent: i.name }), el("div", { className: "muted", textContent: facts.join(" · ") })), el("div", { className: "line" },
+        ...(i.valid ? [button(L("Link zeigen", "Show link"), () => this._showLink(i), "set")] : []),
+        button(L("Ändern", "Edit"), () => this._editInvite(i), "set"),
+        button(L("Sperren", "Revoke"), () => { if (confirm(L(`Einladung „${i.name}“ sperren? Der Link funktioniert dann nicht mehr, gesendete Fotos bleiben.`, `Revoke the invitation “${i.name}”? The link stops working, sent photos are kept.`))) this._try(() => this._api(`invites/${i.id}`, "DELETE")); })));
+    }));
+  }
+  _editInvite(old) {
+    const name = el("input", { type: "text", maxLength: 40, required: true, value: old?.name || "", placeholder: L("Zum Beispiel Oma", "For example Grandma") });
+    const checks = this._frameChecks(old ? old.frames : null);
+    const names = this._albumNames();
+    if (old?.album && !names.includes(old.album)) names.push(old.album);
+    const album = el("select", {}, new Option(L("Kein Album", "No album"), ""), ...names.map((n) => new Option(n, n)));
+    album.value = old?.album || "";
+    const until = el("input", { type: "date", value: old?.until || "" });
+    const approve = el("input", { type: "checkbox", checked: Boolean(old?.approve) });
+    this._dialog(old ? L("Einladung ändern", "Edit invitation") : L("Neue Einladung", "New invitation"), [
+      el("label", {}, L("Von wem?", "From whom?"), name), el("h3", { textContent: L("Auf welchen Rahmen?", "On which frames?") }), ...checks.rows,
+      el("label", {}, "Album", album), el("label", {}, L("Gültig bis (leer: bis zum Sperren)", "Valid until (empty: until revoked)"), until),
+      el("label", { className: "check" }, approve, el("span", { textContent: L("Fotos erst nach meiner Freigabe zeigen", "Show photos only after my approval") })),
+    ], el("button", { type: "submit", textContent: L("Speichern", "Save") }), () => {
+      if (!name.value.trim()) return false;
+      this._try(async () => {
+        const { id } = await (await this._api("invites", "POST", { id: old?.id, name: name.value, frames: checks.value(), album: album.value, until: until.value, approve: approve.checked })).json();
+        const invite = old ? null : (await (await this._api("invites")).json()).find((i) => i.id === id);
+        if (invite?.valid) this._showLink(invite);
+      });
+    });
+  }
+  _showLink(i) {
+    const n = i.qr.length, c = el("canvas", { width: n * 8, height: n * 8, className: "qr" }), g = c.getContext("2d");
+    c.setAttribute("role", "img");
+    c.setAttribute("aria-label", L("QR-Code zum Link", "QR code for the link"));
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+    i.qr.forEach((row, y) => [...row].forEach((v, x) => { if (v === "1") g.fillRect(x * 8, y * 8, 8, 8); }));
+    const link = el("input", { type: "text", readOnly: true, value: i.url, ariaLabel: "Link" });
+    link.addEventListener("focus", () => link.select());
+    const send = el("button", { type: "submit", textContent: L("Link kopieren", "Copy link") });
+    const content = [c, link];
+    if (navigator.share) {
+      const share = el("button", { type: "button", className: "quiet set", textContent: L("Teilen", "Share") });
+      share.addEventListener("click", () => navigator.share({ url: i.url }).catch(() => {}));
+      content.push(share);
+    }
+    if (!i.external) content.push(el("p", { className: "muted", textContent: L("Dein Home Assistant hat keine Adresse für unterwegs. Der Link funktioniert nur im eigenen WLAN.", "Your Home Assistant has no external address. The link only works in your own Wi-Fi.") }));
+    this._dialog(L(`Link für „${i.name}“`, `Link for “${i.name}”`), content, send, () => {
+      link.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(i.url).catch(() => {}); else document.execCommand("copy");
+      send.textContent = L("Kopiert", "Copied");
+      return false;
+    }, L("Schließen", "Close"));
   }
   _editAlbum(old) {
     const chosen = new Set(this._images.filter((i) => old && (i.albums || []).includes(old)).map((i) => i.id));
@@ -838,7 +925,9 @@ ${german ? HTML_DE : HTML_EN}`;
         where.addEventListener("click", () => this._editFrames(fig.image));
         const caption = el("input", { type: "text", maxLength: 200, placeholder: L("Beschreibung", "Caption"), ariaLabel: L(`Beschreibung für ${i.name}`, `Caption for ${i.name}`) });
         caption.addEventListener("change", () => this._try(() => this._api(`images/${i.id}`, "POST", { caption: caption.value.trim() })));
-        fig = el("figure", {}, img, canvas, el("figcaption", {}, el("span", { textContent: i.name, title: i.name }), el("div", {}, edit, del), caption, where));
+        const release = el("button", { className: "release", textContent: L("Freigeben", "Approve") });
+        release.addEventListener("click", () => this._try(() => this._api(`images/${i.id}`, "POST", { pending: false })));
+        fig = el("figure", {}, img, canvas, release, el("figcaption", {}, el("span", { textContent: i.name, title: i.name }), el("div", {}, edit, del), caption, where));
         const figure = fig;
         let drawn = "";
         fig.draw = (force) => {
@@ -853,9 +942,11 @@ ${german ? HTML_DE : HTML_EN}`;
       fig.draw(false);
       const caption = fig.querySelector("input");
       if (this.shadowRoot.activeElement !== caption) caption.value = i.caption || "";
+      fig.querySelector(".release").hidden = !i.pending;
+      const title = fig.querySelector("figcaption span");
+      title.textContent = i.from ? L(`Von ${i.from}`, `From ${i.from}`) : i.name;
       const where = fig.querySelector(".where");
-      const names = this._frames.filter((f) => this._shows(i, f.id)).map((f) => f.name);
-      where.textContent = i.frames === null ? L("Alle Rahmen", "All frames") : names.join(", ") || L("Kein Rahmen", "No frame");
+      where.textContent = this._frameNames(i.frames);
       where.title = where.textContent;
       where.setAttribute("aria-label", L(`Rahmen für ${i.name}: ${where.textContent}`, `Frames for ${i.name}: ${where.textContent}`));
       where.hidden = this._frames.length < 2 && i.frames === null;

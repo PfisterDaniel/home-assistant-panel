@@ -17,6 +17,7 @@ Macht aus dem digitalen Bilderrahmen **Frameo GBZK-Y1000** (10 Zoll, Android 8.1
 - **Dashboard ohne Ablenkung:** ohne Seitenleiste, Suche und Zugang zu anderen Bereichen, hell oder dunkel, je Rahmen einstellbar
 - **Keine Zugangsdaten am Rahmen:** einmal mit einem Code koppeln, danach meldet er sich selbst an
 - **Diashow:** Fotos und Videos aus Home Assistant, vom USB-Speicher oder vom Computer, mit Alben, Collagen, Uhr und Wetter
+- **Fotos per Handy:** Familie und Freunde schicken Fotos über einen Link oder QR-Code auf den Rahmen, ohne App und ohne Konto
 - **Schlafmodus:** Display nach Zeitplan aus, durch Berühren aufweckbar
 - **Alles in Home Assistant steuerbar:** Einstellungen je Rahmen, Entitäten für Automationen, Messwerte wie CPU, RAM, Temperatur und WLAN-Signal
 - **Alarmmeldungen:** bildschirmfüllend aus jeder Automation, weckt den Rahmen, mit Knopf zum Quittieren
