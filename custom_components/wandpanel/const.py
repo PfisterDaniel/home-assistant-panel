@@ -1,7 +1,7 @@
 """Konstanten."""
 
 DOMAIN = "wandpanel"
-VERSION = "4.3.0"
+VERSION = "4.4.0"
 PANEL_URL = "wandpanel"
 STATIC_URL = "/wandpanel_static"
 MAX_UPLOAD = 40 * 1024 * 1024
